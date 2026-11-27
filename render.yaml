@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: integritus-dashboard
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
