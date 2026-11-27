@@ -1,0 +1,81 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import original from './data/integritus.json'
+import { makeDemo } from './lib/demo'
+import { applyFilters } from './lib/analytics'
+import { emptyFilters, type Filters, type ImportLog, type RawRec, type Rec, type StoredDataset } from './lib/types'
+
+export const ORIGINAL_NAME = 'Integritus Inventory Jul–Sep 2026'
+function load<T>(k: string, d: T): T { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d } catch { return d } }
+function save(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage full/blocked */ } }
+
+interface Ctx {
+  all: Rec[]; filtered: Rec[]; scoped: Rec[]
+  filters: Filters; setFilters: (f: Partial<Filters>) => void; resetFilters: () => void
+  page: string; setPage: (p: string) => void
+  dark: boolean; setDark: (b: boolean) => void
+  present: boolean; setPresent: (b: boolean) => void
+  datasets: StoredDataset[]; logs: ImportLog[]
+  addDataset: (name: string, fileName: string, recs: RawRec[], dupes: number, skipped: number) => void
+  removeDataset: (id: string) => void
+  updateRecord: (key: string, patch: Partial<Rec>) => void
+  deleteRecord: (key: string) => void
+  addRecord: (r: RawRec) => void
+  loading: boolean
+}
+const C = createContext<Ctx>(null!)
+export const useApp = () => useContext(C)
+
+const demoAll = makeDemo()
+
+export function Provider({ children }: { children: ReactNode }) {
+  const [filters, setF] = useState<Filters>(() => ({ ...emptyFilters, ...load<Partial<Filters>>('ig.filters', {}), projects: [] }))
+  const [page, setPageS] = useState('home')
+  const [dark, setDark] = useState(() => load('ig.dark', false))
+  const [present, setPresent] = useState(false)
+  const [datasets, setDatasets] = useState<StoredDataset[]>(() => load('ig.datasets', []))
+  const [logs, setLogs] = useState<ImportLog[]>(() => load('ig.logs', []))
+  const [edits, setEdits] = useState<Record<string, Partial<Rec>>>(() => load('ig.edits', {}))
+  const [deleted, setDeleted] = useState<string[]>(() => load('ig.deleted', []))
+  const [manual, setManual] = useState<RawRec[]>(() => load('ig.manual', []))
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => { const t = setTimeout(() => setLoading(false), 250); return () => clearTimeout(t) }, [])
+  useEffect(() => save('ig.filters', filters), [filters])
+  useEffect(() => save('ig.page', page), [page])
+  useEffect(() => { save('ig.dark', dark); document.documentElement.dataset.theme = dark ? 'dark' : 'light' }, [dark])
+  useEffect(() => save('ig.datasets', datasets), [datasets])
+  useEffect(() => save('ig.logs', logs), [logs])
+  useEffect(() => save('ig.edits', edits), [edits])
+  useEffect(() => save('ig.deleted', deleted), [deleted])
+  useEffect(() => save('ig.manual', manual), [manual])
+
+  const all = useMemo<Rec[]>(() => {
+    const mk = (src: string, rs: RawRec[], prefix: string): Rec[] => rs.map((r, i) => ({ ...r, key: `${prefix}-${i}`, source: src, demo: false }))
+    const base = [
+      ...mk(ORIGINAL_NAME, original as RawRec[], 'orig'),
+      ...datasets.flatMap(d => mk(d.name, d.records, d.id)),
+      ...mk('Manual entry', manual, 'man'),
+    ]
+    return [...base, ...demoAll].filter(r => !deleted.includes(r.key)).map(r => (edits[r.key] ? { ...r, ...edits[r.key] } : r))
+  }, [datasets, manual, edits, deleted])
+
+  const scoped = useMemo(() => all.filter(r => (filters.scope === 'all' ? true : filters.scope === 'demo' ? r.demo : !r.demo)), [all, filters.scope])
+  const filtered = useMemo(() => applyFilters(all, filters), [all, filters])
+
+  const value: Ctx = {
+    all, filtered, scoped, filters,
+    setFilters: p => setF(f => ({ ...f, ...p })),
+    resetFilters: () => setF(f => ({ ...emptyFilters, scope: f.scope })),
+    page, setPage: setPageS, dark, setDark, present, setPresent, datasets, logs, loading,
+    addDataset: (name, fileName, recs, dupes, skipped) => {
+      const id = 'up' + Date.now()
+      setDatasets(d => [...d, { id, name, fileName, importedAt: new Date().toISOString(), records: recs }])
+      setLogs(l => [{ id, at: new Date().toISOString(), fileName, dataset: name, rows: recs.length, duplicates: dupes, skipped }, ...l])
+    },
+    removeDataset: id => setDatasets(d => d.filter(x => x.id !== id)),
+    updateRecord: (key, patch) => setEdits(e => ({ ...e, [key]: { ...e[key], ...patch } })),
+    deleteRecord: key => setDeleted(d => [...d, key]),
+    addRecord: r => setManual(m => [...m, r]),
+  }
+  return <C.Provider value={value}>{children}</C.Provider>
+}
