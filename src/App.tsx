@@ -6,6 +6,7 @@ import Home, { projectLabel } from './pages/Home'
 import { client } from './lib/analytics'
 import { Projects, Shoppers, Time } from './pages/Analytics'
 import Forms from './pages/Forms'
+import DragonView from './pages/DragonView'
 import FormViewer, { FormListModal } from './components/FormViewer'
 import Geo from './pages/Geo'
 import Insights from './pages/Insights'
@@ -17,6 +18,7 @@ const NAV = [
   { id: 'home', label: 'Projects', ico: '▦', el: <Home /> },
   { id: 'overview', label: 'Executive Overview', ico: '◧', el: <Overview /> },
   { id: 'forms', label: 'Forms & Scores', ico: '❏', el: <Forms /> },
+  { id: 'dragon', label: 'Dragon View', ico: '❖', el: <DragonView /> },
   { id: 'projects', label: 'Project Analytics', ico: '◈', el: <Projects /> },
   { id: 'shoppers', label: 'Shopper Performance', ico: '☺', el: <Shoppers /> },
   { id: 'time', label: 'Time-Based Analytics', ico: '◷', el: <Time /> },

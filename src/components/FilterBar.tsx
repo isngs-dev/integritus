@@ -25,15 +25,6 @@ export default function FilterBar() {
   return (
     <div className="filters">
       <div className="frow">
-        <div className="seg" title="Dataset scope">
-          {(['original', 'demo', 'all'] as const).map(s => (
-            <button key={s} className={f.scope === s ? 'on' : ''} onClick={() => setFilters({ scope: s })}>{s === 'original' ? 'Original data' : s === 'demo' ? 'Demo data' : 'All datasets'}</button>
-          ))}
-        </div>
-        <select value={f.dateField} onChange={e => setFilters({ dateField: e.target.value as 'dueDate' | 'shopDate' })} title="Which date the range / month filter applies to">
-          <option value="dueDate">Due Date (col B)</option>
-          <option value="shopDate">Shop Date (col C)</option>
-        </select>
         <input type="date" value={f.from} onChange={e => setFilters({ from: e.target.value })} aria-label="From" />
         <span className="muted">→</span>
         <input type="date" value={f.to} onChange={e => setFilters({ to: e.target.value })} aria-label="To" />

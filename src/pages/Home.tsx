@@ -31,7 +31,7 @@ export default function Home() {
         <div className="pcard all" onClick={() => open([])}>
           <div className="pcard-h"><h3>All clients</h3><span className="muted">{clients.length} clients · {scoped.length ? new Set(scoped.map(r => r.formName)).size : 0} projects</span></div>
           <Stats s={total} forms={base.filter(r => !r.demo && latestForm(r.shopId)).length} onForms={() => setFormList(spec('All clients', base))} />
-          <button className="primary" onClick={e => { e.stopPropagation(); open([]) }}>Open analytics →</button>
+          <button className="primary" onClick={e => { e.stopPropagation(); open([]) }}>View analytics →</button>
         </div>
         {clients.map(c => {
           const sel = pick[c.name] ?? ALL

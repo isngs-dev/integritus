@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
+import { answerRows, spOf, type SpRec } from '../lib/speedway'
+import { surveyOf, uAnswerRows, type Survey, type UForm } from '../lib/usls'
 import { useApp } from '../store'
 import { formsByShop, fmtPct, latestForm, scoreColor, type FormRec, type ListRow } from '../lib/forms'
 import { fmtDate } from '../lib/dates'
@@ -50,7 +52,84 @@ export function FormListModal() {
   )
 }
 
+/** US LawShield forms: Information + Question list view built from the answers read out of the PDF. */
+function UslsAnswers({ f, u, sv }: { f: FormRec; u: UForm; sv: Survey }) {
+  const rows = uAnswerRows(u, sv)
+  const secs = [...(sv.qs.some(q => q.section === 'General Information') ? ['General Information'] : []), ...sv.sections]
+  return (
+    <>
+      <h4>Form details <small className="muted">(analytic view of the answers)</small></h4>
+      <div className="fv-grid fv-info">
+        <Field k="ID #" v={f.shopId} />
+        <Field k="Company / Survey" v={f.title} />
+        <Field k="Report date" v={fmtDate(f.repDate)} />
+        {u.biz && <Field k="Partner" v={u.biz} />}
+        {(u.city || u.st) && <Field k="City, state" v={[u.city, u.st].filter(Boolean).join(', ')} />}
+        {u.mi != null && <Field k="Vehicle mileage" v={`${u.mi.toLocaleString()} mi`} />}
+        <Field k="Overall score" v={`${fmtPct(f.pct)} (${f.got ?? '-'}/${f.max ?? '-'})`} />
+      </div>
+      <table className="fv-qa">
+        <thead><tr><th>Question</th><th>Answer</th><th>Points</th></tr></thead>
+        <tbody>
+          {secs.map(sec => {
+            const s = f.sections.find(x => x.n === sec)
+            return (
+              <Fragment key={sec}>
+                <tr className="fv-qsec"><td colSpan={3}>{sec}{s?.p != null ? ` — ${fmtPct(s.p)} (${s.g}/${s.m})` : ''}</td></tr>
+                {rows.filter(r => r.q.section === sec).map(r => (
+                  <tr key={r.q.id}>
+                    <td>{r.q.label}</td>
+                    <td className="fv-a">{r.a}</td>
+                    <td>{r.pts ? <b style={{ color: r.pts[0] === r.pts[1] ? '#1e8e4e' : '#a1422b' }}>{r.pts[0]}/{r.pts[1]}</b> : <span className="na">-</span>}</td>
+                  </tr>
+                ))}
+              </Fragment>
+            )
+          })}
+        </tbody>
+      </table>
+    </>
+  )
+}
+
 function Field({ k, v }: { k: string; v: string }) { return <div><span className="muted">{k}</span><b>{v}</b></div> }
+
+/** Speedway forms: the form rebuilt as a clean "Information + Question list" view (answers read from the PDF). */
+function SpeedwayAnswers({ f, sp }: { f: FormRec; sp: SpRec }) {
+  const rows = answerRows(sp)
+  const dv = f.sections.find(s => s.n === 'Delivery Verification')
+  const secs = ['General Information', 'Delivery Verification'] as const
+  return (
+    <>
+      <h4>Form details <small className="muted">(analytic view of the answers)</small></h4>
+      <div className="fv-grid fv-info">
+        <Field k="ID #" v={f.shopId} />
+        <Field k="Company / Survey" v={f.title} />
+        <Field k="Report date" v={fmtDate(f.repDate)} />
+        <Field k="Location" v={`7-ELEVEN ${sp.store ?? '-'}`} />
+        <Field k="City, state" v={[sp.city, sp.st].filter(Boolean).join(', ') || '-'} />
+        <Field k="Overall score" v={`${fmtPct(f.pct)} (${f.got ?? '-'}/${f.max ?? '-'})`} />
+      </div>
+      <table className="fv-qa">
+        <thead><tr><th>Question</th><th>Answer</th><th>Points</th></tr></thead>
+        <tbody>
+          {secs.map(sec => (
+            <Fragment key={sec}>
+              <tr className="fv-qsec"><td colSpan={3}>{sec}{sec === 'Delivery Verification' && dv?.p != null ? ` — ${fmtPct(dv.p)} (${dv.g}/${dv.m})` : ''}</td></tr>
+              {rows.filter(r => r.q.section === sec).map(r => (
+                <tr key={r.q.key}>
+                  <td>{r.q.label}</td>
+                  <td className="fv-a">{r.a}</td>
+                  <td>{r.pts ? <b style={{ color: r.pts[0] === r.pts[1] ? '#1e8e4e' : '#a1422b' }}>{r.pts[0]}/{r.pts[1]}</b> : <span className="na">-</span>}</td>
+                </tr>
+              ))}
+            </Fragment>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )
+}
 
 export default function FormViewer() {
   const { openForm, setOpenForm, all } = useApp()
@@ -107,6 +186,8 @@ export default function FormViewer() {
             <button key={i} className="fv-thumb" onClick={() => setLb(i)} title={`Open page ${i}`}><img src={src(i)} loading="lazy" alt={`Form ${f.shopId} page ${i}`} /><span>{i}</span></button>
           ))}</div>
         ) : <p className="muted">Page images are not available for this form.</p>}
+        {spOf(f.id) && <SpeedwayAnswers f={f} sp={spOf(f.id)!} />}
+        {(() => { const sv = surveyOf(f); return sv ? <UslsAnswers f={f} u={sv.forms[f.id]} sv={sv} /> : null })()}
         <div className="fv-grid">
           <Field k="Shopper" v={f.shopper} />
           <Field k="Status" v={rec?.status ?? '-'} />
