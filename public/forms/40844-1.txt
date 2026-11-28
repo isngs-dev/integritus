@@ -1,5 +1,5 @@
 US LawShield: Partner Survey
-00:15 30%:Overall Score (7/23)
+07:30 30%:Overall Score (7/23)
 --: General Information (/)
 Autrey's Armory Inc - autreysga 0%: Pre-Visit Phone Call & Website Validation (0/1)
 116 Bethea Rd, Unit 112 25%: Brand Presence & Marketing Materials (2/8)
@@ -37,7 +37,7 @@ verify on their website and one social media platform if they are listed on the 
 logo, or if they reference their service offerings. This will also allow you to verify the address, phone number, and
 normal operating hours.
 Here are some examples of what the affiliate links or banners on the website or social media may look like.
-5 2. Is there evidence of USLS affiliation on the partner’s 0/1 Yes No N/A
+0 2. Is there evidence of USLS affiliation on the partner’s 0/1 Yes No N/A
 website?
 General Information
 Were you able to complete the survey? 0/0 Yes No
@@ -55,7 +55,7 @@ Gunsmith
 Other
 Survey Date: 8/11/2026 Clear Answer
 Time In: 2 : 04 AM PM
-Partner Business Name: Autrey's Armory Inc.
+Partner Business Name: Autrey's Armory Inc
 Does the partner business offer gunsmithing services? 0/0 Yes No
 What brand of POS does the partner use for their business? 0/0 Other
 If other: In-house service
@@ -103,7 +103,7 @@ Display in another prominent area of the location
 If the location has a classroom used for firearms instruction, you should view it and take overview photos. The
 location should have the reciprocity poster and safety rules posters hanging up in the classroom or another prominent
 area of the store. Examples of those are below. (If not hanging in the classroom, they may be in the main store retail
-5 area.)
+0 area.)
 Here are some examples of the posters that should be hanging.
 Please note that the reciprocity state map will match the state you're visiting:
 7B. Are the following posters displayed in the classroom or Reciprocity Poster
@@ -171,17 +171,18 @@ Partner email address: [email removed]
 Comments:
 Here is an example of how your comments section should be formatted.
 Survey Comments:
-Erin did not know the names of the MSR or concierge representative. She speaks to
-the representative once a month. She said it is a quick check-in and that she did not
-typically remember names. She said the store did not need anything from US Law
-Shield. She knows that US Shield provides insurance but does not know the name of
-the plans or details about them. There was no signage for US Law Shield inside or
-outside the store, including cash register counters and the classroom. The was no
-signage for competitors. The firearms class does not use slides of any kind. She said
-no US Law Shield has taken a class at their location. She dours not know about a
-promo code. She does not recall any US Law Shield representative visiting their
-location.
-There is no US Law Shield branding on their website.
+2. There was no US Law Shield branding on their website.
+3, 4, 5, 6, 7B. There was no signage for US Law Shield inside or outside the store,
+including cash register counters and the classroom.
+8. There was no signage for competitors.
+12, 12A, 13. Erin did not know the names of the MSR or concierge representative.
+She speaks to the representative once a month. She said it was a quick check-in
+and that she did not typically remember names. She said the store did not need
+anything from US Law Shield. She knows that US Shield provides insurance but did
+not know the name of the plans or details about them.
+15, 16, 18. The firearms class did not use slides of any kind. She said no US Law
+Shield has taken a class at their location. She did not know about a promo code.
+She did not recall any US Law Shield representative visiting their location.
 Photos
 The exterior picture of the location should show an overview shot of the front of the location.
 Exterior Front of Location: Upload

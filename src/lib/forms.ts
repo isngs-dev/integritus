@@ -7,6 +7,7 @@ export interface FormRec {
   sections: FormSection[]
   shopDate: string | null; dueDate: string | null; subDate: string | null; repDate: string | null
   shopper: string; groupAvg: number | null; narrative: string | null
+  np?: number // rendered page images in /formpages/<id>/<n>.webp
 }
 
 export const FORMS = raw as FormRec[]

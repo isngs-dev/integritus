@@ -24,7 +24,8 @@ export default function FormViewer() {
   const [vi, setVi] = useState(0)
   const [text, setText] = useState<string | null>(null)
   const [showText, setShowText] = useState(false)
-  useEffect(() => { setVi(Math.max(0, versions.length - 1)); setShowText(false); setText(null) }, [openForm]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [lb, setLb] = useState<number | null>(null) // open page in the lightbox (1-based)
+  useEffect(() => { setVi(Math.max(0, versions.length - 1)); setShowText(false); setText(null); setLb(null) }, [openForm]) // eslint-disable-line react-hooks/exhaustive-deps
   const f: FormRec | undefined = versions[Math.min(vi, versions.length - 1)]
   useEffect(() => {
     if (!showText || !f) return
@@ -35,12 +36,19 @@ export default function FormViewer() {
   }, [showText, f?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!openForm) return
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && setOpenForm(null)
+    const np = versions[Math.min(vi, versions.length - 1)]?.np ?? 0
+    const h = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { if (lb != null) setLb(null); else setOpenForm(null) }
+      else if (lb != null && e.key === 'ArrowRight') setLb(p => Math.min(np, (p ?? 1) + 1))
+      else if (lb != null && e.key === 'ArrowLeft') setLb(p => Math.max(1, (p ?? 1) - 1))
+    }
     window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h)
-  }, [openForm, setOpenForm])
+  }, [openForm, setOpenForm, lb, vi, versions])
   if (!openForm || !f) return null
   const rec = all.find(r => r.shopId === openForm && !r.demo)
   const scored = f.sections.filter(s => s.p != null)
+  const np = f.np ?? 0
+  const src = (i: number) => `${import.meta.env.BASE_URL}formpages/${f.id}/${i}.webp`
   return (
     <div className="modal" onClick={() => setOpenForm(null)}>
       <div className="modal-b formview" onClick={e => e.stopPropagation()}>
@@ -58,6 +66,12 @@ export default function FormViewer() {
           <div className="fv-big" style={{ color: scoreColor(f.pct) }}>{fmtPct(f.pct)}</div>
           <div><b>Overall score</b><br /><span className="muted">{f.got ?? '-'} / {f.max ?? '-'} points{f.groupAvg != null ? ` · group avg ${f.groupAvg}%` : ''}</span></div>
         </div>
+        <h4>Form pages {np > 0 && <small className="muted">({np} pages · click a page to open it)</small>}</h4>
+        {np > 0 ? (
+          <div className="fv-pages">{Array.from({ length: np }, (_, i) => i + 1).map(i => (
+            <button key={i} className="fv-thumb" onClick={() => setLb(i)} title={`Open page ${i}`}><img src={src(i)} loading="lazy" alt={`Form ${f.shopId} page ${i}`} /><span>{i}</span></button>
+          ))}</div>
+        ) : <p className="muted">Page images are not available for this form.</p>}
         <div className="fv-grid">
           <Field k="Shopper" v={f.shopper} />
           <Field k="Status" v={rec?.status ?? '-'} />
@@ -83,6 +97,18 @@ export default function FormViewer() {
         <button className="ghost" onClick={() => setShowText(s => !s)}>{showText ? 'Hide' : 'Show'} full form text</button>
         {showText && <pre className="fv-text">{text ?? 'Loading…'}</pre>}
       </div>
+      {lb != null && np > 0 && (
+        <div className="lightbox" onClick={e => { e.stopPropagation(); setLb(null) }}>
+          <div className="lb-bar" onClick={e => e.stopPropagation()}>
+            <button className="ghost" disabled={lb <= 1} onClick={() => setLb(lb - 1)}>‹ Prev</button>
+            <span>{f.title} · Form {f.v} · page {lb} / {np}</span>
+            <button className="ghost" disabled={lb >= np} onClick={() => setLb(lb + 1)}>Next ›</button>
+            <a className="ghost" href={src(lb)} target="_blank" rel="noreferrer">Open image ↗</a>
+            <button className="ghost" onClick={() => setLb(null)}>✕</button>
+          </div>
+          <div className="lb-img" onClick={e => e.stopPropagation()}><img src={src(lb)} alt={`Page ${lb}`} /></div>
+        </div>
+      )}
     </div>
   )
 }

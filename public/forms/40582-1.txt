@@ -1,5 +1,5 @@
 Speedway: Delivery Verification Audit 7-MD
-00:04 50%:Overall Score (1/2)
+00:02 50%:Overall Score (1/2)
 --%: General Information (/)
 7-ELEVEN 45924 - 45924 50%: Delivery Verification (1/2)
 2245 HICKORY VALLEY RD --%: Comments (/)
@@ -55,7 +55,7 @@ answers
 provided in
 this text box
 to the
-4 dropdowns
+2 dropdowns
 below.
 Total time spent 0 min 0 sec
 waiting to begin
@@ -116,7 +116,7 @@ Did you have 0/0 Yes No
 any issues while
 completing or
 attempting the
-4 delivery
+2 delivery
 verification?
 If yes, what Select One
 issue did you
@@ -165,7 +165,7 @@ instructions.:
 device.
 2) Select the delivery audit report button. This should bring up the audit that you just
 completed.
-4 3) Select your audit. This should open up the audit reports screen that will show you your
+2 3) Select your audit. This should open up the audit reports screen that will show you your
 accuracy percentage and the total items counted.
 It will look similar to the screen below. Here is an example of the Delivery Audit Report
 screen on the handheld device that you will take a photo of after finishing your scan.
