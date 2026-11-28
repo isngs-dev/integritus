@@ -14,6 +14,7 @@ interface Ctx {
   page: string; setPage: (p: string) => void
   dark: boolean; setDark: (b: boolean) => void
   present: boolean; setPresent: (b: boolean) => void
+  openForm: string | null; setOpenForm: (shopId: string | null) => void
   datasets: StoredDataset[]; logs: ImportLog[]
   addDataset: (name: string, fileName: string, recs: RawRec[], dupes: number, skipped: number) => void
   removeDataset: (id: string) => void
@@ -32,6 +33,7 @@ export function Provider({ children }: { children: ReactNode }) {
   const [page, setPageS] = useState('home')
   const [dark, setDark] = useState(() => load('ig.dark', false))
   const [present, setPresent] = useState(false)
+  const [openForm, setOpenForm] = useState<string | null>(null)
   const [datasets, setDatasets] = useState<StoredDataset[]>(() => load('ig.datasets', []))
   const [logs, setLogs] = useState<ImportLog[]>(() => load('ig.logs', []))
   const [edits, setEdits] = useState<Record<string, Partial<Rec>>>(() => load('ig.edits', {}))
@@ -66,7 +68,7 @@ export function Provider({ children }: { children: ReactNode }) {
     all, filtered, scoped, filters,
     setFilters: p => setF(f => ({ ...f, ...p })),
     resetFilters: () => setF(f => ({ ...emptyFilters, scope: f.scope })),
-    page, setPage: setPageS, dark, setDark, present, setPresent, datasets, logs, loading,
+    page, setPage: setPageS, dark, setDark, present, setPresent, openForm, setOpenForm, datasets, logs, loading,
     addDataset: (name, fileName, recs, dupes, skipped) => {
       const id = 'up' + Date.now()
       setDatasets(d => [...d, { id, name, fileName, importedAt: new Date().toISOString(), records: recs }])

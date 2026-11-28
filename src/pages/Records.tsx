@@ -3,6 +3,8 @@ import { useApp } from '../store'
 import { Card, DataTable, statusColor, type Col } from '../components/ui'
 import { fmtDate } from '../lib/dates'
 import { lateDays } from '../lib/analytics'
+import { FormCell } from '../components/FormViewer'
+import { latestForm } from '../lib/forms'
 import type { RawRec, Rec } from '../lib/types'
 
 export const recCols: Col<Rec>[] = [
@@ -15,6 +17,7 @@ export const recCols: Col<Rec>[] = [
   { key: 'shopper', label: 'Shopper (F)', get: r => r.shopper },
   { key: 'status', label: 'Status (G)', get: r => r.status, render: r => <span className="badge" style={{ background: statusColor(r.status) + '22', color: statusColor(r.status) }}>{r.status}</span> },
   { key: 'late', label: 'Days vs due', get: r => lateDays(r), num: true, render: r => { const d = lateDays(r); return d == null ? <span className="na">-</span> : <span className={d > 0 ? 'down' : ''}>{d > 0 ? '+' : ''}{d}</span> } },
+  { key: 'form', label: 'Form (score)', get: r => (r.demo ? null : latestForm(r.shopId)?.pct ?? null), num: true, render: r => (r.demo ? <span className="na">-</span> : <FormCell shopId={r.shopId} />) },
   { key: 'src', label: 'Source', get: r => r.source, render: r => <span className={r.demo ? 'demo-badge' : 'src'}>{r.demo ? 'DEMO' : r.source.startsWith('Integritus') ? 'Original' : r.source}</span> },
 ]
 

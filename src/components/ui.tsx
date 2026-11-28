@@ -46,11 +46,11 @@ export function ChartCard({ title, sub, height = 280, children, className = '', 
 }
 export const Empty = ({ text = 'No records match the current filters.' }: { text?: string }) => <div className="empty">{text}</div>
 
-export interface KpiProps { label: string; value: string; icon: string; delta?: number | null; spark?: number[]; color?: string; note?: string; invert?: boolean }
-export function Kpi({ label, value, icon, delta, spark, color = '#1e8e4e', note, invert }: KpiProps) {
+export interface KpiProps { label: string; value: string; icon: string; delta?: number | null; spark?: number[]; color?: string; note?: string; invert?: boolean; onClick?: () => void }
+export function Kpi({ label, value, icon, delta, spark, color = '#1e8e4e', note, invert, onClick }: KpiProps) {
   const good = delta == null ? null : invert ? delta <= 0 : delta >= 0
   return (
-    <div className="kpi">
+    <div className={`kpi ${onClick ? 'click' : ''}`} onClick={onClick} role={onClick ? 'button' : undefined} tabIndex={onClick ? 0 : undefined} onKeyDown={onClick ? e => e.key === 'Enter' && onClick() : undefined}>
       <div className="kpi-top"><span className="kpi-ico" style={{ background: color + '22', color }}>{icon}</span><span className="kpi-l">{label}</span></div>
       <div className="kpi-v">{value}</div>
       <div className="kpi-b">

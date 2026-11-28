@@ -3,6 +3,7 @@ import { Area, AreaChart, ResponsiveContainer } from 'recharts'
 import { useApp } from '../store'
 import { applyFilters, byWeek, client, statusSummary } from '../lib/analytics'
 import { Empty } from '../components/ui'
+import { latestForm } from '../lib/forms'
 
 export const projectLabel = (formName: string) => formName.split(':').slice(1).join(':').trim() || formName
 const ALL = '__all__'
@@ -28,7 +29,7 @@ export default function Home() {
       <div className="proj-grid">
         <div className="pcard all" onClick={() => open([])}>
           <div className="pcard-h"><h3>All clients</h3><span className="muted">{clients.length} clients · {scoped.length ? new Set(scoped.map(r => r.formName)).size : 0} projects</span></div>
-          <Stats s={total} />
+          <Stats s={total} forms={base.filter(r => !r.demo && latestForm(r.shopId)).length} />
           <button className="primary" onClick={e => { e.stopPropagation(); open([]) }}>Open analytics →</button>
         </div>
         {clients.map(c => {
@@ -49,7 +50,7 @@ export default function Home() {
                   {c.forms.map(f => <option key={f} value={f}>{projectLabel(f)} ({base.filter(r => r.formName === f).length})</option>)}
                 </select>
               )}
-              <Stats s={s} />
+              <Stats s={s} forms={recs.filter(r => !r.demo && latestForm(r.shopId)).length} />
               <div className="pcard-spark">
                 {weeks.length > 1 && <ResponsiveContainer><AreaChart data={weeks}><Area type="monotone" dataKey="v" stroke="#1e8e4e" fill="#8fd3a855" strokeWidth={2} dot={false} isAnimationActive={false} /></AreaChart></ResponsiveContainer>}
               </div>
@@ -62,12 +63,13 @@ export default function Home() {
   )
 }
 
-function Stats({ s }: { s: ReturnType<typeof statusSummary> }) {
+function Stats({ s, forms }: { s: ReturnType<typeof statusSummary>; forms: number }) {
   return (
     <div className="pstats">
       <div><b>{s.total.toLocaleString()}</b><span>Assignments</span></div>
       <div><b>{s.finalized.toLocaleString()}</b><span>Finalized</span></div>
       <div><b>{s.excluded.toLocaleString()}</b><span>Excluded</span></div>
+      <div><b>{forms.toLocaleString()}</b><span>Forms</span></div>
       <div className="bar"><i style={{ width: `${s.rate}%` }} /><span>{s.rate.toFixed(1)}% completion</span></div>
     </div>
   )

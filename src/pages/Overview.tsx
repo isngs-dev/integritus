@@ -14,7 +14,7 @@ export function useToggle(): Toggle {
 export const short = (s: string, n = 26) => (s.length > n ? s.slice(0, n - 1) + '…' : s)
 
 export default function Overview() {
-  const { filtered, scoped, filters } = useApp()
+  const { filtered, scoped, filters, setPage } = useApp()
   const toggle = useToggle()
   if (!filtered.length) return <Empty />
   const s = statusSummary(filtered)
@@ -24,7 +24,7 @@ export default function Overview() {
   const weeks = byWeek(filtered, filters).map(x => x.name)
   const spark = (fn: (rs: typeof filtered) => number) => weeks.map(w => fn(filtered.filter(r => { const x = r[filters.dateField]; return !!x && weekStart(x) === w })))
   const kpis: KpiProps[] = [
-    { label: 'Total assignments', value: s.total.toLocaleString(), icon: '▤', delta: d(s.total, p?.total), spark: spark(r => r.length) },
+    { label: 'Total assignments', value: s.total.toLocaleString(), icon: '▤', delta: d(s.total, p?.total), spark: spark(r => r.length), note: 'Click: all forms →', onClick: () => setPage('forms') },
     { label: 'Finalized', value: s.finalized.toLocaleString(), icon: '✓', color: '#3aa66a', delta: d(s.finalized, p?.finalized), spark: spark(r => statusSummary(r).finalized) },
     { label: 'Excluded', value: s.excluded.toLocaleString(), icon: '⊘', color: '#c19a6b', delta: d(s.excluded, p?.excluded), spark: spark(r => statusSummary(r).excluded), invert: true },
     { label: 'Other / pending', value: s.pending.toLocaleString(), icon: '◔', color: '#8a968f', delta: d(s.pending, p?.pending), invert: true },
