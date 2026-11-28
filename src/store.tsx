@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import original from './data/integritus.json'
 import { makeDemo } from './lib/demo'
 import { applyFilters } from './lib/analytics'
+import type { FormListSpec } from './lib/forms'
 import { emptyFilters, type Filters, type ImportLog, type RawRec, type Rec, type StoredDataset } from './lib/types'
 
 export const ORIGINAL_NAME = 'Integritus Inventory Jul–Sep 2026'
@@ -15,6 +16,7 @@ interface Ctx {
   dark: boolean; setDark: (b: boolean) => void
   present: boolean; setPresent: (b: boolean) => void
   openForm: string | null; setOpenForm: (shopId: string | null) => void
+  formList: FormListSpec | null; setFormList: (s: FormListSpec | null) => void
   datasets: StoredDataset[]; logs: ImportLog[]
   addDataset: (name: string, fileName: string, recs: RawRec[], dupes: number, skipped: number) => void
   removeDataset: (id: string) => void
@@ -34,6 +36,7 @@ export function Provider({ children }: { children: ReactNode }) {
   const [dark, setDark] = useState(() => load('ig.dark', false))
   const [present, setPresent] = useState(false)
   const [openForm, setOpenForm] = useState<string | null>(null)
+  const [formList, setFormList] = useState<FormListSpec | null>(null)
   const [datasets, setDatasets] = useState<StoredDataset[]>(() => load('ig.datasets', []))
   const [logs, setLogs] = useState<ImportLog[]>(() => load('ig.logs', []))
   const [edits, setEdits] = useState<Record<string, Partial<Rec>>>(() => load('ig.edits', {}))
@@ -68,7 +71,7 @@ export function Provider({ children }: { children: ReactNode }) {
     all, filtered, scoped, filters,
     setFilters: p => setF(f => ({ ...f, ...p })),
     resetFilters: () => setF(f => ({ ...emptyFilters, scope: f.scope })),
-    page, setPage: setPageS, dark, setDark, present, setPresent, openForm, setOpenForm, datasets, logs, loading,
+    page, setPage: setPageS, dark, setDark, present, setPresent, openForm, setOpenForm, formList, setFormList, datasets, logs, loading,
     addDataset: (name, fileName, recs, dupes, skipped) => {
       const id = 'up' + Date.now()
       setDatasets(d => [...d, { id, name, fileName, importedAt: new Date().toISOString(), records: recs }])

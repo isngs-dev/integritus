@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useApp } from '../store'
-import { formsByShop, fmtPct, latestForm, scoreColor, type FormRec } from '../lib/forms'
+import { formsByShop, fmtPct, latestForm, scoreColor, type FormRec, type ListRow } from '../lib/forms'
 import { fmtDate } from '../lib/dates'
+import { DataTable, statusColor, type Col } from './ui'
 
 /** Table cell: score of the latest form + button(s) that open the viewer. */
 export function FormCell({ shopId }: { shopId: string }) {
@@ -16,16 +17,50 @@ export function FormCell({ shopId }: { shopId: string }) {
   )
 }
 
+/** Popup list opened by the KPI cards: every form behind the number, each one opens its pages. */
+export function FormListModal() {
+  const { formList, setFormList, openForm, setOpenForm } = useApp()
+  useEffect(() => {
+    if (!formList) return
+    const h = (e: KeyboardEvent) => e.key === 'Escape' && !openForm && setFormList(null)
+    window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h)
+  }, [formList, openForm, setFormList])
+  if (!formList) return null
+  const cols: Col<ListRow>[] = [
+    { key: 'open', label: 'Form', get: r => (r.open ? 'open' : null), render: r => (r.open ? <button className="primary sm" onClick={() => setOpenForm(r.open)}>Open ↗</button> : <span className="na">no form</span>) },
+    { key: 'id', label: 'Shop ID', get: r => r.rec?.shopId ?? r.f?.shopId ?? null },
+    { key: 'proj', label: 'Project / Form', get: r => r.rec?.formName ?? r.f?.title ?? null },
+    { key: 'shop', label: 'Shop', get: r => (r.rec ? `${r.rec.shopCode} ${r.rec.shopName}`.trim() : null) },
+    { key: 'st', label: 'State', get: r => r.rec?.state ?? null },
+    { key: 'shopper', label: 'Shopper', get: r => r.rec?.shopper ?? r.f?.shopper ?? null },
+    { key: 'status', label: 'Status', get: r => r.rec?.status ?? null, render: r => (r.rec ? <span className="badge" style={{ background: statusColor(r.rec.status) + '22', color: statusColor(r.rec.status) }}>{r.rec.status}</span> : <span className="na">-</span>) },
+    { key: 'v', label: 'Version', get: r => r.f?.v ?? null, num: true, render: r => (r.f ? `Form ${r.f.v}` : <span className="na">-</span>) },
+    { key: 'score', label: 'Score', get: r => r.f?.pct ?? null, num: true, render: r => (r.f ? <b style={{ color: scoreColor(r.f.pct) }}>{fmtPct(r.f.pct)}</b> : <span className="na">-</span>) },
+  ]
+  return (
+    <div className="modal" onClick={() => setFormList(null)}>
+      <div className="modal-b formlist" onClick={e => e.stopPropagation()}>
+        <div className="fv-head">
+          <div><h3>{formList.title}</h3><p className="muted">{formList.rows.length.toLocaleString()} {formList.sub ?? 'rows'} · click “Open form” to see the actual form pages</p></div>
+          <button className="ghost" onClick={() => setFormList(null)} aria-label="Close">✕</button>
+        </div>
+        <DataTable rows={formList.rows} cols={cols} rowKey={r => r.key} pageSize={12} />
+      </div>
+    </div>
+  )
+}
+
 function Field({ k, v }: { k: string; v: string }) { return <div><span className="muted">{k}</span><b>{v}</b></div> }
 
 export default function FormViewer() {
   const { openForm, setOpenForm, all } = useApp()
-  const versions = openForm ? formsByShop.get(openForm) ?? [] : []
+  const [sid, vq] = (openForm ?? '').split('|')
+  const versions = openForm ? formsByShop.get(sid) ?? [] : []
   const [vi, setVi] = useState(0)
   const [text, setText] = useState<string | null>(null)
   const [showText, setShowText] = useState(false)
   const [lb, setLb] = useState<number | null>(null) // open page in the lightbox (1-based)
-  useEffect(() => { setVi(Math.max(0, versions.length - 1)); setShowText(false); setText(null); setLb(null) }, [openForm]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const k = vq ? versions.findIndex(x => String(x.v) === vq) : -1; setVi(k >= 0 ? k : Math.max(0, versions.length - 1)); setShowText(false); setText(null); setLb(null) }, [openForm]) // eslint-disable-line react-hooks/exhaustive-deps
   const f: FormRec | undefined = versions[Math.min(vi, versions.length - 1)]
   useEffect(() => {
     if (!showText || !f) return
@@ -45,7 +80,7 @@ export default function FormViewer() {
     window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h)
   }, [openForm, setOpenForm, lb, vi, versions])
   if (!openForm || !f) return null
-  const rec = all.find(r => r.shopId === openForm && !r.demo)
+  const rec = all.find(r => r.shopId === sid && !r.demo)
   const scored = f.sections.filter(s => s.p != null)
   const np = f.np ?? 0
   const src = (i: number) => `${import.meta.env.BASE_URL}formpages/${f.id}/${i}.webp`

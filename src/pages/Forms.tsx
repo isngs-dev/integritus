@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Tooltip, XAxis, YAxis, ResponsiveContainer } from 'recharts'
 import { useApp } from '../store'
 import { client } from '../lib/analytics'
-import { FORMS, clientOfTitle, fmtPct, formsByShop, latestForm, scoreColor, type FormRec } from '../lib/forms'
+import { FORMS, clientOfTitle, fmtPct, formRows, formsByShop, latestForm, scoreColor, type FormRec, type ListMode } from '../lib/forms'
 import { monthLabel } from '../lib/dates'
 import { Card, ChartCard, ChartTip, DataTable, Empty, Kpi, PALETTE, statusColor, type Col } from '../components/ui'
 import { FormCell } from '../components/FormViewer'
@@ -14,7 +14,8 @@ const avg = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length
 interface Row { r: Rec; f?: FormRec; n: number }
 
 export default function Forms() {
-  const { filtered, all, setOpenForm } = useApp()
+  const { filtered, all, setOpenForm, setFormList } = useApp()
+  const list = (mode: ListMode, title: string, sub: string) => () => setFormList({ title, sub, rows: formRows(filtered, mode) })
   const [show, setShow] = useState<'all' | 'with' | 'without'>('all')
   const rows = useMemo<Row[]>(() => filtered.map(r => {
     const f = r.demo ? undefined : latestForm(r.shopId)
@@ -70,12 +71,12 @@ export default function Forms() {
   return (
     <>
       <div className="kpis">
-        <Kpi label="Total assignments" value={rows.length.toLocaleString()} icon="▤" note="in current filters" />
-        <Kpi label="Assignments with a form" value={withForm.length.toLocaleString()} icon="❏" color="#3aa66a" note={`${rows.length ? ((withForm.length / rows.length) * 100).toFixed(1) : 0}% have a form PDF`} />
-        <Kpi label="Form files" value={files.toLocaleString()} icon="⎘" color="#8b5e3c" note="all versions (Form 1 + Form 2)" />
-        <Kpi label="Average form score" value={mean == null ? '-' : mean.toFixed(1) + '%'} icon="%" color="#1e8e4e" note={`${scored.length} scored forms`} />
-        <Kpi label="Scored 90% or more" value={pcts.filter(p => p >= 90).length.toLocaleString()} icon="✓" color="#3aa66a" note="strong forms" />
-        <Kpi label="Scored below 70%" value={pcts.filter(p => p < 70).length.toLocaleString()} icon="⚠" color="#a1422b" note="needs attention" />
+        <Kpi label="Total assignments" value={rows.length.toLocaleString()} icon="▤" note="Tap: all assignments & forms →" onClick={list("assignments", "Total assignments", "assignments")} />
+        <Kpi label="Assignments with a form" value={withForm.length.toLocaleString()} icon="❏" color="#3aa66a" note={`${rows.length ? ((withForm.length / rows.length) * 100).toFixed(1) : 0}% · tap to open forms →`} onClick={list("withForm", "Assignments with a form", "assignments with a form")} />
+        <Kpi label="Form files" value={files.toLocaleString()} icon="⎘" color="#8b5e3c" note="Form 1 + Form 2 · tap →" onClick={list("files", "All form files", "form files")} />
+        <Kpi label="Average form score" value={mean == null ? '-' : mean.toFixed(1) + '%'} icon="%" color="#1e8e4e" note={`${scored.length} scored forms · tap →`} onClick={list("scored", "Scored forms (highest first)", "scored forms")} />
+        <Kpi label="Scored 90% or more" value={pcts.filter(p => p >= 90).length.toLocaleString()} icon="✓" color="#3aa66a" note="strong forms · tap →" onClick={list("high", "Forms scored 90% or more", "forms")} />
+        <Kpi label="Scored below 70%" value={pcts.filter(p => p < 70).length.toLocaleString()} icon="⚠" color="#a1422b" note="needs attention · tap →" onClick={list("low", "Forms scored below 70% (lowest first)", "forms")} />
       </div>
 
       {withForm.length === 0 ? <Card><Empty text="No form PDFs are linked to the assignments in the current filters." /></Card> : (

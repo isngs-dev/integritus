@@ -6,7 +6,7 @@ import Home, { projectLabel } from './pages/Home'
 import { client } from './lib/analytics'
 import { Projects, Shoppers, Time } from './pages/Analytics'
 import Forms from './pages/Forms'
-import FormViewer from './components/FormViewer'
+import FormViewer, { FormListModal } from './components/FormViewer'
 import Geo from './pages/Geo'
 import Insights from './pages/Insights'
 import Records from './pages/Records'
@@ -60,6 +60,7 @@ function Shell() {
         {cur.id !== 'home' && cur.id !== 'data' && cur.id !== 'reports' && <Crumb />}
         <div className="content" key={cur.id + tick}>{loading ? <div className="loading"><div className="spin" />Loading data…</div> : cur.el}</div>
       </main>
+      <FormListModal />
       <FormViewer />
     </div>
   )

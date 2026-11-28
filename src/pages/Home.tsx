@@ -3,13 +3,13 @@ import { Area, AreaChart, ResponsiveContainer } from 'recharts'
 import { useApp } from '../store'
 import { applyFilters, byWeek, client, statusSummary } from '../lib/analytics'
 import { Empty } from '../components/ui'
-import { latestForm } from '../lib/forms'
+import { formRows, latestForm, type FormListSpec } from '../lib/forms'
 
 export const projectLabel = (formName: string) => formName.split(':').slice(1).join(':').trim() || formName
 const ALL = '__all__'
 
 export default function Home() {
-  const { all, scoped, filters, setFilters, setPage } = useApp()
+  const { all, scoped, filters, setFilters, setPage, setFormList } = useApp()
   const [pick, setPick] = useState<Record<string, string>>({})
   // cards react to every filter except the project filter itself
   const base = useMemo(() => applyFilters(all, { ...filters, projects: [] }), [all, filters])
@@ -19,6 +19,7 @@ export default function Home() {
     return [...m].map(([name, forms]) => ({ name, forms: [...forms].sort() })).sort((a, b) => base.filter(r => client(r.formName) === b.name).length - base.filter(r => client(r.formName) === a.name).length)
   }, [scoped, base])
 
+  const spec = (name: string, rs: typeof base): FormListSpec => ({ title: `${name} — forms`, sub: 'assignments with a form', rows: formRows(rs, 'withForm') })
   const open = (forms: string[]) => { setFilters({ projects: forms }); setPage('overview') }
   if (!clients.length) return <Empty text="No data in this dataset scope." />
   const total = statusSummary(base)
@@ -29,7 +30,7 @@ export default function Home() {
       <div className="proj-grid">
         <div className="pcard all" onClick={() => open([])}>
           <div className="pcard-h"><h3>All clients</h3><span className="muted">{clients.length} clients · {scoped.length ? new Set(scoped.map(r => r.formName)).size : 0} projects</span></div>
-          <Stats s={total} forms={base.filter(r => !r.demo && latestForm(r.shopId)).length} />
+          <Stats s={total} forms={base.filter(r => !r.demo && latestForm(r.shopId)).length} onForms={() => setFormList(spec('All clients', base))} />
           <button className="primary" onClick={e => { e.stopPropagation(); open([]) }}>Open analytics →</button>
         </div>
         {clients.map(c => {
@@ -50,7 +51,7 @@ export default function Home() {
                   {c.forms.map(f => <option key={f} value={f}>{projectLabel(f)} ({base.filter(r => r.formName === f).length})</option>)}
                 </select>
               )}
-              <Stats s={s} forms={recs.filter(r => !r.demo && latestForm(r.shopId)).length} />
+              <Stats s={s} forms={recs.filter(r => !r.demo && latestForm(r.shopId)).length} onForms={() => setFormList(spec(sel === ALL ? c.name : projectLabel(sel), recs))} />
               <div className="pcard-spark">
                 {weeks.length > 1 && <ResponsiveContainer><AreaChart data={weeks}><Area type="monotone" dataKey="v" stroke="#1e8e4e" fill="#8fd3a855" strokeWidth={2} dot={false} isAnimationActive={false} /></AreaChart></ResponsiveContainer>}
               </div>
@@ -63,13 +64,13 @@ export default function Home() {
   )
 }
 
-function Stats({ s, forms }: { s: ReturnType<typeof statusSummary>; forms: number }) {
+function Stats({ s, forms, onForms }: { s: ReturnType<typeof statusSummary>; forms: number; onForms: () => void }) {
   return (
     <div className="pstats">
       <div><b>{s.total.toLocaleString()}</b><span>Assignments</span></div>
       <div><b>{s.finalized.toLocaleString()}</b><span>Finalized</span></div>
       <div><b>{s.excluded.toLocaleString()}</b><span>Excluded</span></div>
-      <div><b>{forms.toLocaleString()}</b><span>Forms</span></div>
+      <div className="clk" role="button" onClick={e => { e.stopPropagation(); onForms() }} title="Open these forms"><b>{forms.toLocaleString()}</b><span>Forms ↗</span></div>
       <div className="bar"><i style={{ width: `${s.rate}%` }} /><span>{s.rate.toFixed(1)}% completion</span></div>
     </div>
   )
