@@ -1,0 +1,237 @@
+CURRENT FONT SIZE: Large
+Speedway: Delivery Verification Audit 7-MD
+00:05 0%:Overall Score (0/1)
+--%: General Information (/)
+7-ELEVEN 43626 - 43626 0%: Delivery Verification (0/1)
+6800 S ARCHER RD --%: Comments (/)
+BEDFORD PARK IL 60501 US --%: Photo Uploads (/)
+[phone removed] --%: Additional Uploads (/)
+Location: 43626 (ref#7588) --%: Client Recommendations (/)
+District:
+Region: Location Avg Y2026 (1 shops): --
+Survey Avg Y2026 (2271 shops): 36.31%
+Click here if manager information is not correct
+* N/A answers are omitted from scoring (total
+Shop Date: 07/02/2026
+Hours: -- possible points will vary from shop to shop)
+Days of the week: --
+Due Date: 07/02/2026
+Submission Date: 07/02/2026
+Submission Due Date: 07/02/2026
+Reporting Date: 07/02/2026
+Shopper #97: Brian Perron
+Shopper Phone #: [phone removed]
+Shop Ref#: 39792
+Presto Ref#: 22298696
+Download Guidelines
+Spell Check All Include text answers
+General Information
+Date of Delivery 07 / 02 / 2026
+Inventory
+Verification:
+Expected delivery 11 : 30 AM PM
+time:
+Reported delivery 11 : 30 AM PM
+time:
+Store Number: 43626
+Associate on duty Daisy
+at the time of the
+audit:
+Day of the week: 0/0 Thursday
+Inventory No Audit Completed
+0/0
+Verification Type:
+Time in: 10 : 42 AM PM
+Time out: 10 : 45 AM PM
+The timing on this question will reflect the time spent waiting on the delivery truck, 7MD, or in
+cases where the associate was verifying the program with their supervisor.
+Times written in 0hr, 48min,00sec
+Hours, Mins,
+Seconds,
+Example 0hr,
+6min,00sec
+You will need to
+select the
+answers
+provided in this
+text box to the
+dropdowns
+below.
+Total time spent 48 min 0 sec
+waiting to begin
+the delivery
+verification:
+The timing on this question will reflect the time spent actually conducting the delivery
+verification audit.
+Times written in 0hr, 3min,00sec
+Hours, Mins,
+Seconds,
+Example 0hr,
+6min,00sec
+You will need to
+select the
+answers
+provided in this
+text box to the
+dropdowns
+below.
+Total time spent 3 min 0 sec
+conducting the
+delivery
+verification:
+Delivery Verification
+0% (0/1)
+Were you Yes No
+successful in
+conducting the 0/1
+delivery
+verification audit?
+Were you present Yes No
+to conduct the
+0/0
+delivery driver
+check-in?
+Total number of
+items or totes
+scanned:
+How many totes Select One
+had zip ties
+attached to them
+when you 0/0
+conducted the
+inventory
+verification?
+Please check the fill rate percentage from the audit screen picture. The number should be
+written as it shows on that screen. For example, the scanners are now showing non-rounded
+percentages. (99.87%)
+What was the total
+fill rate percentage
+from the audit
+report screen?
+Did you have any Yes No
+issues while
+completing or
+0/0
+attempting the
+delivery
+verification?
+If yes, what issue Schedule Issue (Early or late truck delivery)
+did you encounter:
+0/0
+(Please check all
+that apply)
+You should only contact your Integritus business partners for major issues or concerns.
+Please see the provided FAQ (Frequently asked questions page) provided to you for more
+information on this.
+If yes, did you Yes No
+report this concern
+0/0
+to your Integritus
+business partner?
+Comments
+Here is an example of an acceptable narrative for this project:
+On 6-15-23, at approximately 12:28 AM, the auditor visited Speedway Location #3533.
+A delivery verification audit was conducted for this date's Coremark/EBY delivery.
+No issues were noted during the audit process.
+Audit submitted as required.
+Comments:
+Spell Check
+On 7-2-26, at approximately 10:42 AM, the auditor visited Speedway Location 
+#43626
+A delivery verification audit was attempted for this date's Coremark/EBY delivery.
+The truck was scheduled for 11:30 am.
+When I went inside to check in, I was told the truck is scheduled for tuesdays &
+Fridays now for this location.
+As stated above, the truck was scheduled for 11:30 AM.
+Due to the fact that the times giving to me were incorrect for the past three days.
+I went in early to verify that the truck was actually scheduled for today.
+I was told by the manager that their schedule changed to tuesday's and fridays.
+I notified Mike Miller immediately of the situation. 
+Comments on schedule or other issues encountered. Visible to Integritus and auditors only.
+Spell Check
+As stated above, the truck was scheduled for 11:30 AM. Due to the fact that the
+times giving to me were incorrect for the past three days. I went in early to verify
+that the truck was actually scheduled for today. I was told by the manager that their
+schedule changed to tuesday's and fridays. I notified Mike Miller immediately of the
+situation.
+Photo Uploads:
+Please take a clear straight picture of the front of the location to include the main entrance.
+Front of Store: Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Photo Upload of Upload
+the delivery items:
+Delivery Receipt Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Here is an example of the Delivery Audit Report screen on the handheld device that you will
+take a photo of after finishing your scan.
+The 7MD device uses a touch screen. To access this report you will follow the following
+instructions.:
+1) At the completion of your audit, you will select the delivery audit icon on your 7MD device.
+2) Select the delivery audit report button. This should bring up the audit that you just
+completed.
+3) Select your audit. This should open up the audit reports screen that will show you your
+accuracy percentage and the total items counted.
+It will look similar to the screen below. Here is an example of the Delivery Audit Report screen
+on the handheld device that you will take a photo of after finishing your scan.
+Photo of Delivery Upload
+Audit Report
+screen:
+Additional Uploads
+Additional Photo Upload
+Upload if Needed:
+Additional Photo Upload
+Upload if Needed:
+Additional Photo Upload
+Upload if Needed:
+Editor Section
+Address: 6800 S ARCHER RD
+City: BEDFORD PARK IL 60501 US
+Issues Noted: 0/0 Schedule Issue
+Result: 0/0 No Audit Completed
+Process Failure: 0/0 Schedule Issue
+Editor Comments:
+Spell Check
+7/5- Finalized - iSN
+7/3 - Incomplete- iSN
+In this report, you have not clearly mentioned your issue noted during the audit
+process it shows that the Expected delivery time and Reported delivery time are the
+same and no schedule issue is seen but it is mentioned as a schedule issue. Could
+you please clarify the timings?
+Spell Check All Include text answers
+00:05
+REVIEWER CONTROLS
+* SHOP STATUS Finalized Reviewed By iSN Finalized By
+* REVIEW HISTORY Reviewer Status Date/Time
+DETAILS Geeta Kamath Finalized 07-05-2026 1:47:20 pm
+[3 Total] Geeta Kamath Incomplete 07-03-2026 12:18:26 pm
+* EVENT LOG view all 9
+Last Event: Review (Geeta Kamath 07/05/2026 at 1:47 PM)
+events
+* SHOPPER GRADE 10 * SHOPPER PAY Paid on 08/25/26
+* CONTACT SHOPPER
+WhatsApp is not available for this shopper (no opt-in or invalid phone number).
+* EMAIL SHOPPER
+FROM: [email removed]
+REPLY-TO: [email removed] (reviewer's email)
+TO: [email removed]
+Comments to shopper
+Send comments to shopper
+* ADD PRIVATE COMMENT to shopper record (not visible to shopper) view shopper's log
+* ADD A SHOPPER CITATION to shopper's record
+* EMAIL a link to this shop to:
+(email address 1)
+(email address 2)
+Send score-triggered email if applicable
+Send email to selected manager types (manager triggers)
+Send PDF attachment to selected manager types (PDFs emailed nightly)
+The FROM and REPLY-TO address from the SHOPPER COMMENTS section will be used.
+* SHOP PROCESS OPTIONS
+Overwrite the Report Date for this shop with the Shop Date
+Shop Set Up Company View Shopper's Edit View Clone Shop Dump Mode
+UPDATE SURVEY
+>
+Jump to controls 00:05

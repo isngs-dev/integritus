@@ -132,7 +132,7 @@ function SpeedwayAnswers({ f, sp }: { f: FormRec; sp: SpRec }) {
 }
 
 /** The form as a PDF-style reader: every page stacked top to bottom in one scroll, with page jump, zoom and full-screen. */
-function PdfPages({ id, np, title, full, setFull }: { id: string; np: number; title: string; full: boolean; setFull: (v: boolean) => void }) {
+function PdfPages({ id, np, title, full, setFull, letter }: { id: string; np: number; title: string; full: boolean; setFull: (v: boolean) => void; letter?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [zoom, setZoom] = useState(100)
   const [cur, setCur] = useState(1)
@@ -167,7 +167,7 @@ function PdfPages({ id, np, title, full, setFull }: { id: string; np: number; ti
       <div className="pdf-scroll" ref={ref} onScroll={onScroll} tabIndex={0}>
         <div className="pdf-col" style={{ ['--z' as string]: zoom / 100 }}>
           {Array.from({ length: np }, (_, i) => i + 1).map(i => (
-            <figure key={i} className="pdf-page"><img src={src(i)} loading="lazy" alt={`${title} page ${i}`} /><figcaption>Page {i} of {np}</figcaption></figure>
+            <figure key={i} className="pdf-page" style={{ aspectRatio: letter ? '612/792' : '794/1123' }}><img src={src(i)} loading="lazy" alt={`${title} page ${i}`} /><figcaption>Page {i} of {np}</figcaption></figure>
           ))}
         </div>
       </div>
@@ -219,7 +219,7 @@ export default function FormViewer() {
           <div><b>Overall score</b><br /><span className="muted">{f.got ?? '-'} / {f.max ?? '-'} points{f.groupAvg != null ? ` · group avg ${f.groupAvg}%` : ''}</span></div>
         </div>
         <h4>Form pages <small className="muted">{np > 0 ? `(${np} pages · scroll down to read the whole form)` : ''}</small></h4>
-        {np > 0 ? <PdfPages id={f.id} np={np} title={`${f.title} · Form ${f.v}`} full={full} setFull={setFull} /> : <p className="muted">Page images are not available for this form.</p>}
+        {np > 0 ? <PdfPages id={f.id} np={np} title={`${f.title} · Form ${f.v}`} full={full} setFull={setFull} letter={f.file.endsWith('.html')} /> : <p className="muted">Page images are not available for this form.</p>}
         {spOf(f.id) && <SpeedwayAnswers f={f} sp={spOf(f.id)!} />}
         {(() => { const sv = surveyOf(f); return sv ? <UslsAnswers f={f} u={sv.forms[f.id]} sv={sv} /> : null })()}
         <div className="fv-grid">

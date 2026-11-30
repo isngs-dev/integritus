@@ -4,6 +4,7 @@ import { geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import topo from 'us-atlas/states-albers-10m.json'
 import { useApp } from '../store'
+import { withFormOnly } from '../lib/formonly'
 import { fmtDate } from '../lib/dates'
 import { fmtPct } from '../lib/forms'
 import {
@@ -76,8 +77,8 @@ function QCard({ st, onPick }: { st: QStat; onPick: (q: Q, idx: number) => void 
 
 /* ---------------- page ---------------- */
 export default function Dragon() {
-  const { filtered, setFormList, setOpenForm } = useApp()
-  const base = useMemo(() => buildEvals(filtered), [filtered])
+  const { filtered, all, filters, setFormList, setOpenForm } = useApp()
+  const base = useMemo(() => buildEvals(withFormOnly(filtered, all, filters)), [filtered, all, filters])
   const [sel, setSel] = useState('')
   const shoppers = useMemo(() => {
     const m = new Map<string, number>()

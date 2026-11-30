@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useApp } from '../store'
+import { withFormOnly } from '../lib/formonly'
 import { fmtDate } from '../lib/dates'
 import { fmtPct } from '../lib/forms'
 import { STATE_NAMES, bandInk } from '../lib/speedway'
@@ -74,8 +75,8 @@ function UCard({ st, onPick }: { st: UStat; onPick: (q: UQ, idx: number) => void
 
 /** Dragon View for one survey form (US LawShield Partner Survey, Yale Vehicle Inspection Audit, …). */
 export default function DragonSurvey({ sv }: { sv: Survey }) {
-  const { filtered, setFormList, setOpenForm } = useApp()
-  const base = useMemo(() => buildUEvals(filtered, sv), [filtered, sv])
+  const { filtered, all, filters, setFormList, setOpenForm } = useApp()
+  const base = useMemo(() => buildUEvals(withFormOnly(filtered, all, filters), sv), [filtered, all, filters, sv])
   const [sel, setSel] = useState('')
   const shoppers = useMemo(() => {
     const m = new Map<string, number>()
