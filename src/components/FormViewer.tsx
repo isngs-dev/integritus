@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { answerRows, spOf, type SpRec } from '../lib/speedway'
 import { surveyOf, uAnswerRows, type Survey, type UForm } from '../lib/usls'
 import { useApp } from '../store'
@@ -131,6 +131,50 @@ function SpeedwayAnswers({ f, sp }: { f: FormRec; sp: SpRec }) {
   )
 }
 
+/** The form as a PDF-style reader: every page stacked top to bottom in one scroll, with page jump, zoom and full-screen. */
+function PdfPages({ id, np, title, full, setFull }: { id: string; np: number; title: string; full: boolean; setFull: (v: boolean) => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [zoom, setZoom] = useState(100)
+  const [cur, setCur] = useState(1)
+  useEffect(() => { setCur(1); ref.current?.scrollTo({ top: 0 }) }, [id])
+  const pages = () => Array.from(ref.current?.querySelectorAll<HTMLElement>('.pdf-page') ?? [])
+  const onScroll = () => {
+    const el = ref.current; if (!el) return
+    const mid = el.scrollTop + el.clientHeight * 0.35
+    let c = 1
+    pages().forEach((k, i) => { if (k.offsetTop <= mid) c = i + 1 })
+    setCur(c)
+  }
+  const go = (p: number) => { const el = ref.current, k = pages()[p - 1]; if (el && k) el.scrollTo({ top: k.offsetTop - 8, behavior: 'smooth' }) }
+  const src = (i: number) => `${import.meta.env.BASE_URL}formpages/${id}/${i}.webp`
+  return (
+    <div className={`pdf ${full ? 'full' : ''}`}>
+      <div className="pdf-bar">
+        <b className="pdf-t">{full ? title : 'Form PDF'}</b>
+        <span className="pdf-pg">
+          <button className="ghost sm" disabled={cur <= 1} onClick={() => go(cur - 1)} title="Previous page">▲</button>
+          <select value={cur} onChange={e => go(+e.target.value)} aria-label="Go to page">{Array.from({ length: np }, (_, i) => <option key={i} value={i + 1}>Page {i + 1}</option>)}</select>
+          <span className="muted">of {np}</span>
+          <button className="ghost sm" disabled={cur >= np} onClick={() => go(cur + 1)} title="Next page">▼</button>
+        </span>
+        <span className="pdf-zoom">
+          <button className="ghost sm" disabled={zoom <= 60} onClick={() => setZoom(z => z - 20)} title="Zoom out">−</button>
+          <button className="ghost sm" onClick={() => setZoom(100)} title="Reset zoom">{zoom}%</button>
+          <button className="ghost sm" disabled={zoom >= 220} onClick={() => setZoom(z => z + 20)} title="Zoom in">+</button>
+        </span>
+        <button className="ghost sm" onClick={() => setFull(!full)} title={full ? 'Exit full screen' : 'Full screen'}>{full ? '✕ Close' : '⛶ Full screen'}</button>
+      </div>
+      <div className="pdf-scroll" ref={ref} onScroll={onScroll} tabIndex={0}>
+        <div className="pdf-col" style={{ ['--z' as string]: zoom / 100 }}>
+          {Array.from({ length: np }, (_, i) => i + 1).map(i => (
+            <figure key={i} className="pdf-page"><img src={src(i)} loading="lazy" alt={`${title} page ${i}`} /><figcaption>Page {i} of {np}</figcaption></figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function FormViewer() {
   const { openForm, setOpenForm, all } = useApp()
   const [sid, vq] = (openForm ?? '').split('|')
@@ -138,8 +182,8 @@ export default function FormViewer() {
   const [vi, setVi] = useState(0)
   const [text, setText] = useState<string | null>(null)
   const [showText, setShowText] = useState(false)
-  const [lb, setLb] = useState<number | null>(null) // open page in the lightbox (1-based)
-  useEffect(() => { const k = vq ? versions.findIndex(x => String(x.v) === vq) : -1; setVi(k >= 0 ? k : Math.max(0, versions.length - 1)); setShowText(false); setText(null); setLb(null) }, [openForm]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [full, setFull] = useState(false) // PDF reader in full screen
+  useEffect(() => { const k = vq ? versions.findIndex(x => String(x.v) === vq) : -1; setVi(k >= 0 ? k : Math.max(0, versions.length - 1)); setShowText(false); setText(null); setFull(false) }, [openForm]) // eslint-disable-line react-hooks/exhaustive-deps
   const f: FormRec | undefined = versions[Math.min(vi, versions.length - 1)]
   useEffect(() => {
     if (!showText || !f) return
@@ -150,19 +194,13 @@ export default function FormViewer() {
   }, [showText, f?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!openForm) return
-    const np = versions[Math.min(vi, versions.length - 1)]?.np ?? 0
-    const h = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { if (lb != null) setLb(null); else setOpenForm(null) }
-      else if (lb != null && e.key === 'ArrowRight') setLb(p => Math.min(np, (p ?? 1) + 1))
-      else if (lb != null && e.key === 'ArrowLeft') setLb(p => Math.max(1, (p ?? 1) - 1))
-    }
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (full) setFull(false); else setOpenForm(null) } }
     window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h)
-  }, [openForm, setOpenForm, lb, vi, versions])
+  }, [openForm, setOpenForm, full])
   if (!openForm || !f) return null
   const rec = all.find(r => r.shopId === sid && !r.demo)
   const scored = f.sections.filter(s => s.p != null)
   const np = f.np ?? 0
-  const src = (i: number) => `${import.meta.env.BASE_URL}formpages/${f.id}/${i}.webp`
   return (
     <div className="modal" onClick={() => setOpenForm(null)}>
       <div className="modal-b formview" onClick={e => e.stopPropagation()}>
@@ -180,12 +218,8 @@ export default function FormViewer() {
           <div className="fv-big" style={{ color: scoreColor(f.pct) }}>{fmtPct(f.pct)}</div>
           <div><b>Overall score</b><br /><span className="muted">{f.got ?? '-'} / {f.max ?? '-'} points{f.groupAvg != null ? ` · group avg ${f.groupAvg}%` : ''}</span></div>
         </div>
-        <h4>Form pages {np > 0 && <small className="muted">({np} pages · click a page to open it)</small>}</h4>
-        {np > 0 ? (
-          <div className="fv-pages">{Array.from({ length: np }, (_, i) => i + 1).map(i => (
-            <button key={i} className="fv-thumb" onClick={() => setLb(i)} title={`Open page ${i}`}><img src={src(i)} loading="lazy" alt={`Form ${f.shopId} page ${i}`} /><span>{i}</span></button>
-          ))}</div>
-        ) : <p className="muted">Page images are not available for this form.</p>}
+        <h4>Form pages <small className="muted">{np > 0 ? `(${np} pages · scroll down to read the whole form)` : ''}</small></h4>
+        {np > 0 ? <PdfPages id={f.id} np={np} title={`${f.title} · Form ${f.v}`} full={full} setFull={setFull} /> : <p className="muted">Page images are not available for this form.</p>}
         {spOf(f.id) && <SpeedwayAnswers f={f} sp={spOf(f.id)!} />}
         {(() => { const sv = surveyOf(f); return sv ? <UslsAnswers f={f} u={sv.forms[f.id]} sv={sv} /> : null })()}
         <div className="fv-grid">
@@ -213,18 +247,6 @@ export default function FormViewer() {
         <button className="ghost" onClick={() => setShowText(s => !s)}>{showText ? 'Hide' : 'Show'} full form text</button>
         {showText && <pre className="fv-text">{text ?? 'Loading…'}</pre>}
       </div>
-      {lb != null && np > 0 && (
-        <div className="lightbox" onClick={e => { e.stopPropagation(); setLb(null) }}>
-          <div className="lb-bar" onClick={e => e.stopPropagation()}>
-            <button className="ghost" disabled={lb <= 1} onClick={() => setLb(lb - 1)}>‹ Prev</button>
-            <span>{f.title} · Form {f.v} · page {lb} / {np}</span>
-            <button className="ghost" disabled={lb >= np} onClick={() => setLb(lb + 1)}>Next ›</button>
-            <a className="ghost" href={src(lb)} target="_blank" rel="noreferrer">Open image ↗</a>
-            <button className="ghost" onClick={() => setLb(null)}>✕</button>
-          </div>
-          <div className="lb-img" onClick={e => e.stopPropagation()}><img src={src(lb)} alt={`Page ${lb}`} /></div>
-        </div>
-      )}
     </div>
   )
 }
