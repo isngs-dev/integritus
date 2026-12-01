@@ -30,7 +30,7 @@ const NAV = [
 ]
 
 function Shell() {
-  const { page, setPage, dark, setDark, present, setPresent, filtered, filters, setFilters, scoped, loading } = useApp()
+  const { page, setPage, dark, setDark, present, setPresent, filtered, filters, setFilters, scoped, loading, formsRev } = useApp()
   const [collapsed, setCollapsed] = useState(false)
   const [mobile, setMobile] = useState(false)
   const [auto, setAuto] = useState(false)
@@ -60,7 +60,7 @@ function Shell() {
         </header>
         {cur.id !== 'data' && cur.id !== 'reports' && <div className="filters-wrap"><FilterBar /></div>}
         {cur.id !== 'home' && cur.id !== 'data' && cur.id !== 'reports' && <Crumb />}
-        <div className="content" key={cur.id + tick}>{loading ? <div className="loading"><div className="spin" />Loading data…</div> : cur.el}</div>
+        <div className="content" key={cur.id + tick + ':' + formsRev}>{loading ? <div className="loading"><div className="spin" />Loading data…</div> : cur.el}</div>
       </main>
       <FormListModal />
       <FormViewer />

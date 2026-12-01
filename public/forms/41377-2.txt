@@ -1,5 +1,6 @@
+CURRENT FONT SIZE: Large
 Yale Appliance: Vehicle Inspection Audit
-03:02 85%:Overall Score (29/34)
+00:05 85%:Overall Score (29/34)
 --%: General Information (/)
 Andrew Caridi - FI10 78%: Exterior (7/9)
 42 Leonard Street 75%: Interior & Cleanliness (3/4)
@@ -8,8 +9,8 @@ Team Member or Location: FI10 (ref#5811) 83%: Compliance (10/12)
 Store Sales Team: --%: Vehicle Photos (/)
 Corporate Sales : --%: Client Recommendations (/)
 Group: Field Install
-Team Member or Location Avg Y2026 (1 shops): 100%
-Click here if manager information is not correct Survey Avg Y2026 (98 shops): 84.74%
+Team Member or Location Avg Y2026 (2 shops): 92.5%
+Click here if manager information is not correct Survey Avg Y2026 (129 shops): 86.09%
 Shop Date: 08/27/2026
 Hours: -- * Ignore unanswered questions the same way Presto does
 Days of the week: -- * N/A answers are omitted from scoring (total possible points will
@@ -18,11 +19,13 @@ Submission Date: 08/27/2026
 Submission Due Date: 08/27/2026 GPS Verifier (go to GPS Verifier mobile app):
 Reporting Date: 08/27/2026 No Code Entered
 Shopper #956: Bryan Harris
+Shopper Phone #: [phone removed]
 Shop Ref#: 41377
 Presto Ref#: 22996328
 Download Guidelines
+Spell Check All Include text answers
 General Information:
-Date of Audit: 8/27/2026 Clear Answer
+Date of Audit: 08 / 27 / 2026
 Time In: 8 : 18 AM PM
 Time Out: 8 : 26 AM PM
 Yale Team Member(s): Andrew Caridi
@@ -45,6 +48,9 @@ N/A
 5/5 No
 N/A
 Additional Upload: Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Additional Upload: Upload
 Interior & Cleanliness
 75% (3/4)
@@ -100,6 +106,7 @@ Not Applicable
 N/A
 Comments/Notes:
 Comments:
+Spell Check
 On August 27th, 2026, a vehicle inspection was conducted on install technician
 Andrew Caridi's vehicle.
 During the inspection, Mr. Caridi was helpful, friendly, and professional.
@@ -111,20 +118,59 @@ It was accessible enough to inspect.
 All safety equipment and required documentation were found in the vehicle.
 No unauthorized items were found during the inspection.
 Vehicle Photos
-Front Picture
+Front Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Rear Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 License Plate Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Inspection Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Interior Photos
 Front Cabin Photo Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Maintenance Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Mileage and display photo Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Front Cabin Photo to include camera view Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Rear Compartment Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Backseat or trunk if applicable Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Team member(s) photo: Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Geo-Location
 42.267519400406115,-70.8478212617117,2026-08-27T08:19:00-04:00,13.724102196836592
 Additional Photos
@@ -134,3 +180,36 @@ Additional Upload: Upload
 Additional Upload: Upload
 Additional Upload: Upload
 Editors' Comments:
+Spell Check
+8/28 - Finalized - iSN
+Spell Check All Include text answers
+00:05
+REVIEWER CONTROLS
+* SHOP STATUS Finalized Reviewed By iSN Finalized By
+* REVIEW HISTORY DETAILS Reviewer Status Date/Time
+[1 Total] Geeta Kamath Finalized 08-28-2026 1:44:01 am
+* EVENT LOG view all 7 events Last Event: Review (Geeta Kamath 08/28/2026 at 1:44 AM)
+* SHOPPER GRADE 10 * SHOPPER PAY Paid on 09/30/26
+* CONTACT SHOPPER
+WhatsApp is not available for this shopper (no opt-in or invalid phone number).
+* EMAIL SHOPPER
+FROM: [email removed]
+REPLY-TO: [email removed] (reviewer's email)
+TO: [email removed]
+Comments to shopper
+Send comments to shopper
+* ADD PRIVATE COMMENT to shopper record (not visible to shopper) view shopper's log
+* ADD A SHOPPER CITATION to shopper's record
+* EMAIL a link to this shop to:
+(email address 1)
+(email address 2)
+Send score-triggered email if applicable
+Send email to selected manager types (manager triggers)
+Send PDF attachment to selected manager types (PDFs emailed nightly)
+The FROM and REPLY-TO address from the SHOPPER COMMENTS section will be used.
+* SHOP PROCESS OPTIONS
+Overwrite the Report Date for this shop with the Shop Date
+Shop Set Up Company View Shopper's Edit View Clone Shop Dump Mode
+UPDATE SURVEY
+>
+Jump to controls 00:05

@@ -3,6 +3,7 @@ import original from './data/integritus.json'
 import { makeDemo } from './lib/demo'
 import { applyFilters } from './lib/analytics'
 import type { FormListSpec } from './lib/forms'
+import { applyDocs, deleteDoc, loadDocs, saveDoc, type ImportedDoc } from './lib/imported'
 import { emptyFilters, type Filters, type ImportLog, type RawRec, type Rec, type StoredDataset } from './lib/types'
 
 export const ORIGINAL_NAME = 'Integritus Inventory Jul–Sep 2026'
@@ -24,6 +25,9 @@ interface Ctx {
   deleteRecord: (key: string) => void
   addRecord: (r: RawRec) => void
   loading: boolean
+  docs: ImportedDoc[]; formsRev: number
+  importDocs: (docs: ImportedDoc[]) => Promise<void>
+  removeDoc: (id: string) => Promise<void>
 }
 const C = createContext<Ctx>(null!)
 export const useApp = () => useContext(C)
@@ -43,8 +47,12 @@ export function Provider({ children }: { children: ReactNode }) {
   const [deleted, setDeleted] = useState<string[]>(() => load('ig.deleted', []))
   const [manual, setManual] = useState<RawRec[]>(() => load('ig.manual', []))
   const [loading, setLoading] = useState(true)
+  const [docs, setDocs] = useState<ImportedDoc[]>([])
+  const [formsRev, setFormsRev] = useState(0)
 
   useEffect(() => { const t = setTimeout(() => setLoading(false), 250); return () => clearTimeout(t) }, [])
+  // forms imported earlier come back from the browser's storage and the whole dashboard follows them
+  useEffect(() => { loadDocs().then(ds => { if (ds.length) { applyDocs(ds); setDocs(ds); setFormsRev(r => r + 1) } }) }, [])
   useEffect(() => save('ig.filters', filters), [filters])
   useEffect(() => save('ig.page', page), [page])
   useEffect(() => { save('ig.dark', dark); document.documentElement.dataset.theme = dark ? 'dark' : 'light' }, [dark])
@@ -81,6 +89,20 @@ export function Provider({ children }: { children: ReactNode }) {
     updateRecord: (key, patch) => setEdits(e => ({ ...e, [key]: { ...e[key], ...patch } })),
     deleteRecord: key => setDeleted(d => [...d, key]),
     addRecord: r => setManual(m => [...m, r]),
+    docs, formsRev,
+    importDocs: async ds => {
+      await Promise.all(ds.map(saveDoc))
+      setDocs(cur => { const shops = new Set(ds.map(d => d.shopId)); const next = [...cur.filter(d => !shops.has(d.shopId)), ...ds]; applyDocs(next); return next })
+      setFormsRev(r => r + 1)
+    },
+    removeDoc: async id => {
+      await deleteDoc(id)
+      const shop = docs.find(d => d.id === id)?.shopId
+      // the assignment that was added together with the form goes too
+      if (shop) setDatasets(ds => ds.map(d => (d.name.startsWith('Uploaded forms') ? { ...d, records: d.records.filter(r => r.shopId !== shop) } : d)).filter(d => d.records.length || !d.name.startsWith('Uploaded forms')))
+      setDocs(cur => { const next = cur.filter(d => d.id !== id); applyDocs(next); return next })
+      setFormsRev(r => r + 1)
+    },
   }
   return <C.Provider value={value}>{children}</C.Provider>
 }

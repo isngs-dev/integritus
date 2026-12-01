@@ -1,17 +1,21 @@
 import usls from '../data/usls.json'
 import yale from '../data/yale.json'
+import mystery from '../data/mystery.json'
+import dc from '../data/dc.json'
 import { latestForm, type FormRec, type ListRow } from './forms'
 import type { Rec } from './types'
+import type { ParsedQ } from './htmlForm'
 
-/** Question-level data read from the survey form PDFs (US LawShield Partner Survey, Yale Vehicle Inspection Audit). */
+/** Question-level data read from the survey forms (US LawShield Partner Survey + Mystery Member, Yale Vehicle Inspection + DC Safety). */
 export interface UQ { id: string; section: string; label: string; kind: 'yn' | 'yna' | 'multi' | 'drop'; opts: string[] }
 export interface UForm { a: Record<string, number[]>; p: Record<string, [number, number]>; biz: string | null; city: string | null; st: string | null; mi?: number | null }
 
 /** how a headline number on the page is built from one question */
 export interface KpiSpec { label: string; icon: string; color?: string; qid: string; kind: 'yes' | 'no' | 'first'; note?: string; meanQid?: string }
 export interface Survey {
-  key: 'usls' | 'yale'
+  key: string
   client: string
+  project: string
   title: string
   match: string // form title prefix
   sections: string[] // scored sections, in form order
@@ -19,37 +23,51 @@ export interface Survey {
   qs: UQ[]
   forms: Record<string, UForm>
   kpis: KpiSpec[]
-  info: { label: string; qid: string }[]
-  profile: { title: string; qid: string }[]
+  info: { label: string; find: string }[] // headline facts: the question is found by the start of its text
+  profile: { title: string; find: string }[]
   mileage?: boolean
+  dynamic?: boolean // created from imported forms (no built-in data)
 }
 
-const build = (raw: unknown) => raw as { q: UQ[]; f: Record<string, UForm> }
-const U = build(usls), Y = build(yale)
+interface Raw { q: UQ[]; f: Record<string, UForm>; scored?: string[] }
+const raw = (r: unknown) => r as Raw
 
-export const SURVEYS: Record<'usls' | 'yale', Survey> = {
+export const SURVEYS: Record<string, Survey> = {
   usls: {
-    key: 'usls', client: 'US LawShield', title: 'US LawShield: Partner Survey', match: 'US LawShield',
+    key: 'usls', client: 'US LawShield', project: 'Partner Survey', title: 'US LawShield: Partner Survey', match: 'US LawShield: Partner',
     sections: ['Pre-Visit Phone Call & Website Validation', 'Brand Presence & Marketing Materials', 'Employee Engagement & Product Knowledge', 'Training & Compliance', 'Partnership Health'],
     short: {
       'Pre-Visit Phone Call & Website Validation': 'Pre-Visit Call & Website', 'Brand Presence & Marketing Materials': 'Brand Presence & Marketing',
       'Employee Engagement & Product Knowledge': 'Employee Engagement', 'Training & Compliance': 'Training & Compliance', 'Partnership Health': 'Partnership Health',
     },
-    qs: U.q, forms: U.f,
+    qs: raw(usls).q, forms: raw(usls).f,
     kpis: [{ label: 'Survey completed', icon: '✔', qid: 'gen_complete', kind: 'yes' }],
-    info: [{ label: 'Main business type', qid: 'gen_type' }, { label: 'Common POS brand', qid: 'gen_pos' }],
-    profile: [{ title: 'Business type', qid: 'gen_type' }, { title: 'Survey completed?', qid: 'gen_complete' }],
+    info: [{ label: 'Main business type', find: 'Business Type' }, { label: 'Common POS brand', find: 'What brand of POS' }],
+    profile: [{ title: 'Business type', find: 'Business Type' }, { title: 'Survey completed?', find: 'Were you able to complete' }],
+  },
+  mystery: {
+    key: 'mystery', client: 'US LawShield', project: 'Mystery Member', title: 'US LawShield: Mystery Member', match: 'US LawShield: Mystery',
+    sections: raw(mystery).scored ?? [], short: {}, qs: raw(mystery).q, forms: raw(mystery).f, kpis: [],
+    info: [{ label: 'Common joining month', find: 'Month you joined' }, { label: 'Signup experience', find: 'How was your signup' }],
+    profile: [{ title: 'Month joined as a mystery member', find: 'Month you joined' }, { title: 'Signup experience', find: 'How was your signup' }, { title: 'First month as a mystery member?', find: 'Is this your first month' }],
   },
   yale: {
-    key: 'yale', client: 'Yale Appliance', title: 'Yale Appliance: Vehicle Inspection Audit', match: 'Yale Appliance: Vehicle',
-    sections: ['Exterior', 'Interior & Cleanliness', 'Safety', 'Compliance'],
-    short: {}, qs: Y.q, forms: Y.f,
-    kpis: [],
-    info: [{ label: 'Main vehicle type', qid: 'veh_type' }, { label: 'Main plate state', qid: 'plate_state' }],
-    profile: [{ title: 'Vehicle type', qid: 'veh_type' }, { title: 'License plate state', qid: 'plate_state' }, { title: 'Interior cleanliness', qid: 'y4' }],
+    key: 'yale', client: 'Yale Appliance', project: 'Vehicle Inspection Audit', title: 'Yale Appliance: Vehicle Inspection Audit', match: 'Yale Appliance: Vehicle',
+    sections: raw(yale).scored ?? [], short: {}, qs: raw(yale).q, forms: raw(yale).f, kpis: [],
+    info: [{ label: 'Main vehicle type', find: 'Vehicle Type' }, { label: 'Main plate state', find: 'License Plate State' }],
+    profile: [{ title: 'Vehicle type', find: 'Vehicle Type' }, { title: 'License plate state', find: 'License Plate State' }, { title: 'Interior cleanliness', find: '4. Interior' }],
     mileage: true,
   },
+  dc: {
+    key: 'dc', client: 'Yale Appliance', project: 'DC Safety Audit', title: 'Yale Appliance: DC Safety Audit', match: 'Yale Appliance: DC Safety',
+    sections: raw(dc).scored ?? [], short: {}, qs: raw(dc).q, forms: raw(dc).f, kpis: [], info: [], profile: [],
+  },
 }
+
+/** the question of a survey that starts with this text (used for the headline facts) */
+export const qidOf = (sv: Survey, find: string) => sv.qs.find(q => q.label.toLowerCase().startsWith(find.toLowerCase()))?.id
+/** every section that has questions, in form order (scored or not) */
+export const questionSections = (sv: Survey) => [...new Set(sv.qs.map(q => q.section))]
 
 /** the survey a form belongs to (if we have its question data) */
 export const surveyOf = (f: FormRec): Survey | undefined => Object.values(SURVEYS).find(s => f.title.startsWith(s.match) && s.forms[f.id])
@@ -128,4 +146,64 @@ export function uAnswerRows(u: UForm, sv: Survey) {
     const text = a?.length ? a.map(i => q.opts[i]).join('; ') : '-'
     return { q, a: text, pts: u.p[q.id] ?? null }
   })
+}
+
+/* ---------- forms imported at run time ---------- */
+export interface ImportedForm { rec: FormRec; qs: ParsedQ[]; city: string | null; st: string | null }
+const BASE = Object.fromEntries(Object.entries(SURVEYS).map(([k, sv]) => [k, { qs: sv.qs.map(q => ({ ...q, opts: [...q.opts] })), forms: { ...sv.forms }, sections: [...sv.sections] }]))
+const norm = (t: string) => t.toLowerCase().replace(/^\d+[a-z]?\.\s*/, '').replace(/[:\s]+$/, '').replace(/\s+/g, ' ').trim()
+
+function surveyFor(rec: FormRec): Survey {
+  const hit = Object.values(SURVEYS).find(s => rec.title.startsWith(s.match))
+  if (hit) return hit
+  const i = rec.title.indexOf(':')
+  const key = 'x' + rec.title.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24)
+  return (SURVEYS[key] = {
+    key, client: i < 0 ? rec.title : rec.title.slice(0, i).trim(), project: i < 0 ? rec.title : rec.title.slice(i + 1).trim(), title: rec.title, match: rec.title,
+    sections: [], short: {}, qs: [], forms: {}, kpis: [], info: [], profile: [], dynamic: true,
+  })
+}
+
+/** Rebuild the survey data from the bundled forms plus the imported ones (an imported form replaces the bundled form of the same shop). */
+export function applyImportedSurveys(items: ImportedForm[]) {
+  for (const k of Object.keys(SURVEYS)) {
+    if (SURVEYS[k].dynamic) { delete SURVEYS[k]; continue }
+    SURVEYS[k].qs = BASE[k].qs.map(q => ({ ...q, opts: [...q.opts] }))
+    SURVEYS[k].forms = { ...BASE[k].forms }
+    SURVEYS[k].sections = [...BASE[k].sections]
+  }
+  const shops = new Set(items.map(i => i.rec.shopId))
+  for (const sv of Object.values(SURVEYS)) for (const id of Object.keys(sv.forms)) if (shops.has(id.split('-')[0])) delete sv.forms[id]
+  for (const it of items) {
+    if (it.rec.title.startsWith('Speedway')) continue // Speedway has its own page
+    const sv = surveyFor(it.rec)
+    it.rec.sections.filter(s => s.m).forEach(s => { if (!sv.sections.includes(s.n)) sv.sections.push(s.n) })
+    const a: Record<string, number[]> = {}, p: Record<string, [number, number]> = {}
+    for (const pq of it.qs) {
+      if (pq.kind === 'text' || pq.kind === 'area' || pq.opts.length < 2) continue
+      if (pq.kind === 'drop' && pq.opts.every(o => /^\d{1,2}$/.test(o)) && pq.opts.length > 8) continue
+      let q = sv.qs.find(x => norm(x.label) === norm(pq.label) && x.section === pq.section) ?? sv.qs.find(x => norm(x.label) === norm(pq.label))
+      if (!q) {
+        let n = sv.qs.length + 1
+        while (sv.qs.some(x => x.id === 'x' + n)) n++
+        q = { id: 'x' + n, section: pq.section, label: pq.label, kind: pq.kind as UQ['kind'], opts: [] }
+        sv.qs.push(q)
+      }
+      const idx: number[] = []
+      for (const i of pq.sel) {
+        const o = pq.opts[i]
+        let k = q.opts.findIndex(x => norm(x) === norm(o))
+        if (k < 0) { q.opts.push(o); k = q.opts.length - 1 }
+        idx.push(k)
+      }
+      if (idx.length) a[q.id] = idx
+      if (pq.pts) p[q.id] = pq.pts
+    }
+    const mi = Number(it.qs.find(x => x.label.toLowerCase().startsWith('vehicle mileage'))?.text?.replace(/,/g, ''))
+    sv.forms[it.rec.id] = { a, p, biz: null, city: it.city, st: it.st, mi: Number.isFinite(mi) ? mi : null }
+  }
+  for (const sv of Object.values(SURVEYS)) {
+    if (!sv.dynamic) continue
+    sv.profile = sv.qs.filter(q => q.kind === 'drop' || q.kind === 'multi').slice(0, 2).map(q => ({ title: q.label.length > 60 ? q.label.slice(0, 58) + '…' : q.label, find: q.label.slice(0, 40) }))
+  }
 }

@@ -273,3 +273,11 @@ table.sec .ss-q{width:26%;color:var(--text);font-weight:500}.sec-ov td{backgroun
 @media(max-width:1000px){.gm{grid-template-columns:1fr}.gm-rank{max-height:none}.gm-tip{width:240px}}
 .gm-wrap{position:relative;min-width:0}
 .fv-no{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;background:var(--lg-soft);color:var(--brand);padding:3px 11px;border-radius:99px;vertical-align:middle}
+
+/* ---- imported documents ---- */
+.pdf-frame{padding:0;background:#fff}.pdf-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.imp-drop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.imp-list{display:grid;gap:6px;margin:12px 0}
+.imp-err{color:var(--bad);font-size:13px}
+.drop.over{border-color:var(--brand);background:var(--lg-soft)}
+.btn-like{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;cursor:pointer;color:var(--text)}.btn-like:hover{border-color:var(--brand)}

@@ -1,7 +1,8 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { answerRows, spOf, type SpRec } from '../lib/speedway'
-import { surveyOf, uAnswerRows, type Survey, type UForm } from '../lib/usls'
+import { questionSections, surveyOf, uAnswerRows, type Survey, type UForm } from '../lib/usls'
 import { useApp } from '../store'
+import type { ImportedDoc } from '../lib/imported'
 import { formsByShop, fmtPct, latestForm, scoreColor, type FormRec, type ListRow } from '../lib/forms'
 import { fmtDate } from '../lib/dates'
 import { DataTable, statusColor, type Col } from './ui'
@@ -54,7 +55,7 @@ export function FormListModal() {
 /** US LawShield forms: Information + Question list view built from the answers read out of the PDF. */
 function UslsAnswers({ f, u, sv }: { f: FormRec; u: UForm; sv: Survey }) {
   const rows = uAnswerRows(u, sv)
-  const secs = [...(sv.qs.some(q => q.section === 'General Information') ? ['General Information'] : []), ...sv.sections]
+  const secs = questionSections(sv)
   return (
     <>
       <h4>Form details <small className="muted">(analytic view of the answers)</small></h4>
@@ -130,6 +131,25 @@ function SpeedwayAnswers({ f, sp }: { f: FormRec; sp: SpRec }) {
   )
 }
 
+/** An imported form (saved Sassie page or PDF), shown in the same reader frame: the whole document, top to bottom. */
+function ImportedPages({ doc, title, full, setFull }: { doc: ImportedDoc; title: string; full: boolean; setFull: (v: boolean) => void }) {
+  const url = useMemo(() => (doc.pdf ? URL.createObjectURL(doc.pdf) : null), [doc])
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url) }, [url])
+  return (
+    <div className={`pdf ${full ? 'full' : ''}`}>
+      <div className="pdf-bar">
+        <b className="pdf-t">{full ? title : 'Form PDF'}</b>
+        <button className="ghost sm" onClick={() => setFull(!full)} title={full ? 'Exit full screen' : 'Full screen'}>{full ? '✕ Close' : '⛶ Full screen'}</button>
+      </div>
+      <div className="pdf-scroll pdf-frame">
+        {doc.html != null
+          ? <iframe title={title} sandbox="allow-same-origin" srcDoc={`<base target="_blank">${doc.html}`} />
+          : <iframe title={title} src={url ?? undefined} />}
+      </div>
+    </div>
+  )
+}
+
 /** The form as a PDF-style reader: every page stacked top to bottom in one scroll, with page jump, zoom and full-screen. */
 function PdfPages({ id, np, title, full, setFull, letter }: { id: string; np: number; title: string; full: boolean; setFull: (v: boolean) => void; letter?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -175,7 +195,7 @@ function PdfPages({ id, np, title, full, setFull, letter }: { id: string; np: nu
 }
 
 export default function FormViewer() {
-  const { openForm, setOpenForm, all } = useApp()
+  const { openForm, setOpenForm, all, docs } = useApp()
   const [sid, vq] = (openForm ?? '').split('|')
   const versions = openForm ? formsByShop.get(sid) ?? [] : []
   const [vi, setVi] = useState(0)
@@ -215,7 +235,7 @@ export default function FormViewer() {
           <div><b>Overall score</b><br /><span className="muted">{f.got ?? '-'} / {f.max ?? '-'} points{f.groupAvg != null ? ` · group avg ${f.groupAvg}%` : ''}</span></div>
         </div>
         <h4>Form pages <small className="muted">{np > 0 ? `(${np} pages · scroll down to read the whole form)` : ''}</small></h4>
-        {np > 0 ? <PdfPages id={f.id} np={np} title={`${f.title} · Form ${f.id}`} full={full} setFull={setFull} letter={f.file.endsWith('.html')} /> : <p className="muted">Page images are not available for this form.</p>}
+        {docs.some(d => d.id === f.id) ? <ImportedPages doc={docs.find(d => d.id === f.id)!} title={`${f.title} · Form ${f.id}`} full={full} setFull={setFull} /> : np > 0 ? <PdfPages id={f.id} np={np} title={`${f.title} · Form ${f.id}`} full={full} setFull={setFull} letter={f.file.endsWith('.html')} /> : <p className="muted">Page images are not available for this form.</p>}
         {spOf(f.id) && <SpeedwayAnswers f={f} sp={spOf(f.id)!} />}
         {(() => { const sv = surveyOf(f); return sv ? <UslsAnswers f={f} u={sv.forms[f.id]} sv={sv} /> : null })()}
         <div className="fv-grid">

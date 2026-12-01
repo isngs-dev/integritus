@@ -1,5 +1,6 @@
+CURRENT FONT SIZE: Large
 Yale Appliance: Vehicle Inspection Audit
-04:37 86%:Overall Score (24/28)
+00:04 86%:Overall Score (24/28)
 --%: General Information (/)
 Truck 8 - Truck 8 100%: Exterior (9/9)
 42 Leonard Street 75%: Interior & Cleanliness (3/4)
@@ -8,8 +9,8 @@ Team Member or Location: Truck 8 (ref#5833) 100%: Compliance (6/6)
 Store Sales Team: --%: Vehicle Photos (/)
 Corporate Sales : --%: Client Recommendations (/)
 Group: Field Delivery
-Team Member or Location Avg Y2026 (1 shops): 77%
-Click here if manager information is not correct Survey Avg Y2026 (75 shops): 86.96%
+Team Member or Location Avg Y2026 (3 shops): 80%
+Click here if manager information is not correct Survey Avg Y2026 (129 shops): 86.09%
 Shop Date: 07/15/2026
 Hours: -- * Ignore unanswered questions the same way Presto does
 Days of the week: -- * N/A answers are omitted from scoring (total possible points will
@@ -18,11 +19,13 @@ Submission Date: 07/15/2026
 Submission Due Date: 07/15/2026 GPS Verifier (go to GPS Verifier mobile app):
 Reporting Date: 07/15/2026 No Code Entered
 Shopper #956: Bryan Harris
+Shopper Phone #: [phone removed]
 Shop Ref#: 40244
 Presto Ref#: 22490886
 Download Guidelines
+Spell Check All Include text answers
 General Information:
-Date of Audit: 7/15/2026 Clear Answer
+Date of Audit: 07 / 15 / 2026
 Time In: 7 : 48 AM PM
 Time Out: 7 : 59 AM PM
 Yale Team Member(s): Juan Suruy Sanchez
@@ -51,16 +54,17 @@ Interior & Cleanliness
 4. Interior vehicle cleanliness Very Clean & Organized
 1/2 Somewhat Clean & Organized
 Vehicle needs to be Cleaned & Organized
-5. Was the employee properly attired in Yale Uniform Yes
-2/2 No
+5. Was the employee properly attired in Yale Uniform 2/2 Yes
+No
 N/A
 Additional Upload: Upload
 Additional Upload: Upload
 Safety
 67% (6/9)
-6. Does the team member or truck have all required safety equipment? 2/5 Knee Protection
+6. Does the team member or truck have all required safety equipment? Knee Protection
 Eye Protection
 Gloves
+2/5
 Hard Hat
 Safety Vest
 None of the required safety items were present
@@ -99,6 +103,7 @@ Not Applicable
 N/A
 Comments/Notes:
 Comments:
+Spell Check
 On June 15th, 2026, a vehicle inspection was conducted on delivery driver Juan
 Suruy Sanchez's vehicle.
 During the inspection, Mr. Sanchez was helpful, friendly, and professional.
@@ -110,13 +115,98 @@ found in the vehicle.
 No unauthorized items were found during the inspection.
 Vehicle Photos
 Front Picture Upload
-Side Picture
-Rear Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Rear Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 License Plate Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Inspection Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Interior Photos
 Front Cabin Photo Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Maintenance Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Mileage and display photo Upload
-Front Cabin Photo to include camera view
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Front Cabin Photo to include camera view Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Rear Compartment Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Backseat or trunk if applicable Upload
+Team member(s) photo:
+Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Geo-Location
+42.32092805060844,-71.18812195821383,2026-07-15T07:48:27-04:00,19.876002579595585
+Additional Photos
+Additional Upload: Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Additional Upload: Upload
+Additional Upload: Upload
+Additional Upload: Upload
+Additional Upload: Upload
+Editors' Comments:
+Spell Check
+7/18 - Finalized - iSN
+Spell Check All Include text answers
+00:04
+REVIEWER CONTROLS
+* SHOP STATUS Finalized Reviewed By iSN Finalized By
+* REVIEW HISTORY DETAILS Reviewer Status Date/Time
+[1 Total] Geeta Kamath Finalized 07-18-2026 2:16:15 am
+* EVENT LOG view all 7 events Last Event: Review (Geeta Kamath 07/18/2026 at 2:16 AM)
+* SHOPPER GRADE 10 * SHOPPER PAY Paid on 08/25/26
+* CONTACT SHOPPER
+WhatsApp is not available for this shopper (no opt-in or invalid phone number).
+* EMAIL SHOPPER
+FROM: [email removed]
+REPLY-TO: [email removed] (reviewer's email)
+TO: [email removed]
+Comments to shopper
+Send comments to shopper
+* ADD PRIVATE COMMENT to shopper record (not visible to shopper) view shopper's log
+* ADD A SHOPPER CITATION to shopper's record
+* EMAIL a link to this shop to:
+(email address 1)
+(email address 2)
+Send score-triggered email if applicable
+Send email to selected manager types (manager triggers)
+Send PDF attachment to selected manager types (PDFs emailed nightly)
+The FROM and REPLY-TO address from the SHOPPER COMMENTS section will be used.
+* SHOP PROCESS OPTIONS
+Overwrite the Report Date for this shop with the Shop Date
+Shop Set Up Company View Shopper's Edit View Clone Shop Dump Mode
+UPDATE SURVEY
+>
+Jump to controls 00:04

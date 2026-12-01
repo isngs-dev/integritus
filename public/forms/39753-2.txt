@@ -1,0 +1,519 @@
+CURRENT FONT SIZE: Large
+Yale Appliance: DC Safety Audit
+00:25 81%:Overall Score (116/144)
+--%: General Information (/)
+Distribution Center - Norton - DC 0%: Corrective Actions (0/5)
+42 Leonard Street 79%: General Safety (31/39)
+Norton MA 02766 US 50%: Facility Shop & Hazardous Waste (2/4)
+Team Member or Location: DC (ref#5670) 80%: Eyewash, PPE, Yard & Forklifts (24/30)
+Store Sales Team: 100%: Housekeeping & Misc. Safety (22/22)
+Corporate Sales : 73%: Electrical & Trash Compactor/Baler (11/15)
+Group: Distribution Center 100%: Documentation/Records (18/18)
+57%: Security/Safety Committee & Self Audits (4/7)
+Click here if manager information is not correct 100%: Program Binder & Logs/Forms & General Safety (4/4)
+Shop Date: 07/01/2026 --%: Additional Safety Images (/)
+Hours: --
+Days of the week: -- Team Member or Location Avg Y2026 (1 shops): 81%
+Due Date: 07/01/2026 Survey Avg Y2026 (1 shops): 81%
+Submission Date: 07/01/2026
+Submission Due Date: 07/01/2026
+Reporting Date: 07/01/2026 * N/A answers are omitted from scoring (total possible points will
+Shopper #4: Michael Miller vary from shop to shop)
+Shopper Phone #: [phone removed] * Scores are capped at 100%
+Shop Ref#: 39753
+Presto Ref#: 22283215
+Spell Check All Include text answers
+General Information:
+Date of audit 07 / 01 / 2026
+Safety leader on duty at the time of the audit: Marc Choiniere
+Auditor Name: Michael M
+Audit start time: 11 : 25 AM PM
+Corrective Actions
+0% (0/5)
+All non-compliance issues from the previous Safety Review (audit) have been 0/5 Yes No N/A
+corrected.
+Comments:
+Spell Check
+The following concerns have been noted on previous visits:
+Battery charging stations located on combustible wooden pallets, the use of
+extension cords in a semi-permanent manner, damaged trash compactor safety
+devices, deficiencies within the battery charging area, and minor opportunities to
+improve emergency signage and facility mapping.
+General Safety
+79% (31/39)
+A large (2x3) physical diagram/map of the facility has been created with ALL 0/0 Yes No N/A
+safety items marked, and it is posted in a prominent location.
+A current Emergency Action & Fire Prevention Plan is posted in multiple highly 1/1 Yes No N/A
+visible locations & a copy is in the Safety program Binder.
+A facility layout with color-coded marked evacuation routes and "You Are 2/2 Yes No N/A
+Here" ID is posted in prominent areas (each section, level, and office).
+Emergency evacuation meeting area(s) has been established, promoted with 2/2 Yes No N/A
+team members, and labeled on the facility layout map.
+A system has been implemented to track all onsite employees in case of 0/2 Yes No N/A
+emergency that is accessible outside of the network.
+All fire extinguisher locations are clearly marked w/commercially produced 2/2 Yes No N/A
+and visible signage, and there is unobstructed access to each extinguisher.
+Are all fire extinguishers readily accessible? (All doors or mounts in proper 0/2 Yes No N/A
+working order)
+Fire extinguishers are inspected at least annually (noted on affixed tag), and Yes No N/A
+checked monthly (affixed tag on each FE signed-off monthly on back of tag) 0/2
+to ensure they are properly charged.
+Fire extinguishers are properly mounted (not on the floor), with the top of the 0/2 Yes No N/A
+extinguisher no higher than 5 feet from the floor.
+All fire riser rooms and PIV post indicators accessible and not blocked? 2/2 Yes No N/A
+Does the facility have an AED device onsite? 2/2 Yes No N/A
+If yes, is the device stored or mounted in an area where it can easily be found 2/2 Yes No
+in case of emergency?
+If yes, does the facility have certified personnel to use it on each shift? 2/2 Yes No
+All emergency exits & aisles leading to these exits are clearly marked with Yes No N/A
+commercially produced & OSHA approved lighted or luminescent exit signs,
+3/3
+and all doors that may be mistaken for an exit are clearly marked "Not an
+Exit" or "No Exit".
+General Aisleways are clear with no obstructions or slip/trip hazards present? 2/2 Yes No N/A
+Aisles leading to the exits were found to be unobstructed. 3/3 Yes No N/A
+Exit doors have a "single motion" exit device affixed; are without dead bolts; 4/4 Yes No N/A
+and open outward for easy egress (in case of emergency).
+There are signs identifying the flammable storage areas and cabinets. 1/1 Yes No N/A
+Flammables are properly stored in flammable storage areas or cabinets. 3/3 Yes No N/A
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Missing fire extinguisher at door A43.
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above: Fire extinguisher is not hanging.
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Signage is not affixed above fire extinguisher
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Signage is not affixed above fire extinguisher
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Various extinguishers were not inspected.
+Comments:
+Spell Check
+As a best practice for a facility of this size, larger (2' x 3') emergency maps 
+should be posted in prominent locations throughout the warehouse. These maps
+should clearly identify emergency exits, evacuation routes, designated assembly
+areas, fire extinguishers, AEDs, and manual fire alarm pull stations to help
+employees and visitors quickly locate critical safety equipment during an
+emergency.
+A recommendation would be to add additional facility layout maps displaying
+primary and secondary evacuation routes should be installed throughout the
+warehouse and common areas. Each map should identify the reader's current
+location ("You Are Here") and clearly show designated assembly areas located a
+safe distance from the building. Consistent placement of these maps throughout
+the facility can improve emergency preparedness and employee response.
+Given the size of the facility and the number of employees, contractors, vendors,
+and visitors routinely onsite, implementing an electronic personnel accountability
+system is recommended. Such a system can assist management with quickly
+identifying individuals who may remain inside the building during an emergency
+evacuation and improve overall emergency response efforts. 
+Facility Shop & Hazardous Waste
+50% (2/4)
+Machinery nip points (chains/gears, belts, pulleys) are covered/protected, and 0/0 Yes No N/A
+safety glasses are in use and signs posted requiring their usage.
+Compressed gas cylinders are properly labeled and stored in a secure manner Yes No N/A
+that prevents tipping; and SDS sheets for chemicals used in the area are 0/2
+maintained.
+Haz Waste area is clearly labeled with HW signage, and the area is in good 0/0 Yes No N/A
+condition with no leaks or spills and properly sealed.
+HW containers are properly labeled; dated; observed to be closed except Yes No N/A
+when waste added; 3 feet of aisle space exists to allow easy access to
+0/0
+containers, and there are at least 3 years of hazardous waste shipping
+manifests on site.
+Were all damaged tools stores and clearly marked to ensure they are not used 0/0 Yes No N/A
+and/or are ready for safe disposal?
+Do all hand tools and shop machinery have proper safety guards? 2/2 Yes No N/A
+Photo Upload
+Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Comments:
+Spell Check
+Safety Data Sheets (SDS) must be available for all hazardous chemicals stored or
+used within the distribution center in accordance with OSHA's Hazard
+Communication Standard (HCS). Employees must have immediate access to SDS
+information during their work shifts, either through a centralized binder or an
+approved electronic system. Each SDS should provide information on the chemical's
+hazards, safe handling and storage requirements, required personal protective
+equipment, first aid measures, and emergency response procedures. Management is
+responsible for maintaining a current SDS inventory and ensuring employees
+receive appropriate training on how to locate and use the information.
+Eyewash, PPE, Yard & Forklifts
+80% (24/30)
+An eyewash station is located in all required areas (i.e. Battery Charging Area, Yes No N/A
+Battery Filling Area, Hazard Waste area, Flammable Storage area, Facility 2/2
+Shop, etc.).
+Tag/label indicates eyewash station fluid is changed per manufacturer's Yes No N/A
+guidelines (at least annually); and plumbed eyewash stations have caps and 2/2
+are flushed monthly as indicated on inspection tag on the unit.
+Eyewash stations were found to be in a generally clean & useable condition. 2/2 Yes No N/A
+The eyewash station located near the battery charging station is a min 15 min 2/2 Yes No N/A
+flow eye wash station?
+The following PPE is available in the battery charging station: Face Shield
+Goggles
+Rubber Apron
+3/5
+Rubber/Neoprene Gloves
+Acid neutralizing agent
+None of the above was available
+A dry chemical, CO2, or foam fire extinguisher or (ABC) within easy reach of 2/2 Yes No N/A
+the battery charging station?
+Are all forklift battery charging stations protected from collisions by protective 2/2 Yes No N/A
+rails, structural bollards or similar?
+Are all forklift charging stations stored on non-combustable raised surfaces? 0/2 Yes No N/A
+'First Aid' supplies are readily available for stockroom and office areas, and 1/1 Yes No N/A
+locations are clearly marked with visible signage. No expired items found?
+Wheel chocks were observed readily available in lot and being used on all Yes No N/A
+trucks/trailers backed-up to a dock door; and proper Wheel Chock signage 0/2
+was prominently displayed outside the driver door.
+The truck yard and other outside areas are free of paper, plastic etc. that 2/2 Yes No N/A
+could cause a fire or tripping hazard.
+Brief observations of forklifts and their daily inspection checklists indicate no Yes No N/A
+obvious safety issues; backup alarms were found operable; and inspection
+2/2
+checklists are fully completed daily, with "not used" or "Out of Service" noted
+on days when unit was not used.
+Did you observe any forklift or motorized pallet jack operators driving in an 2/2 Yes No N/A
+unsafe manner?
+Employees riding on sit down lifts are wearing seatbelts and where applicable 2/2 Yes No N/A
+are wearing a harness system (where installed).
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Forklift battery stations were on combustible stands.
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Forklift battery stations were on combustible stands.
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Forklift battery stations were on combustible stands.
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Comments:
+Spell Check
+The battery charging station should be equipped with appropriate safety equipment
+to help protect employees and ensure compliance with applicable safety standards.
+At a minimum, the area should include readily accessible personal protective
+equipment, including a face shield or chemical splash protection for protection
+against battery acid, an acid-neutralizing agent or spill kit, appropriate warning
+signage, and a telephone or other emergency communication device. Management
+should also verify that employees responsible for battery maintenance and charging
+have received the required training on safe battery handling procedures and
+emergency response.
+Battery chargers were observed stored on wooden pallets. This practice is not
+recommended due to the increased fire risk associated with combustible materials in
+battery charging areas. During charging, batteries may generate heat and release
+hydrogen gas, creating conditions that require additional fire prevention measures.
+As a best practice, battery chargers should be installed on non-combustible
+surfaces, such as concrete floors or approved metal stands, with adequate
+ventilation and sufficient clearance maintained around the equipment. Relocating
+the chargers to an appropriate mounting surface will improve safety and better align
+with OSHA and NFPA guidance for industrial battery charging areas.
+Housekeeping & Misc. Safety
+100% (22/22)
+Floors, stairs, aisles and passageways are kept clear without any tripping 2/2 Yes No N/A
+hazards and with adequate headroom.
+Spilled materials are cleaned up immediately, and there are sufficient supplies 0/0 Yes No N/A
+of clean-up materials on-hand.
+Product is properly stacked with regard to safe heights to avoid tipping. 2/2 Yes No N/A
+Are all empty pallets stacked in such a manner as to provide stability against 2/2 Yes No N/A
+sliding and collapse? ( No higher than 15 feet)
+There is at least 18" of clearance between sprinklers and stock. 2/2 Yes No N/A
+Shrink-wrap, cardboard, and packing materials were not observed lying Yes No N/A
+around in the aisles or stocking bays; trash is generally picked-up during the
+2/2
+stocking process; and there are enough trash cans in use and they are not
+overflowing with trash.
+Lighting is sufficient in the picking areas and cross aisles, and all burned out 2/2 Yes No N/A
+light bulbs, and damaged or worn ballasts are promptly replaced.
+Were all ladders/steps being utilized at the optimal height and placement for 0/0 Yes No N/A
+the work being performed?
+Were all A-frame ladders secured when not in use? (Ladders should be 2/2 Yes No N/A
+secured in a rack or behind a chain)
+Did you observe any employees overreaching instead of using a ladder? 2/2 Yes No N/A
+Are support columns and shelf supports in good condition? not broken, bent Yes No N/A
+or missing due to being hit by forklift or other reason; and shelving and
+2/2
+racking is in generally good shape (ie. not broken or bent due to excessive
+weight being put on it).
+Was all second-level safety netting and railing materials in good working 2/2 Yes No N/A
+order?
+Do employees have access to anti-fatigue/standing Mats? 0/0 Yes No N/A
+Are standard and angle rolling ladder in good condition? 0/0 Yes No N/A
+There is adequate lockout/tagout equipment on-hand/readily accessible.And 2/2 Yes No N/A
+used properly?
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Comments:
+Spell Check
+Electrical & Trash Compactor/Baler
+73% (11/15)
+All electrical pull boxes, junction boxes and circuit boxes have covers; all Yes No N/A
+circuits are labeled in the boxes; and access to the electrical panels/circuit 2/2
+boxes was unblocked.
+Electrical wiring is of permanent type; no extension cords were observed Yes No N/A
+being used as replacement for permanent wiring; and no surge protector 0/2
+strips were "piggy backed" (plugged one into another).
+Do all 480 volts electrical boxes, junction boxes, and circuit boxes secured 5/5 Yes No N/A
+from accidental access?
+Did you identify equipment or extension cord missing the grounding prong? 2/2 Yes No N/A
+Were there any electrical stations found to be at risk due to environmental or 0/2 Yes No N/A
+design risk?
+Trash compactors/Balers have a vendor supplied "dead man" switch and the 2/2 Yes No N/A
+switch has not been disabled or by-passed.
+Was the use of all styrofoam recycling systems being used in a safe manner? 0/0 Yes No N/A
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Photo Upload Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Comments:
+Spell Check
+Non-permanent electrical wiring, including power strips and extension cords, was 
+observed being used in a semi-permanent manner. Extension cords and power
+strips are intended for temporary use only and should not be used as a substitute
+for permanent wiring. Permanent electrical needs should be addressed through
+the installation of approved electrical outlets or other fixed electrical solutions to
+reduce fire and electrical hazards. This was under the sink area in the repair area.
+The safety magnet devices on the exterior trash compactor doors appeared to be
+damaged. Tape had been applied as a temporary repair, making it unclear
+whether the safety devices were functioning as intended. All safety devices
+should be maintained in proper working condition, and damaged components
+should be repaired or replaced using manufacturer-approved parts rather than
+temporary fixes.
+The Styrofoam recycling equipment was not in operation at the time of the audit.
+The recycling area was clean, organized, and well maintained, with all materials
+stored in a safe and orderly manner.
+A 20-pound propane cylinder was observed stored within the Styrofoam recycling 
+area. Propane cylinders should be stored in accordance with applicable fire and
+Documentation/Records
+100% (18/18)
+Names and telephone #s for local and state emergency response groups were Yes No N/A
+found posted in prominent areas (main entry/exit, office areas, and in 1/1
+Program Binder).
+The OSHA Poster "Job Safety & Health Protection" is displayed in the DC 1/1 Yes No N/A
+where employees can easily view it.
+Documentation indicates that designated/all employees receive the below Fire Extinguisher
+training on a timely basis: And current?
+Hazard Communication
+Lockout/Tagout
+10/10
+Emergency Acton & Fire Prevention Plan
+Powered Equipment
+None
+A fire drill to evacuate the building is performed at least once per year. 2/2 Yes No N/A
+The facility has a written Lockout/Tagout Program. 2/2 Yes No N/A
+The 'Monthly Safety Checklist' is completed every month. 0/0 Yes No N/A
+Training records are kept in a file/central location (are easily accessible). 1/1 Yes No N/A
+Facility has a written blood borne pathogens program (Exposure Control Plan), 1/1 Yes No N/A
+and the designated person for first aid, has been trained on the program.
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Comments:
+Spell Check
+As a best practice, emergency contact information for local and state emergency 
+response agencies should be posted in prominent locations throughout the
+facility. Contact information should include fire, police, emergency medical
+services, poison control, utility providers, and other key emergency contacts so
+employees can quickly access assistance during an emergency.
+The facility has made significant progress in strengthening its safety training
+program and documentation practices. Training records are maintained
+electronically, allowing for efficient tracking of employee certifications, refresher
+training, and compliance requirements. Documentation reviewed during the audit
+indicated that the following safety programs have been implemented:
+AED Training
+Bloodborne Pathogens (BBP) Training, Exposure Response, and Record Retention
+Office Ergonomics
+Fire Extinguisher Use
+Scissor Lift Operation
+Pallet Jack Safety
+Forklift Training, including Basic Operation, Safe Operating Practices, Equipment 
+Maintenance, Daily Inspections, and Refresher Training
+Security/Safety Committee & Self Audits
+57% (4/7)
+Meetings are being held monthly and Safety topics discussed and attendance 4/4 Yes No N/A
+record kept (Agenda/Attendance Form completed).
+DC Mgmt/DC Security is completing a self-audit every other month using this 0/3 Yes No N/A
+form and Safety non-compliance issues have been addressed/corrected.
+Photo Upload Upload
+Description of picture above:
+Photo Upload Upload
+Description of picture above:
+Comments:
+Spell Check
+The company has an established safety committee with representatives from
+multiple departments and facility locations. This cross-functional approach promotes
+employee involvement, encourages communication of safety concerns, and supports
+continuous improvement of workplace safety initiatives.
+The organization has temporarily suspended safety audits at its retail stores and
+distribution facilities. Once the program resumes, management should ensure audits
+are conducted on a consistent schedule, findings are documented, corrective actions
+are tracked to completion, and trends are reviewed to identify opportunities for
+continuous improvement.
+Integritus will work with the team to incorporate additional safety protocols into the
+store loss prevention audits as a stopgap.
+Program Binder & Logs/Forms & General Safety
+100% (4/4)
+Program Binder and all required/corresponding Safety forms and logs are 2/2 Yes No N/A
+readily available and easily accessible.
+There were no "general unsafe conditions" observed in the facility not Yes No N/A
+addressed elsewhere in this audit. (If NO Explain in detail and required action 2/2
+to correct.)
+Explain
+Spell Check
+General unsafe conditions identified during the audit were limited to those
+documented elsewhere in this report. These included missing and overdue fire
+extinguisher inspections, battery charging stations located on combustible wooden
+pallets, the use of extension cords in a semi-permanent manner, damaged trash
+compactor safety devices, deficiencies within the battery charging area, and minor
+opportunities to improve emergency signage and facility mapping. No additional
+significant unsafe conditions were observed beyond those already noted.
+Addressing the identified items will further strengthen the facility's overall safety
+program and help maintain compliance with applicable safety standards.
+Photo Upload
+Description of picture above
+Photo Upload
+Description of picture above
+Comments:
+Spell Check
+The facility's safety program binder was readily available and organized, with
+required safety documentation and supporting records maintained in an accessible
+location. Overall, the facility demonstrated a strong commitment to maintaining
+required safety documentation and employee training records. Most of the records
+are held and organized electronically.
+Additional Safety Images
+Photo Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above
+A forklift repair vendor was working at the facility. A security violatin was noted
+with a propped open door.
+Photo
+Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Description of picture above
+Storage materials, boxes, and miscellaneous equipment were observed within the
+required working clearance of an electrical panel. OSHA and NFPA 70 (NEC 110.26)
+require a minimum of 36 inches of unobstructed clearance in front of electrical
+equipment to allow safe operation and emergency access. All stored materials
+should be removed, and the required clearance should be permanently maintained.
+Photo Upload
+Description of picture above
+Photo Upload
+Description of picture above
+Photo Upload
+Description of picture above
+Spell Check All Include text answers
+00:25
+REVIEWER CONTROLS
+* SHOP STATUS Finalized Reviewed By Finalized By
+* REVIEW HISTORY DETAILS Reviewer Status Date/Time
+[1 Total] Mike Miller Finalized 07-04-2026 5:34:39 pm
+* EVENT LOG view all 9 events Last Event: Review (Mike Miller 07/04/2026 at 5:50 PM)
+* SHOPPER GRADE * SHOPPER PAY Paid on 08/25/26
+* CONTACT SHOPPER
+WhatsApp is not available for this shopper (no opt-in or invalid phone number).
+* EMAIL SHOPPER
+FROM: [email removed]
+REPLY-TO: [email removed] (reviewer's email)
+TO: [email removed]
+Comments to shopper
+Send comments to shopper
+* ADD PRIVATE COMMENT to shopper record (not visible to shopper) view shopper's log
+* ADD A SHOPPER CITATION to shopper's record
+* EMAIL a link to this shop to:
+(email address 1)
+(email address 2)
+Send score-triggered email if applicable
+Send email to selected manager types (manager triggers)
+Send PDF attachment to selected manager types (PDFs emailed nightly)
+The FROM and REPLY-TO address from the SHOPPER COMMENTS section will be used.
+* SHOP PROCESS OPTIONS
+Overwrite the Report Date for this shop with the Shop Date
+Shop Set Up Company View Shopper's Edit View Clone Shop Dump Mode
+UPDATE SURVEY
+>
+Jump to controls 00:25

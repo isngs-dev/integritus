@@ -4,7 +4,7 @@ import { useApp } from '../store'
 import { fmtDate } from '../lib/dates'
 import { fmtPct } from '../lib/forms'
 import { STATE_NAMES, bandInk } from '../lib/speedway'
-import { avgMileage, buildUEvals, overallRow, sectionRows, uAvg, uRows, uSummarize, uWith, type Survey, type UEv, type UQ, type UStat } from '../lib/usls'
+import { avgMileage, buildUEvals, qidOf, questionSections, overallRow, sectionRows, uAvg, uRows, uSummarize, uWith, type Survey, type UEv, type UQ, type UStat } from '../lib/usls'
 import { ScoreMeter, StateMap, RecentEvals } from '../components/DragonParts'
 import { Card, DataTable, Empty, Kpi, type Col } from '../components/ui'
 
@@ -122,7 +122,7 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
 
   if (!base.length) return <Empty text={`No ${sv.client} evaluations in the current filters. Clear the Project filter (or pick ${sv.client}) to see this view.`} />
 
-  const sections = [...(sv.qs.some(q => q.section === 'General Information') ? ['General Information'] : []), ...sv.sections]
+  const sections = questionSections(sv)
   const top = (id: string) => { const s = st(id); const o = s.opts.slice().sort((a, b) => b.n - a.n); return o[0]?.n ? o.slice(0, 2).map(x => `${x.label} (${x.pct.toFixed(0)}%)`).join(', ') : '-' }
   const kpiOf = (k: (typeof sv.kpis)[number]) => {
     const s = st(k.qid), mean = k.meanQid ? st(k.meanQid).mean : null
@@ -174,7 +174,7 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
             <div><dt>Report period</dt><dd>{range}</dd></div>
             <div><dt>Shopper</dt><dd>{who || `All shoppers (${shoppersCnt})`}</dd></div>
             <div><dt>Shops evaluated</dt><dd>{shopsCnt} {shopsCnt === 1 ? 'shop' : 'shops'} in {statesCnt} {statesCnt === 1 ? 'state' : 'states'}</dd></div>
-            {sv.info.map(i => <div key={i.qid}><dt>{i.label}</dt><dd>{top(i.qid)}</dd></div>)}
+            {sv.info.map(i => { const id = qidOf(sv, i.find); return id ? <div key={id}><dt>{i.label}</dt><dd>{top(id)}</dd></div> : null })}
             {sv.mileage && avgMileage(evs) != null && <div><dt>Average vehicle mileage</dt><dd>{Math.round(avgMileage(evs) as number).toLocaleString()} mi</dd></div>}
           </dl>
         </Card>
@@ -223,9 +223,11 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
             </div>
           </div>
         </Card>
-        <Card title="Profile" sub="General information about what was inspected">
-          {sv.profile.map(pr => { const ps = st(pr.qid); return <div key={pr.qid}><h4 className="dv-sub">{pr.title}</h4><OptList st={ps} onPick={i => pick(ps.q, i)} /></div> })}
-        </Card>
+        {sv.profile.length > 0 && (
+          <Card title="Profile" sub="General information about what was inspected">
+            {sv.profile.map(pr => { const id = qidOf(sv, pr.find); if (!id) return null; const ps = st(id); return <div key={id}><h4 className="dv-sub">{pr.title}</h4><OptList st={ps} onPick={i => pick(ps.q, i)} /></div> })}
+          </Card>
+        )}
       </div>
 
       <Card title="Map" sub="Where the evaluations happened · shade = average score · hover a state for the full details · tap it to open its forms">

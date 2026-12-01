@@ -1,5 +1,6 @@
+CURRENT FONT SIZE: Large
 Yale Appliance: Vehicle Inspection Audit
-03:20 0%:Overall Score (0/34)
+00:05 0%:Overall Score (0/34)
 --%: General Information (/)
 Ivan Tavares - FI39 100%: Exterior (9/9)
 42 Leonard Street 50%: Interior & Cleanliness (2/4)
@@ -8,8 +9,8 @@ Team Member or Location: FI39 (ref#6071) 0%: Compliance (0/12)
 Store Sales Team: --%: Vehicle Photos (/)
 Corporate Sales : --%: Client Recommendations (/)
 Group: Field Install
-Team Member or Location Avg Y2026 (1 shops): 76%
-Click here if manager information is not correct Survey Avg Y2026 (81 shops): 86.7%
+Team Member or Location Avg Y2026 (2 shops): 38%
+Click here if manager information is not correct Survey Avg Y2026 (129 shops): 86.09%
 Shop Date: 07/21/2026
 Hours: -- * Ignore unanswered questions the same way Presto does
 Days of the week: -- * N/A answers are omitted from scoring (total possible points will
@@ -18,11 +19,13 @@ Submission Date: 07/21/2026
 Submission Due Date: 07/21/2026 GPS Verifier (go to GPS Verifier mobile app):
 Reporting Date: 07/21/2026 No Code Entered
 Shopper #956: Bryan Harris
+Shopper Phone #: [phone removed]
 Shop Ref#: 40426
 Presto Ref#: 22588800
 Download Guidelines
+Spell Check All Include text answers
 General Information:
-Date of Audit: 7/21/2026 Clear Answer
+Date of Audit: 07 / 21 / 2026
 Time In: 10 : 46 AM PM
 Time Out: 10 : 59 AM PM
 Yale Team Member(s): Ivan Tavares
@@ -51,16 +54,17 @@ Interior & Cleanliness
 4. Interior vehicle cleanliness Very Clean & Organized
 0/2 Somewhat Clean & Organized
 Vehicle needs to be Cleaned & Organized
-5. Was the employee properly attired in Yale Uniform Yes
-2/2 No
+5. Was the employee properly attired in Yale Uniform 2/2 Yes
+No
 N/A
 Additional Upload: Upload
 Additional Upload: Upload
 Safety
 67% (6/9)
-6. Does the team member or truck have all required safety equipment? 2/5 Knee Protection
+6. Does the team member or truck have all required safety equipment? Knee Protection
 Eye Protection
 Gloves
+2/5
 Hard Hat
 Safety Vest
 None of the required safety items were present
@@ -101,6 +105,7 @@ passengers?
 N/A
 Comments/Notes:
 Comments:
+Spell Check
 On July 21st, 2026, a vehicle inspection was conducted on install technician Ivan
 Tavares's vehicle.
 During the inspection, Mr. Tavares was helpful, friendly, and professional.
@@ -112,19 +117,58 @@ There were some trash bags, weights, and other miscellaneous items in the back o
 the vehicle.
 Vehicle Photos
 Front Picture Upload
-Side Picture
-Rear Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Rear Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 License Plate Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Inspection Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Interior Photos
 Front Cabin Photo Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Maintenance Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Mileage and display photo Upload
-Front Cabin Photo to include camera view
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Front Cabin Photo to include camera view Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Rear Compartment Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Backseat or trunk if applicable Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Team member(s) photo: Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Geo-Location
 42.27003364301253,-71.44451048324362,2026-07-21T11:02:09-04:00,2.0502449580329456
 Additional Photos
@@ -134,5 +178,36 @@ Additional Upload: Upload
 Additional Upload: Upload
 Additional Upload: Upload
 Editors' Comments:
+Spell Check
 7/23 - Finalized - iSN
-03:20
+Spell Check All Include text answers
+00:05
+REVIEWER CONTROLS
+* SHOP STATUS Finalized Reviewed By iSN Finalized By
+* REVIEW HISTORY DETAILS Reviewer Status Date/Time
+[1 Total] Geeta Kamath Finalized 07-23-2026 2:08:07 am
+* EVENT LOG view all 10 events Last Event: Review (Geeta Kamath 07/23/2026 at 2:08 AM)
+* SHOPPER GRADE 10 * SHOPPER PAY Paid on 08/25/26
+* CONTACT SHOPPER
+WhatsApp is not available for this shopper (no opt-in or invalid phone number).
+* EMAIL SHOPPER
+FROM: [email removed]
+REPLY-TO: [email removed] (reviewer's email)
+TO: [email removed]
+Comments to shopper
+Send comments to shopper
+* ADD PRIVATE COMMENT to shopper record (not visible to shopper) view shopper's log
+* ADD A SHOPPER CITATION to shopper's record
+* EMAIL a link to this shop to:
+(email address 1)
+(email address 2)
+Send score-triggered email if applicable
+Send email to selected manager types (manager triggers)
+Send PDF attachment to selected manager types (PDFs emailed nightly)
+The FROM and REPLY-TO address from the SHOPPER COMMENTS section will be used.
+* SHOP PROCESS OPTIONS
+Overwrite the Report Date for this shop with the Shop Date
+Shop Set Up Company View Shopper's Edit View Clone Shop Dump Mode
+UPDATE SURVEY
+>
+Jump to controls 00:05

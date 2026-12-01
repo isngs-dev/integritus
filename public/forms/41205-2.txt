@@ -1,5 +1,6 @@
+CURRENT FONT SIZE: Large
 Yale Appliance: Vehicle Inspection Audit
-11:08 85%:Overall Score (29/34)
+00:23 85%:Overall Score (29/34)
 --%: General Information (/)
 Dominic Georgakakis - FI42 100%: Exterior (9/9)
 42 Leonard Street 100%: Interior & Cleanliness (4/4)
@@ -8,21 +9,23 @@ Team Member or Location: FI42 (ref#10390) 67%: Compliance (8/12)
 Store Sales Team: --%: Vehicle Photos (/)
 Corporate Sales : --%: Client Recommendations (/)
 Group: Field Install
-Survey Avg Y2026 (94 shops): 84.61%
-Click here if manager information is not correct
-Shop Date: 08/21/2026 * Ignore unanswered questions the same way Presto does
-Hours: -- * N/A answers are omitted from scoring (total possible points will
-Days of the week: -- vary from shop to shop)
-Due Date: 08/21/2026
-Submission Date: 08/21/2026 GPS Verifier (go to GPS Verifier mobile app):
-Submission Due Date: 08/21/2026 No Code Entered
-Reporting Date: 08/24/2026
+Team Member or Location Avg Y2026 (1 shops): 85%
+Click here if manager information is not correct Survey Avg Y2026 (129 shops): 86.09%
+Shop Date: 08/21/2026
+Hours: -- * Ignore unanswered questions the same way Presto does
+Days of the week: -- * N/A answers are omitted from scoring (total possible points will
+Due Date: 08/21/2026 vary from shop to shop)
+Submission Date: 08/21/2026
+Submission Due Date: 08/21/2026 GPS Verifier (go to GPS Verifier mobile app):
+Reporting Date: 08/21/2026 No Code Entered
 Shopper #956: Bryan Harris
+Shopper Phone #: [phone removed]
 Shop Ref#: 41205
 Presto Ref#: 22936590
 Download Guidelines
+Spell Check All Include text answers
 General Information:
-Date of Audit: 8/21/2026 Clear Answer
+Date of Audit: 08 / 21 / 2026
 Time In: 1 : 52 AM PM
 Time Out: 2 : 15 AM PM
 Yale Team Member(s): Dominic Georgakakis
@@ -51,16 +54,17 @@ Interior & Cleanliness
 4. Interior vehicle cleanliness Very Clean & Organized
 2/2 Somewhat Clean & Organized
 Vehicle needs to be Cleaned & Organized
-5. Was the employee properly attired in Yale Uniform Yes
-2/2 No
+5. Was the employee properly attired in Yale Uniform 2/2 Yes
+No
 N/A
 Additional Upload: Upload
 Additional Upload: Upload
 Safety
 89% (8/9)
-6. Does the team member or truck have all required safety equipment? 4/5 Knee Protection
+6. Does the team member or truck have all required safety equipment? Knee Protection
 Eye Protection
 Gloves
+4/5
 Hard Hat
 Safety Vest
 None of the required safety items were present
@@ -99,6 +103,7 @@ Not Applicable
 N/A
 Comments/Notes:
 Comments:
+Spell Check
 On August 24th, 2026, a vehicle inspection was conducted on installation technician
 Dominic Georgakakis's vehicle.
 During the inspection, Mr. Georgakakis was helpful, friendly, and professional.
@@ -110,19 +115,58 @@ documentation were found in the vehicle.
 No unauthorized items were found during the inspection.
 Vehicle Photos
 Front Picture Upload
-Side Picture
-Rear Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Rear Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 License Plate Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Inspection Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Interior Photos
 Front Cabin Photo Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Maintenance Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Mileage and display photo Upload
-Front Cabin Photo to include camera view
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Front Cabin Photo to include camera view Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Rear Compartment Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Backseat or trunk if applicable Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Team member(s) photo: Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Geo-Location
 42.21524321164852,-71.47678627578028,2026-08-24T13:53:29-04:00,40.48705721141989
 Additional Photos
@@ -132,5 +176,36 @@ Additional Upload: Upload
 Additional Upload: Upload
 Additional Upload: Upload
 Editors' Comments:
+Spell Check
 8/26 - Finalized - iSN
-11:08
+Spell Check All Include text answers
+00:23
+REVIEWER CONTROLS
+* SHOP STATUS Finalized Reviewed By iSN Finalized By
+* REVIEW HISTORY DETAILS Reviewer Status Date/Time
+[1 Total] Geeta Kamath Finalized 08-26-2026 1:27:45 am
+* EVENT LOG view all 8 events Last Event: Review (Geeta Kamath 08/26/2026 at 1:27 AM)
+* SHOPPER GRADE 10 * SHOPPER PAY Paid on 09/30/26
+* CONTACT SHOPPER
+WhatsApp is not available for this shopper (no opt-in or invalid phone number).
+* EMAIL SHOPPER
+FROM: [email removed]
+REPLY-TO: [email removed] (reviewer's email)
+TO: [email removed]
+Comments to shopper
+Send comments to shopper
+* ADD PRIVATE COMMENT to shopper record (not visible to shopper) view shopper's log
+* ADD A SHOPPER CITATION to shopper's record
+* EMAIL a link to this shop to:
+(email address 1)
+(email address 2)
+Send score-triggered email if applicable
+Send email to selected manager types (manager triggers)
+Send PDF attachment to selected manager types (PDFs emailed nightly)
+The FROM and REPLY-TO address from the SHOPPER COMMENTS section will be used.
+* SHOP PROCESS OPTIONS
+Overwrite the Report Date for this shop with the Shop Date
+Shop Set Up Company View Shopper's Edit View Clone Shop Dump Mode
+UPDATE SURVEY
+>
+Jump to controls 00:23

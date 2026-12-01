@@ -1,5 +1,6 @@
+CURRENT FONT SIZE: Large
 Yale Appliance: Vehicle Inspection Audit
-02:34 97%:Overall Score (33/34)
+00:05 97%:Overall Score (33/34)
 --%: General Information (/)
 Dave Kougias - FI5 100%: Exterior (9/9)
 42 Leonard Street 75%: Interior & Cleanliness (3/4)
@@ -8,8 +9,8 @@ Norton MA 02766 US 100%: Safety (9/9)
 Team Member or Location: FI5 (ref#5806) --%: Vehicle Photos (/)
 Store Sales Team: --%: Client Recommendations (/)
 Corporate Sales :
-Group: Field Install Team Member or Location Avg Y2026 (1 shops): 100%
-Survey Avg Y2026 (77 shops): 86.69%
+Group: Field Install Team Member or Location Avg Y2026 (2 shops): 98.5%
+Survey Avg Y2026 (129 shops): 86.09%
 Click here if manager information is not correct
 Shop Date: 07/15/2026 * Ignore unanswered questions the same way Presto does
 Hours: -- * N/A answers are omitted from scoring (total possible points will
@@ -17,13 +18,15 @@ Days of the week: -- vary from shop to shop)
 Due Date: 07/15/2026
 Submission Date: 07/15/2026 GPS Verifier (go to GPS Verifier mobile app):
 Submission Due Date: 07/15/2026 No Code Entered
-Reporting Date: 07/17/2026
+Reporting Date: 07/15/2026
 Shopper #956: Bryan Harris
+Shopper Phone #: [phone removed]
 Shop Ref#: 40243
 Presto Ref#: 22490885
 Download Guidelines
+Spell Check All Include text answers
 General Information:
-Date of Audit: 7/15/2026 Clear Answer
+Date of Audit: 07 / 15 / 2026
 Time In: 7 : 59 AM PM
 Time Out: 8 : 06 AM PM
 Yale Team Member(s): David Kougias
@@ -52,16 +55,17 @@ Interior & Cleanliness
 4. Interior vehicle cleanliness Very Clean & Organized
 1/2 Somewhat Clean & Organized
 Vehicle needs to be Cleaned & Organized
-5. Was the employee properly attired in Yale Uniform Yes
-2/2 No
+5. Was the employee properly attired in Yale Uniform 2/2 Yes
+No
 N/A
 Additional Upload: Upload
 Additional Upload: Upload
 Safety
 100% (9/9)
-6. Does the team member or truck have all required safety equipment? 5/5 Knee Protection
+6. Does the team member or truck have all required safety equipment? Knee Protection
 Eye Protection
 Gloves
+5/5
 Hard Hat
 Safety Vest
 None of the required safety items were present
@@ -100,6 +104,7 @@ Not Applicable
 N/A
 Comments/Notes:
 Comments:
+Spell Check
 On July 15th, 2026, a vehicle inspection was conducted on install technician David
 Kougias's vehicle.
 During the inspection, Mr. Kougias was helpful, friendly, and professional.
@@ -109,19 +114,58 @@ All safety equipment and required documentation were found in the vehicle.
 No unauthorized items were found during the inspection.
 Vehicle Photos
 Front Picture Upload
-Side Picture
-Rear Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Rear Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
+Side Picture Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 License Plate Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Inspection Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Interior Photos
 Front Cabin Photo Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Maintenance Sticker Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Vehicle Mileage and display photo Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Front Cabin Photo to include camera view Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Rear Compartment Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Backseat or trunk if applicable Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Team member(s) photo: Upload
+Rotate Save
+Error: Could not save rotation.
+Delete picture
 Geo-Location
 42.32096141625406,-71.18817832874785,2026-07-15T07:59:32-04:00,2.7772382989212314
 Additional Photos
@@ -131,5 +175,36 @@ Additional Upload: Upload
 Additional Upload: Upload
 Additional Upload: Upload
 Editors' Comments:
+Spell Check
 7/21 - Finalized - iSN
-02:34
+Spell Check All Include text answers
+00:05
+REVIEWER CONTROLS
+* SHOP STATUS Finalized Reviewed By iSN Finalized By
+* REVIEW HISTORY DETAILS Reviewer Status Date/Time
+[1 Total] Geeta Kamath Finalized 07-21-2026 1:56:10 am
+* EVENT LOG view all 9 events Last Event: Review (Geeta Kamath 07/21/2026 at 1:56 AM)
+* SHOPPER GRADE 10 * SHOPPER PAY Paid on 08/25/26
+* CONTACT SHOPPER
+WhatsApp is not available for this shopper (no opt-in or invalid phone number).
+* EMAIL SHOPPER
+FROM: [email removed]
+REPLY-TO: [email removed] (reviewer's email)
+TO: [email removed]
+Comments to shopper
+Send comments to shopper
+* ADD PRIVATE COMMENT to shopper record (not visible to shopper) view shopper's log
+* ADD A SHOPPER CITATION to shopper's record
+* EMAIL a link to this shop to:
+(email address 1)
+(email address 2)
+Send score-triggered email if applicable
+Send email to selected manager types (manager triggers)
+Send PDF attachment to selected manager types (PDFs emailed nightly)
+The FROM and REPLY-TO address from the SHOPPER COMMENTS section will be used.
+* SHOP PROCESS OPTIONS
+Overwrite the Report Date for this shop with the Shop Date
+Shop Set Up Company View Shopper's Edit View Clone Shop Dump Mode
+UPDATE SURVEY
+>
+Jump to controls 00:05

@@ -3,25 +3,18 @@ import Dragon from './Dragon'
 import DragonSurvey from './DragonUS'
 import { SURVEYS } from '../lib/usls'
 
-type Id = 'speedway' | 'usls' | 'yale'
-const CLIENTS: { id: Id; label: string; sub: string }[] = [
-  { id: 'speedway', label: 'Speedway', sub: 'Delivery Verification Audit 7-MD' },
-  { id: 'usls', label: 'US LawShield', sub: 'Partner Survey' },
-  { id: 'yale', label: 'Yale Appliance', sub: 'Vehicle Inspection Audit' },
-]
-
-/** Dragon View: one analytic view per client form. */
+/** Dragon View: one analytic view per client form. Tabs follow the surveys that are loaded (built in or imported). */
 export default function DragonView() {
-  const [c, setC] = useState<Id>(() => {
-    try { const v = localStorage.getItem('dragon-client') as Id; return CLIENTS.some(x => x.id === v) ? v : 'speedway' } catch { return 'speedway' }
-  })
-  const pick = (id: Id) => { setC(id); try { localStorage.setItem('dragon-client', id) } catch { /* ignore */ } }
+  const tabs = [{ id: 'speedway', label: 'Speedway', sub: 'Delivery Verification Audit 7-MD' }, ...Object.values(SURVEYS).filter(s => Object.keys(s.forms).length).map(s => ({ id: s.key, label: s.client, sub: s.project }))]
+  const [c, setC] = useState<string>(() => { try { return localStorage.getItem('dragon-client') || 'speedway' } catch { return 'speedway' } })
+  const cur = tabs.some(x => x.id === c) ? c : 'speedway'
+  const pick = (id: string) => { setC(id); try { localStorage.setItem('dragon-client', id) } catch { /* ignore */ } }
   return (
     <>
       <div className="seg dv-client" role="tablist" aria-label="Client">
-        {CLIENTS.map(x => <button key={x.id} role="tab" aria-selected={c === x.id} className={c === x.id ? 'on' : ''} onClick={() => pick(x.id)}>{x.label}<small>{x.sub}</small></button>)}
+        {tabs.map(x => <button key={x.id} role="tab" aria-selected={cur === x.id} className={cur === x.id ? 'on' : ''} onClick={() => pick(x.id)}>{x.label}<small>{x.sub}</small></button>)}
       </div>
-      {c === 'speedway' ? <Dragon /> : <DragonSurvey key={c} sv={SURVEYS[c]} />}
+      {cur === 'speedway' ? <Dragon /> : <DragonSurvey key={cur} sv={SURVEYS[cur]} />}
     </>
   )
 }

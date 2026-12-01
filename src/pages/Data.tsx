@@ -3,6 +3,7 @@ import { useApp } from '../store'
 import { Card, DataTable } from '../components/ui'
 import { FIELDS, autoMap, convert, readFile, type Field, type Parsed } from '../lib/ingest'
 import { fmtDate } from '../lib/dates'
+import ImportForms from '../components/ImportForms'
 
 export default function Data() {
   const { all, datasets, logs, addDataset, removeDataset } = useApp()
@@ -33,6 +34,7 @@ export default function Data() {
 
   return (
     <>
+      <ImportForms />
       <Card title="Import a dataset" sub="CSV or Excel (.xlsx). Columns are auto-mapped — adjust below if needed.">
         <label className="drop"><input type="file" accept=".csv,.xlsx,.xls,.pdf" onChange={e => { onFile(e.target.files?.[0]); e.target.value = '' }} /><b>{busy ? 'Reading file…' : 'Click to choose a file'}</b><span>.csv · .xlsx</span></label>
         {err && <div className="alert">{err}</div>}

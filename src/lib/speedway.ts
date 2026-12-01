@@ -1,6 +1,7 @@
 import raw from '../data/speedway.json'
 import { latestForm, type FormRec, type ListRow } from './forms'
 import type { Rec } from './types'
+import type { ParsedQ } from './htmlForm'
 
 /** Question-level data read from the Speedway "Delivery Verification Audit 7-MD" form PDFs. */
 export const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -16,8 +17,33 @@ export interface SpRec {
   yn: (number | null)[] // successful, present, issues, reported  (1 = Yes, 0 = No)
   store: string | null; city: string | null; st: string | null
 }
-const SP = new Map((raw as SpRec[]).map(x => [x.id, x]))
+const STATIC_SP = raw as SpRec[]
+const SP = new Map(STATIC_SP.map(x => [x.id, x]))
 export const spOf = (formId: string) => SP.get(formId)
+/** answers of Speedway forms imported at run time (they replace the bundled form of the same shop) */
+export function setImportedSp(items: SpRec[]) {
+  SP.clear()
+  STATIC_SP.forEach(x => SP.set(x.id, x))
+  items.forEach(x => SP.set(x.id, x))
+}
+/** Speedway answers read straight from a parsed admin review page, found by the wording of the question */
+export function spFromParsed(id: string, qs: ParsedQ[], city: string | null, st: string | null): SpRec {
+  const q = (start: string) => qs.find(x => x.label.toLowerCase().startsWith(start.toLowerCase()))
+  const pick = (start: string) => { const x = q(start); return x && x.sel.length ? x.opts[x.sel[0]] : null }
+  const yn = (start: string) => { const v = pick(start); return v == null ? null : v === 'Yes' ? 1 : 0 }
+  const day = pick('Day of the week'), inv = pick('Inventory Verification Type'), zip = pick('How many totes'), iss = pick('If yes, what issue')
+  const numOf = (start: string) => { const t = q(start)?.text?.replace(/[%,]/g, ''); const n = t ? Number(t) : NaN; return Number.isFinite(n) ? n : null }
+  return {
+    id,
+    day: day ? DAYS.indexOf(day) : null, inv: inv ? INV.indexOf(inv) : null,
+    wait: q('Total time spent waiting')?.secs ?? null, conduct: q('Total time spent conducting')?.secs ?? null,
+    items: numOf('Total number of items'), fill: numOf('What was the total fill rate'),
+    zip: zip && ZIP.findIndex(z => zip === z || zip.startsWith(z.slice(0, 20))) >= 0 ? ZIP.findIndex(z => zip === z || zip.startsWith(z.slice(0, 20))) : null,
+    iss: iss && ISS.includes(iss) ? [ISS.indexOf(iss)] : [],
+    yn: [yn('Were you successful'), yn('Were you present'), yn('Did you have any issues'), yn('If yes, did you report')],
+    store: q('Store Number')?.text || null, city, st,
+  }
+}
 export const isSpeedway = (f: FormRec) => f.title.startsWith('Speedway')
 
 /* ---------- score bands, in the dashboard's green shading (light = low, deep green = high) ---------- */

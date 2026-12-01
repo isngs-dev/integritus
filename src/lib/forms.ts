@@ -11,15 +11,26 @@ export interface FormRec {
   np?: number // rendered page images in /formpages/<id>/<n>.webp
 }
 
-export const FORMS = raw as FormRec[]
+const STATIC_FORMS = raw as FormRec[]
+/** every form that is loaded: the bundled ones plus the ones imported at run time (live arrays, rebuilt by setImportedForms) */
+export const FORMS: FormRec[] = [...STATIC_FORMS]
 
-/** shopId -> its form versions (v1, v2 …) in version order */
-export const formsByShop: Map<string, FormRec[]> = (() => {
-  const m = new Map<string, FormRec[]>()
-  FORMS.forEach(f => (m.get(f.shopId) ?? m.set(f.shopId, []).get(f.shopId)!).push(f))
-  m.forEach(v => v.sort((a, b) => a.v - b.v))
-  return m
-})()
+/** shopId -> its forms (one per shop: Form 2) */
+export const formsByShop: Map<string, FormRec[]> = new Map()
+function index() {
+  formsByShop.clear()
+  FORMS.forEach(f => (formsByShop.get(f.shopId) ?? formsByShop.set(f.shopId, []).get(f.shopId)!).push(f))
+  formsByShop.forEach(v => v.sort((a, b) => a.v - b.v))
+}
+index()
+
+/** an imported form replaces the bundled form of the same shop */
+export function setImportedForms(recs: FormRec[]) {
+  const shops = new Set(recs.map(r => r.shopId))
+  FORMS.length = 0
+  FORMS.push(...STATIC_FORMS.filter(f => !shops.has(f.shopId)), ...recs)
+  index()
+}
 
 /** the form of record for a shop = its latest version */
 export const latestForm = (shopId: string): FormRec | undefined => {
