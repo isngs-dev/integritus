@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Tooltip, XAxis, YAxis, ResponsiveContainer } from 'recharts'
 import { useApp } from '../store'
 import { client } from '../lib/analytics'
-import { withFormOnly } from '../lib/formonly'
 import { FORMS, clientOfTitle, fmtPct, formRows, formsByShop, latestForm, scoreColor, type FormRec, type ListMode } from '../lib/forms'
 import { monthLabel } from '../lib/dates'
 import { Card, ChartCard, ChartTip, DataTable, Empty, Kpi, PALETTE, statusColor, type Col } from '../components/ui'
@@ -15,9 +14,8 @@ const avg = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length
 interface Row { r: Rec; f?: FormRec; n: number }
 
 export default function Forms() {
-  const { filtered, all, filters, setOpenForm, setFormList } = useApp()
-  // the sheet's assignments plus the shops that only exist as submitted forms (status "Not in sheet")
-  const recs = useMemo(() => withFormOnly(filtered, all, filters), [filtered, all, filters])
+  const { filtered, all, setOpenForm, setFormList } = useApp()
+  const recs = filtered
   const list = (mode: ListMode, title: string, sub: string) => () => setFormList({ title, sub, rows: formRows(recs, mode) })
   const [show, setShow] = useState<'all' | 'with' | 'without'>('all')
   const rows = useMemo<Row[]>(() => recs.map(r => {
@@ -75,10 +73,8 @@ export default function Forms() {
   return (
     <>
       <div className="kpis">
-        <Kpi label="Total assignments" value={sheetRows.length.toLocaleString()} icon="▤" note="Tap: all assignments & forms →" onClick={() => setFormList({ title: 'Total assignments', sub: 'assignments', rows: formRows(filtered, 'assignments') })} />
-        <Kpi label="Total forms" value={withForm.length.toLocaleString()} icon="❏" color="#1e8e4e" note={`${withForm.length - sheetRows.filter(x => x.f).length ? `incl. ${withForm.length - sheetRows.filter(x => x.f).length} not in the sheet · ` : ''}tap to open →`} onClick={list("withForm", "All forms", "shops with a form")} />
-        <Kpi label="Assignments with a form" value={sheetRows.filter(x => x.f).length.toLocaleString()} icon="✔" color="#3aa66a" note={`${sheetRows.length ? ((sheetRows.filter(x => x.f).length / sheetRows.length) * 100).toFixed(1) : 0}% of the sheet's assignments`} onClick={() => setFormList({ title: 'Assignments with a form', sub: 'assignments with a form', rows: formRows(filtered, 'withForm') })} />
-        <Kpi label="Form files" value={files.toLocaleString()} icon="⎘" color="#8b5e3c" note="all versions · tap →" onClick={list("files", "All form files", "form files")} />
+        <Kpi label="Total assignments" value={rows.length.toLocaleString()} icon="▤" onClick={list("assignments", "Total assignments", "assignments")} />
+        <Kpi label="Forms (Form 2)" value={withForm.length.toLocaleString()} icon="❏" color="#3aa66a" onClick={list("withForm", "Forms", "forms")} />
         <Kpi label="Average form score" value={mean == null ? '-' : mean.toFixed(1) + '%'} icon="%" color="#1e8e4e" note={`${scored.length} scored forms · tap →`} onClick={list("scored", "Scored forms (highest first)", "scored forms")} />
         <Kpi label="Scored 90% or more" value={pcts.filter(p => p >= 90).length.toLocaleString()} icon="✓" color="#3aa66a" note="strong forms · tap →" onClick={list("high", "Forms scored 90% or more", "forms")} />
         <Kpi label="Scored below 70%" value={pcts.filter(p => p < 70).length.toLocaleString()} icon="⚠" color="#a1422b" note="needs attention · tap →" onClick={list("low", "Forms scored below 70% (lowest first)", "forms")} />
@@ -120,6 +116,7 @@ export default function Forms() {
           <DataTable rows={orphans} rowKey={f => f.id} search={false} pageSize={10}
             cols={[
               { key: 'id', label: 'Shop ID', get: f => f.shopId },
+              { key: 'fn', label: 'Form no.', get: f => f.id },
               { key: 't', label: 'Form', get: f => f.title },
               { key: 'sh', label: 'Shopper', get: f => f.shopper },
               { key: 'sc', label: 'Score', get: f => f.pct, num: true, render: f => <b style={{ color: scoreColor(f.pct) }}>{fmtPct(f.pct)}</b> },
@@ -127,7 +124,6 @@ export default function Forms() {
             ]} />
         </Card>
       )}
-      <p className="hint">{FORMS.length} form files loaded · {formsByShop.size} shops · client in project name: {[...new Set(filtered.map(r => client(r.formName)))].join(', ')}</p>
     </>
   )
 }

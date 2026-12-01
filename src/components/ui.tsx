@@ -10,7 +10,7 @@ export function Card({ title, sub, right, children, className = '' }: { title?: 
     <section className={`card ${className}`}>
       {(title || right) && (
         <header className="card-h">
-          <div><h3>{title}</h3>{sub && <p>{sub}</p>}</div>
+          <div><h3>{title}</h3></div>
           {right}
         </header>
       )}
@@ -40,7 +40,6 @@ export function ChartCard({ title, sub, height = 280, children, className = '', 
   return (
     <Card title={title} sub={sub} className={className} right={<button className="ghost sm" title="Export chart as PNG" onClick={() => ref.current && svgToPng(ref.current, title.replace(/\W+/g, '_'))}>PNG</button>}>
       <div ref={ref} style={{ height }}>{children}</div>
-      {hint && <p className="hint">{hint}</p>}
     </Card>
   )
 }
@@ -54,7 +53,7 @@ export function Kpi({ label, value, icon, delta, spark, color = '#1e8e4e', note,
       <div className="kpi-top"><span className="kpi-ico" style={{ background: color + '22', color }}>{icon}</span><span className="kpi-l">{label}</span></div>
       <div className="kpi-v">{value}</div>
       <div className="kpi-b">
-        {delta == null ? <span className="muted">{note ?? 'no prior period'}</span> : <span className={good ? 'up' : 'down'}>{delta >= 0 ? '▲' : '▼'} {Math.abs(delta).toFixed(1)}% <span className="muted">vs prev.</span></span>}
+        {delta == null ? null : <span className={good ? 'up' : 'down'}>{delta >= 0 ? '▲' : '▼'} {Math.abs(delta).toFixed(1)}% <span className="muted">vs prev.</span></span>}
         {spark && spark.length > 1 && (
           <div className="spark"><ResponsiveContainer width="100%" height="100%"><AreaChart data={spark.map((v, i) => ({ i, v }))}><Area type="monotone" dataKey="v" stroke={color} fill={color + '33'} strokeWidth={1.5} dot={false} isAnimationActive={false} /></AreaChart></ResponsiveContainer></div>
         )}

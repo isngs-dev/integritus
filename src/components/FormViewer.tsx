@@ -11,10 +11,9 @@ export function FormCell({ shopId }: { shopId: string }) {
   const { setOpenForm } = useApp()
   const f = latestForm(shopId)
   if (!f) return <span className="na" title="No form PDF for this shop">-</span>
-  const n = formsByShop.get(String(shopId))!.length
   return (
     <button className="ghost sm formbtn" onClick={() => setOpenForm(String(shopId))} title="Open form">
-      <b style={{ color: scoreColor(f.pct) }}>{fmtPct(f.pct)}</b> · {n} form{n > 1 ? 's' : ''} ↗
+      <b style={{ color: scoreColor(f.pct) }}>{fmtPct(f.pct)}</b> · {f.id} ↗
     </button>
   )
 }
@@ -36,7 +35,7 @@ export function FormListModal() {
     { key: 'st', label: 'State', get: r => r.rec?.state ?? null },
     { key: 'shopper', label: 'Shopper', get: r => r.rec?.shopper ?? r.f?.shopper ?? null },
     { key: 'status', label: 'Status', get: r => r.rec?.status ?? null, render: r => (r.rec ? <span className="badge" style={{ background: statusColor(r.rec.status) + '22', color: statusColor(r.rec.status) }}>{r.rec.status}</span> : <span className="na">-</span>) },
-    { key: 'v', label: 'Version', get: r => r.f?.v ?? null, num: true, render: r => (r.f ? `Form ${r.f.v}` : <span className="na">-</span>) },
+    { key: 'v', label: 'Form no.', get: r => r.f?.id ?? null, render: r => (r.f ? r.f.id : <span className="na">-</span>) },
     { key: 'score', label: 'Score', get: r => r.f?.pct ?? null, num: true, render: r => (r.f ? <b style={{ color: scoreColor(r.f.pct) }}>{fmtPct(r.f.pct)}</b> : <span className="na">-</span>) },
   ]
   return (
@@ -206,23 +205,21 @@ export default function FormViewer() {
       <div className="modal-b formview" onClick={e => e.stopPropagation()}>
         <div className="fv-head">
           <div>
-            <h3>{f.title}</h3>
+            <h3>{f.title} <span className="fv-no">Form {f.id}</span></h3>
             <p className="muted">Shop ID {f.shopId}{rec ? ` · ${rec.shopCode} ${rec.shopName}${rec.state ? ', ' + rec.state : ''}` : ' · not in the assignment sheet'}</p>
           </div>
           <button className="ghost" onClick={() => setOpenForm(null)} aria-label="Close">✕</button>
         </div>
-        {versions.length > 1 && (
-          <div className="seg fv-tabs">{versions.map((x, i) => <button key={x.id} className={i === vi ? 'on' : ''} onClick={() => { setVi(i); setShowText(false) }}>Form {x.v}</button>)}</div>
-        )}
         <div className="fv-score">
           <div className="fv-big" style={{ color: scoreColor(f.pct) }}>{fmtPct(f.pct)}</div>
           <div><b>Overall score</b><br /><span className="muted">{f.got ?? '-'} / {f.max ?? '-'} points{f.groupAvg != null ? ` · group avg ${f.groupAvg}%` : ''}</span></div>
         </div>
         <h4>Form pages <small className="muted">{np > 0 ? `(${np} pages · scroll down to read the whole form)` : ''}</small></h4>
-        {np > 0 ? <PdfPages id={f.id} np={np} title={`${f.title} · Form ${f.v}`} full={full} setFull={setFull} letter={f.file.endsWith('.html')} /> : <p className="muted">Page images are not available for this form.</p>}
+        {np > 0 ? <PdfPages id={f.id} np={np} title={`${f.title} · Form ${f.id}`} full={full} setFull={setFull} letter={f.file.endsWith('.html')} /> : <p className="muted">Page images are not available for this form.</p>}
         {spOf(f.id) && <SpeedwayAnswers f={f} sp={spOf(f.id)!} />}
         {(() => { const sv = surveyOf(f); return sv ? <UslsAnswers f={f} u={sv.forms[f.id]} sv={sv} /> : null })()}
         <div className="fv-grid">
+          <Field k="Form no." v={f.id} />
           <Field k="Shopper" v={f.shopper} />
           <Field k="Status" v={rec?.status ?? '-'} />
           <Field k="Due date" v={fmtDate(f.dueDate)} />

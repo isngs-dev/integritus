@@ -4,14 +4,13 @@ import { geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import topo from 'us-atlas/states-albers-10m.json'
 import { useApp } from '../store'
-import { withFormOnly } from '../lib/formonly'
 import { fmtDate } from '../lib/dates'
 import { fmtPct } from '../lib/forms'
 import {
   BANDS, QS, STATE_NAMES, TIERS, avgScore, bandColor, bandInk, tierOf, evRows, evsWith, fmtDur, histogram, summarize, buildEvals,
   type Ev, type Q, type QStat,
 } from '../lib/speedway'
-import { Gauge, Ring, StateMap, RecentEvals, f2 } from '../components/DragonParts'
+import { ScoreMeter, StateMap, RecentEvals, f2 } from '../components/DragonParts'
 import { Card, DataTable, Empty, Kpi, type Col } from '../components/ui'
 
 const ax = { stroke: 'var(--muted)', fontSize: 11, tickLine: false }
@@ -56,7 +55,6 @@ function QCard({ st, onPick }: { st: QStat; onPick: (q: Q, idx: number) => void 
               <Bar dataKey="value" fill="#1e8e4e" radius={[5, 5, 0, 0]}><LabelList dataKey="value" position="top" fontSize={10} fill="var(--muted)" /></Bar>
             </BarChart></ResponsiveContainer>
           </div>
-          <p className="hint">{q.kind === 'time' ? 'Minutes' : 'Value'} ranges · outliers are grouped in the last bar</p>
         </>
       ) : (
         <div className="dv-qbody">
@@ -77,8 +75,8 @@ function QCard({ st, onPick }: { st: QStat; onPick: (q: Q, idx: number) => void 
 
 /* ---------------- page ---------------- */
 export default function Dragon() {
-  const { filtered, all, filters, setFormList, setOpenForm } = useApp()
-  const base = useMemo(() => buildEvals(withFormOnly(filtered, all, filters)), [filtered, all, filters])
+  const { filtered, setFormList, setOpenForm } = useApp()
+  const base = useMemo(() => buildEvals(filtered), [filtered])
   const [sel, setSel] = useState('')
   const shoppers = useMemo(() => {
     const m = new Map<string, number>()
@@ -109,6 +107,7 @@ export default function Dragon() {
   const sections = ['General Information', 'Delivery Verification'] as const
   const cols: Col<Ev>[] = [
     { key: 'id', label: 'Shop ID', get: e => e.rec.shopId },
+    { key: 'form', label: 'Form no.', get: e => e.f.id },
     { key: 'store', label: 'Store', get: e => e.sp.store ?? e.rec.shopCode },
     { key: 'loc', label: 'City, State', get: e => [e.sp.city, e.state].filter(Boolean).join(', ') || null },
     { key: 'shopper', label: 'Shopper', get: e => e.rec.shopper },
@@ -127,7 +126,6 @@ export default function Dragon() {
       <section className="card dv-head">
         <div>
           <div className="dv-crumb"><b>{TITLE}</b></div>
-          <div className="muted">Same form for every Speedway project · latest form of each shop</div>
         </div>
         <label className="dv-who">Shopper
           <select value={who} onChange={e => setSel(e.target.value)}>
@@ -142,23 +140,20 @@ export default function Dragon() {
         <Kpi label="Evaluations" value={evs.length.toLocaleString()} icon="❏" note={`${shopsCnt} shops · ${shoppersCnt} shoppers · tap →`} onClick={() => openList('All evaluations', evs)} />
         <Kpi label="Average score" value={fmtPct(mine == null ? null : +mine.toFixed(2))} icon="◎" color={bandInk(mine)} note={who ? `Company ${fmtPct(company == null ? null : +company.toFixed(2))}` : 'overall form score'} />
         <Kpi label="Successful audits" value={succ.opts[0].n ? `${succ.opts[0].pct.toFixed(1)}%` : '0%'} icon="✔" note={`${succ.opts[0].n} Yes · ${succ.opts[1].n} No · tap →`} onClick={() => pick(succ.q, 0)} />
-        <Kpi label="Zip ties attached" value={zip.score == null ? '-' : `${zip.score.toFixed(1)}%`} icon="⛓" color="#8b5e3c" note="question score · tap →" onClick={() => pick(zip.q, 0)} />
-        <Kpi label="Avg fill rate" value={fill.mean == null ? '-' : `${fill.mean.toFixed(2)}%`} icon="▥" note={`median ${f2(fill.median)}%`} />
-        <Kpi label="Avg items scanned" value={items.mean == null ? '-' : items.mean.toFixed(1)} icon="▤" note={`median ${items.median == null ? '-' : items.median.toFixed(0)}`} />
         <Kpi label="Avg audit time" value={fmtDur(conduct.mean)} icon="◷" color="#8b5e3c" note={`median ${fmtDur(conduct.median)} min:sec`} />
       </div>
 
       <div className="grid g2">
         <Card title={who ? `Your score — ${who}` : 'Your score'} sub={who ? 'Average overall score of the selected shopper' : 'Average overall score of the entire company'}>
-          <Gauge value={mine} />
-          <div className="dv-legend">{BANDS.map(b => <span key={b.lo}><i style={{ background: b.color }} />{b.label}</span>)}</div>
+          <ScoreMeter value={mine} scores={evs.filter(e => e.score != null).map(e => e.score as number)} />
         </Card>
-        <Card title="Company overview" sub="Score of the entire company, and how its evaluations are spread" className="dv-co">
-          <div className="dv-rings">
-            <Ring value={company} label="Entire company" sub={`${base.length} evaluations`} color="#1e8e4e" />
-            {who && <Ring value={mine} label={who} sub={`${evs.length} evaluations`} color="#8b5e3c" />}
+        <Card title="Company overview" sub="How the evaluations are spread across the score bands · tap a band to open its forms" className="dv-co">
+          <div className="dv-nums du-co-stats">
+            <div><span>Evaluations</span><b>{evs.length.toLocaleString()}</b></div>
+            <div><span>Shops</span><b>{shopsCnt.toLocaleString()}</b></div>
+            <div><span>Shoppers</span><b>{shoppersCnt.toLocaleString()}</b></div>
+            <div><span>States</span><b>{new Set(evs.map(e => e.state).filter(Boolean)).size}</b></div>
           </div>
-          <h4 className="dv-sub">Score distribution</h4>
           <div className="dv-dist">
             <div className="dv-donut">
               <ResponsiveContainer><PieChart>
@@ -181,7 +176,7 @@ export default function Dragon() {
         </Card>
       </div>
 
-      <Card title="Map" sub="Where the evaluations happened · bubble size = number of evaluations, shade = average score · tap a state to open its forms">
+      <Card title="Map" sub="Where the evaluations happened · shade = average score · hover a state for the full details · tap it to open its forms">
         <StateMap evs={evs} onState={ab => openList(`${STATE_NAMES[ab] ?? ab} — evaluations`, stateEvs(ab))} />
       </Card>
 

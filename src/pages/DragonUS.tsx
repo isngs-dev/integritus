@@ -1,12 +1,11 @@
 import { Fragment, useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useApp } from '../store'
-import { withFormOnly } from '../lib/formonly'
 import { fmtDate } from '../lib/dates'
 import { fmtPct } from '../lib/forms'
 import { STATE_NAMES, bandInk } from '../lib/speedway'
 import { avgMileage, buildUEvals, overallRow, sectionRows, uAvg, uRows, uSummarize, uWith, type Survey, type UEv, type UQ, type UStat } from '../lib/usls'
-import { Gauge, Ring, StateMap, RecentEvals } from '../components/DragonParts'
+import { ScoreMeter, StateMap, RecentEvals } from '../components/DragonParts'
 import { Card, DataTable, Empty, Kpi, type Col } from '../components/ui'
 
 const OPT = ['#1e8e4e', '#8b5e3c', '#8fd3a8', '#c19a6b', '#3aa66a', '#5c3d24', '#14532d', '#8a968f', '#cdebd8', '#3d2a18', '#6fc08c']
@@ -66,7 +65,6 @@ function UCard({ st, onPick }: { st: UStat; onPick: (q: UQ, idx: number) => void
               <OptList st={st} onPick={i => onPick(q, i)} />
             </div>
           ) : <OptList st={st} onPick={i => onPick(q, i)} />}
-          {q.kind === 'multi' && <p className="hint">Several answers can be ticked, so percentages can add up to more than 100%.</p>}
         </>
       )}
     </Card>
@@ -75,8 +73,8 @@ function UCard({ st, onPick }: { st: UStat; onPick: (q: UQ, idx: number) => void
 
 /** Dragon View for one survey form (US LawShield Partner Survey, Yale Vehicle Inspection Audit, …). */
 export default function DragonSurvey({ sv }: { sv: Survey }) {
-  const { filtered, all, filters, setFormList, setOpenForm } = useApp()
-  const base = useMemo(() => buildUEvals(withFormOnly(filtered, all, filters), sv), [filtered, all, filters, sv])
+  const { filtered, setFormList, setOpenForm } = useApp()
+  const base = useMemo(() => buildUEvals(filtered, sv), [filtered, sv])
   const [sel, setSel] = useState('')
   const shoppers = useMemo(() => {
     const m = new Map<string, number>()
@@ -134,6 +132,7 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
   }
   const cols: Col<UEv>[] = [
     { key: 'id', label: 'Shop ID', get: e => e.rec.shopId },
+    { key: 'form', label: 'Form no.', get: e => e.f.id },
     { key: 'biz', label: sv.key === 'usls' ? 'Partner business' : 'Location / team', get: e => nameOf(e) },
     { key: 'loc', label: 'City, State', get: e => [e.u.city, e.state].filter(Boolean).join(', ') || null },
     { key: 'shopper', label: 'Shopper', get: e => e.rec.shopper },
@@ -149,7 +148,6 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
       <section className="card dv-head">
         <div>
           <div className="dv-crumb"><b>{sv.title}</b></div>
-          <div className="muted">All {sv.client} forms of this survey · latest form of each shop</div>
         </div>
         <label className="dv-who">Shopper
           <select value={who} onChange={e => setSel(e.target.value)}>
@@ -168,14 +166,9 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
 
       <div className="grid g2">
         <Card title={who ? `Overall performance — ${who}` : 'Overall performance'} sub={who ? 'Average overall score of the selected shopper' : 'Average overall score of the entire company'}>
-          <Gauge value={mine} />
-          <div className="dv-grad"><span>0</span><i style={{ background: `linear-gradient(90deg, #b9e3c8, #0f5a31)` }} /><span>100</span></div>
+          <ScoreMeter value={mine} scores={evs.filter(e => e.score != null).map(e => e.score as number)} />
         </Card>
         <Card title="Information" sub="Who and what these evaluations cover" className="dv-info">
-          <div className="dv-rings">
-            <Ring value={company} label="Entire company" sub={`${base.length} evaluations`} color="#1e8e4e" />
-            {who && <Ring value={mine} label={who} sub={`${evs.length} evaluations`} color="#8b5e3c" />}
-          </div>
           <dl>
             <div><dt>Company / Survey</dt><dd>{sv.title}</dd></div>
             <div><dt>Report period</dt><dd>{range}</dd></div>
@@ -235,7 +228,7 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
         </Card>
       </div>
 
-      <Card title="Map" sub="Where the evaluations happened · bubble size = number of evaluations, shade = average score · tap a state to open its forms">
+      <Card title="Map" sub="Where the evaluations happened · shade = average score · hover a state for the full details · tap it to open its forms">
         <StateMap evs={evs} onState={ab => openList(`${STATE_NAMES[ab] ?? ab} — evaluations`, evs.filter(e => e.state === ab))} />
       </Card>
 

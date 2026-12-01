@@ -13,7 +13,6 @@ export default function Insights() {
   const list = insights(filtered, filters)
   return (
     <>
-      <p className="hint">Generated live from the {filtered.length.toLocaleString()} records matching your current filters — rule-based statistics, not a language model.{filters.scope !== 'original' && ' Includes DEMO data.'}</p>
       <div className="grid g2">
         {SECTIONS.map(([k, title, ico]) => {
           const items = list.filter(i => i.kind === k)

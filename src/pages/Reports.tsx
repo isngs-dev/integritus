@@ -34,7 +34,6 @@ export default function Reports() {
       </Card>
       <Card title="Report preview" sub="Summary of the current selection">
         <ul className="ins"><li>{s.total} assignments · {s.finalized} finalized · {s.excluded} excluded · {s.rate.toFixed(1)}% completion</li><li>{s.projects} projects · {s.shoppers} shoppers · {s.states} states</li>{filters.scope !== 'original' && <li className="down">Includes DEMO data</li>}</ul>
-        <p className="hint">Each chart also has its own PNG export button.</p>
       </Card>
     </div>
   )

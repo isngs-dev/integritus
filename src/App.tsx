@@ -51,7 +51,7 @@ function Shell() {
       <main>
         <header className="top">
           <button className="ghost burger" onClick={() => setMobile(m => !m)}>☰</button>
-          <div><h1>{cur.label}</h1><p>{filtered.length.toLocaleString()} records · {filters.scope === 'original' ? 'Original data' : filters.scope === 'demo' ? 'DEMO data' : 'Original + DEMO data'}</p></div>
+          <div><h1>{cur.label}</h1></div>
           <div className="top-r">
             {present && <label className="auto"><input type="checkbox" checked={auto} onChange={e => setAuto(e.target.checked)} /> Auto-refresh {auto && `(#${tick})`}</label>}
             <button className="ghost" onClick={() => setDark(!dark)}>{dark ? '☀ Light' : '☾ Dark'}</button>
