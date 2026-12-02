@@ -20,7 +20,6 @@ export default function Forms() {
   const pr = projects.some(([n]) => n === proj) ? proj : ''
   const recs = useMemo(() => (pr ? filtered.filter(r => r.formName === pr) : filtered), [filtered, pr])
   const list = (mode: ListMode, title: string, sub: string) => () => setFormList({ title, sub, rows: formRows(recs, mode) })
-  const [show, setShow] = useState<'all' | 'with' | 'without' | 'notin'>('all')
   const [band, setBand] = useState<'' | 'low' | 'mid' | 'high'>('')
   const [status, setStatus] = useState('')
   const rows = useMemo<Row[]>(() => recs.map(r => {
@@ -71,7 +70,7 @@ export default function Forms() {
   const inBand = (p: number | null | undefined, b: string) => p != null && (b === 'low' ? p < 70 : b === 'mid' ? p >= 70 && p < 90 : p >= 90)
   const statuses = [...tableRows.reduce((m, x) => m.set(x.r.status, (m.get(x.r.status) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1])
   const bandCount = (b: string) => tableRows.filter(x => inBand(x.f?.pct, b)).length
-  const shown = tableRows.filter(x => (show === 'with' ? x.f : show === 'without' ? !x.f : show === 'notin' ? x.r.source === 'forms' : true)).filter(x => !band || inBand(x.f?.pct, band)).filter(x => !status || x.r.status === status)
+  const shown = tableRows.filter(x => !band || inBand(x.f?.pct, band)).filter(x => !status || x.r.status === status)
   const cols: Col<Row>[] = [
     { key: 'id', label: 'Shop ID', get: x => x.r.shopId },
     { key: 'proj', label: 'Project / Form', get: x => x.r.formName, head: (
@@ -130,8 +129,7 @@ export default function Forms() {
         </div>
       )}
 
-      <Card title="Forms"
-        right={<div className="seg">{([['all', `All (${tableRows.length})`], ['with', `With form (${withForm.length + orphanRows.length})`], ['without', `Without form (${rows.length - withForm.length})`], ['notin', `Not in sheet (${orphanRows.length})`]] as const).map(([k, l]) => <button key={k} className={show === k ? 'on' : ''} onClick={() => setShow(k)}>{l}</button>)}</div>}>
+      <Card title="Forms">
         <DataTable key={band + status} rows={shown} cols={cols} rowKey={x => x.r.key} pageSize={20} initialSort={{ k: 'score', dir: band === 'high' ? -1 : 1 }} onRowClick={x => x.f && setOpenForm(x.r.shopId)} />
       </Card>
     </>

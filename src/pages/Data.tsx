@@ -61,7 +61,7 @@ export default function Data() {
         )}
       </Card>
       <div className="grid g2">
-        <Card title="Datasets"><DataTable search={false} rows={[{ id: 'orig', name: 'Integritus Inventory Jul–Sep 2026', n: all.filter(r => r.source.startsWith('Integritus')).length, kind: 'Original (bundled)' }, { id: 'demo', name: '6 synthetic datasets (A–F)', n: all.filter(r => r.demo).length, kind: 'DEMO' }, ...datasets.map(d => ({ id: d.id, name: d.name, n: d.records.length, kind: 'Uploaded' }))]} rowKey={r => r.id}
+        <Card title="Datasets"><DataTable search={false} rows={[{ id: 'orig', name: 'Integritus Inventory Jul–Sep 2026', n: all.filter(r => r.source.startsWith('Integritus')).length, kind: 'Original (bundled)' }, ...datasets.map(d => ({ id: d.id, name: d.name, n: d.records.length, kind: 'Uploaded' }))]} rowKey={r => r.id}
           cols={[{ key: 'n', label: 'Dataset', get: r => r.name }, { key: 'k', label: 'Type', get: r => r.kind }, { key: 'c', label: 'Records', get: r => r.n, num: true }]}
           actions={r => r.kind === 'Uploaded' ? <button className="ghost sm danger" onClick={() => confirm('Remove this dataset?') && removeDataset(r.id)}>Remove</button> : null} /></Card>
         <Card title="Import history"><DataTable search={false} rows={logs} rowKey={l => l.id} empty="No imports yet." cols={[{ key: 'at', label: 'When', get: l => l.at, render: l => new Date(l.at).toLocaleString() }, { key: 'f', label: 'File', get: l => l.fileName }, { key: 'r', label: 'Rows', get: l => l.rows, num: true }, { key: 'd', label: 'Dupes', get: l => l.duplicates, num: true }]} /></Card>

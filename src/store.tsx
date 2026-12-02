@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import original from './data/integritus.json'
-import { makeDemo } from './lib/demo'
 import { applyFilters } from './lib/analytics'
 import type { FormListSpec } from './lib/forms'
 import { applyDocs, deleteDoc, loadDocs, saveDoc, type ImportedDoc } from './lib/imported'
@@ -32,10 +31,8 @@ interface Ctx {
 const C = createContext<Ctx>(null!)
 export const useApp = () => useContext(C)
 
-const demoAll = makeDemo()
-
 export function Provider({ children }: { children: ReactNode }) {
-  const [filters, setF] = useState<Filters>(() => ({ ...emptyFilters, ...load<Partial<Filters>>('ig.filters', {}), projects: [] }))
+  const [filters, setF] = useState<Filters>(() => ({ ...emptyFilters, ...load<Partial<Filters>>('ig.filters', {}), projects: [], scope: 'original' }))
   const [page, setPageS] = useState('home')
   const [dark, setDark] = useState(() => load('ig.dark', false))
   const [present, setPresent] = useState(false)
@@ -69,7 +66,7 @@ export function Provider({ children }: { children: ReactNode }) {
       ...datasets.flatMap(d => mk(d.name, d.records, d.id)),
       ...mk('Manual entry', manual, 'man'),
     ]
-    return [...base, ...demoAll].filter(r => !deleted.includes(r.key)).map(r => (edits[r.key] ? { ...r, ...edits[r.key] } : r))
+    return base.filter(r => !deleted.includes(r.key)).map(r => (edits[r.key] ? { ...r, ...edits[r.key] } : r))
   }, [datasets, manual, edits, deleted])
 
   const scoped = useMemo(() => all.filter(r => (filters.scope === 'all' ? true : filters.scope === 'demo' ? r.demo : !r.demo)), [all, filters.scope])

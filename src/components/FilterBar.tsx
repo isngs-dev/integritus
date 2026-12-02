@@ -39,7 +39,6 @@ export default function FilterBar() {
       <div className="frow chips">
         <span className="count"><b>{(only ? projectFiltered : filtered).length.toLocaleString()}</b> of {scoped.length.toLocaleString()} records</span>
         {!only && chips.map((c, i) => <button key={i} className="chip" onClick={c.clear}>{c.label} ✕</button>)}
-        {f.scope !== 'original' && <span className="demo-badge">Includes DEMO data</span>}
       </div>
     </div>
   )
