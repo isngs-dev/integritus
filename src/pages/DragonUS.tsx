@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from 'react'
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useApp } from '../store'
 import { fmtDate } from '../lib/dates'
 import { fmtPct } from '../lib/forms'
@@ -73,7 +73,7 @@ function UCard({ st, onPick }: { st: UStat; onPick: (q: UQ, idx: number) => void
 
 /** Dragon View for one survey form (US LawShield Partner Survey, Yale Vehicle Inspection Audit, …). */
 export default function DragonSurvey({ sv }: { sv: Survey }) {
-  const { filtered, setFormList, setOpenForm } = useApp()
+  const { projectFiltered: filtered, setFormList, setOpenForm } = useApp()
   const base = useMemo(() => buildUEvals(filtered, sv), [filtered, sv])
   const [sel, setSel] = useState('')
   const shoppers = useMemo(() => {
@@ -107,11 +107,6 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
   const ovLast = useMemo(() => overallRow(evs.filter(e => e.month === lastM)), [evs, lastM])
   const ovPrev = useMemo(() => overallRow(evs.filter(e => e.month === prevM)), [evs, prevM])
   const secRows = [{ name: 'Overall', all: ovAll, co: ovCo, last: ovLast, prev: ovPrev, overall: true }, ...secAll.map((r, i) => ({ name: r.name, all: r, co: secCo[i], last: secLast[i], prev: secPrev[i], overall: false }))]
-
-  // yes / no overview of every Yes-No question
-  const ynData = useMemo(() => stats.filter(s => (s.q.kind === 'yn' || s.q.kind === 'yna') && s.answered).map(s => ({
-    id: s.q.id, name: clip(plain(s.q.label), 58), full: s.q.label, yes: +s.opts[0].pct.toFixed(1), no: +s.opts[1].pct.toFixed(1), na: +(s.opts[2]?.pct ?? 0).toFixed(1), yesRate: s.yesPct ?? 0, n: s.answered,
-  })).sort((a, b) => b.yesRate - a.yesRate), [stats])
 
   const nameOf = (e: UEv) => e.u.biz ?? (sv.key === 'yale' ? e.rec.shopCode || e.rec.shopName : e.rec.shopName)
   const recentItems = useMemo(() => evs.map(e => ({ key: e.rec.key, shopId: e.rec.shopId, score: e.score, ts: e.ts, state: e.state, title: `${nameOf(e)}${e.u.city ? ` · ${e.u.city}` : ''}, ${e.state}`, sub: `${e.rec.shopper} · ${fmtDate(e.date)}` })), [evs])
@@ -236,26 +231,6 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
 
       <Card title="Recent evaluations" sub="Week-by-week activity on the left, the latest forms on the right">
         <RecentEvals items={recentItems} onOpen={setOpenForm} />
-      </Card>
-
-      <Card title="Yes vs No — every question" sub="Share of partners answering Yes, No or N/A, ranked from most Yes to least Yes · tap a bar to open those forms">
-        <div style={{ height: Math.max(260, ynData.length * 30 + 50) }}>
-          <ResponsiveContainer><BarChart data={ynData} layout="vertical" margin={{ top: 4, right: 24, left: 8, bottom: 0 }} stackOffset="expand">
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" horizontal={false} />
-            <XAxis type="number" stroke="var(--muted)" fontSize={11} tickLine={false} tickFormatter={v => `${Math.round(v * 100)}%`} />
-            <YAxis type="category" dataKey="name" width={330} stroke="var(--muted)" fontSize={11} tickLine={false} interval={0} />
-            <Tooltip cursor={{ fill: 'var(--bg)' }} content={({ active, payload }) => {
-              const d = active && payload?.[0]?.payload as (typeof ynData)[number] | undefined
-              return d ? <div className="tip" style={{ maxWidth: 360 }}><b>{plain(d.full)}</b><div>{d.n} answers</div><div><i className="dv-dot" style={{ background: '#1e8e4e' }} />Yes {d.yes}%</div><div><i className="dv-dot" style={{ background: '#8b5e3c' }} />No {d.no}%</div>{d.na > 0 && <div><i className="dv-dot" style={{ background: '#cdebd8' }} />N/A {d.na}%</div>}</div> : null
-            }} />
-            <Legend verticalAlign="top" height={28} iconType="circle" />
-            {([['yes', 'Yes', '#1e8e4e', 0], ['no', 'No', '#8b5e3c', 1], ['na', 'N/A', '#cdebd8', 2]] as const).map(([k, name, color, idx]) => (
-              <Bar key={k} dataKey={k} name={name} stackId="a" fill={color} cursor="pointer" onClick={(d: { id?: string }) => { const q = sv.qs.find(x => x.id === d?.id); if (q) pick(q, idx) }}>
-                {k !== 'na' && <LabelList dataKey={k} position="insideLeft" fill={k === 'yes' ? '#fff' : '#fff'} fontSize={11} formatter={(v: number) => (v >= 7 ? `${v}%` : '')} />}
-              </Bar>
-            ))}
-          </BarChart></ResponsiveContainer>
-        </div>
       </Card>
 
       <Card title="Survey summary" sub="Question-wise breakdown of what shoppers ticked · tap an answer to open those forms" className="dv-summary">

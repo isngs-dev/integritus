@@ -281,3 +281,10 @@ table.sec .ss-q{width:26%;color:var(--text);font-weight:500}.sec-ov td{backgroun
 .imp-err{color:var(--bad);font-size:13px}
 .drop.over{border-color:var(--brand);background:var(--lg-soft)}
 .btn-like{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;cursor:pointer;color:var(--text)}.btn-like:hover{border-color:var(--brand)}
+
+/* ---- clickable rows, project filter on Forms & Scores ---- */
+.tbl tbody tr.rowclk{cursor:pointer}.tbl tbody tr.rowclk:hover td{background:var(--lg-soft)}
+.fp-bar{display:flex;margin-bottom:14px}.fp-bar label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.fp-bar select{min-width:320px;color:var(--text);font-size:14px}
+.th-f{margin-top:6px;font-weight:400}.th-f select{width:100%;min-width:190px;max-width:260px;padding:4px 8px;font-size:12.5px;background:var(--card);color:var(--text)}
+.filters .off{opacity:.42;filter:grayscale(1);pointer-events:none;user-select:none}
+.filters input:disabled,.filters button:disabled{opacity:.42;cursor:not-allowed;background:var(--bg)}

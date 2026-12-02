@@ -29,6 +29,15 @@ const NAV = [
   { id: 'reports', label: 'Reports & Export', ico: '⤓', el: <Reports />, admin: true },
 ]
 
+/** The Executive Overview is named after what is selected: the client, or client — project. */
+function overviewTitle(selected: string[], fallback: string) {
+  if (!selected.length) return fallback
+  const clients = [...new Set(selected.map(client))]
+  if (clients.length > 1) return `${clients.length} clients · ${selected.length} projects`
+  const c = clients[0]
+  return selected.length === 1 ? `${c} — ${projectLabel(selected[0])}` : c
+}
+
 function Shell() {
   const { page, setPage, dark, setDark, present, setPresent, filtered, filters, setFilters, scoped, loading, formsRev } = useApp()
   const [collapsed, setCollapsed] = useState(false)
@@ -51,7 +60,7 @@ function Shell() {
       <main>
         <header className="top">
           <button className="ghost burger" onClick={() => setMobile(m => !m)}>☰</button>
-          <div><h1>{cur.label}</h1></div>
+          <div><h1>{cur.id === 'overview' ? overviewTitle(filters.projects, cur.label) : cur.label}</h1></div>
           <div className="top-r">
             {present && <label className="auto"><input type="checkbox" checked={auto} onChange={e => setAuto(e.target.checked)} /> Auto-refresh {auto && `(#${tick})`}</label>}
             <button className="ghost" onClick={() => setDark(!dark)}>{dark ? '☀ Light' : '☾ Dark'}</button>
@@ -59,7 +68,7 @@ function Shell() {
           </div>
         </header>
         {cur.id !== 'data' && cur.id !== 'reports' && <div className="filters-wrap"><FilterBar /></div>}
-        {cur.id !== 'home' && cur.id !== 'data' && cur.id !== 'reports' && <Crumb />}
+        {cur.id !== 'home' && cur.id !== 'data' && cur.id !== 'reports' && cur.id !== 'dragon' && <Crumb />}
         <div className="content" key={cur.id + tick + ':' + formsRev}>{loading ? <div className="loading"><div className="spin" />Loading data…</div> : cur.el}</div>
       </main>
       <FormListModal />

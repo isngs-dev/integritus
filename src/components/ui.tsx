@@ -92,10 +92,10 @@ export function MultiSelect({ label, options, value, onChange, counts }: { label
   )
 }
 
-export interface Col<T> { key: string; label: string; get: (r: T) => string | number | null; render?: (r: T) => ReactNode; num?: boolean }
-export function DataTable<T>({ rows, cols, rowKey, pageSize = 15, search = true, actions, empty }: { rows: T[]; cols: Col<T>[]; rowKey: (r: T) => string; pageSize?: number; search?: boolean; actions?: (r: T) => ReactNode; empty?: string }) {
+export interface Col<T> { key: string; label: string; get: (r: T) => string | number | null; render?: (r: T) => ReactNode; num?: boolean; head?: ReactNode }
+export function DataTable<T>({ rows, cols, rowKey, pageSize = 15, search = true, actions, empty, onRowClick, initialSort }: { rows: T[]; cols: Col<T>[]; rowKey: (r: T) => string; pageSize?: number; search?: boolean; actions?: (r: T) => ReactNode; empty?: string; onRowClick?: (r: T) => void; initialSort?: { k: string; dir: 1 | -1 } }) {
   const [q, setQ] = useState('')
-  const [sort, setSort] = useState<{ k: string; dir: 1 | -1 } | null>(null)
+  const [sort, setSort] = useState<{ k: string; dir: 1 | -1 } | null>(initialSort ?? null)
   const [page, setPage] = useState(0)
   const data = useMemo(() => {
     let d = rows
@@ -120,10 +120,10 @@ export function DataTable<T>({ rows, cols, rowKey, pageSize = 15, search = true,
       {search && <div className="tbl-bar"><input placeholder="Search table…" value={q} onChange={e => setQ(e.target.value)} /><span className="muted">{data.length.toLocaleString()} rows</span></div>}
       <div className="tbl-wrap">
         <table>
-          <thead><tr>{cols.map(c => <th key={c.key} className={c.num ? 'num' : ''} onClick={() => setSort(s => (s?.k === c.key ? (s.dir === 1 ? { k: c.key, dir: -1 } : null) : { k: c.key, dir: 1 }))}>{c.label}{sort?.k === c.key ? (sort.dir === 1 ? ' ▲' : ' ▼') : ''}</th>)}{actions && <th />}</tr></thead>
+          <thead><tr>{cols.map(c => <th key={c.key} className={c.num ? 'num' : ''} onClick={() => setSort(s => (s?.k === c.key ? (s.dir === 1 ? { k: c.key, dir: -1 } : null) : { k: c.key, dir: 1 }))}>{c.label}{sort?.k === c.key ? (sort.dir === 1 ? ' ▲' : ' ▼') : ''}{c.head && <div className="th-f" onClick={e => e.stopPropagation()}>{c.head}</div>}</th>)}{actions && <th />}</tr></thead>
           <tbody>
             {data.slice(cur * pageSize, cur * pageSize + pageSize).map(r => (
-              <tr key={rowKey(r)}>{cols.map(c => <td key={c.key} className={c.num ? 'num' : ''}>{c.render ? c.render(r) : (c.get(r) === null || c.get(r) === undefined || c.get(r) === '' ? <span className="na">-</span> : c.get(r))}</td>)}{actions && <td className="act">{actions(r)}</td>}</tr>
+              <tr key={rowKey(r)} className={onRowClick ? 'rowclk' : ''} onClick={onRowClick ? () => onRowClick(r) : undefined}>{cols.map(c => <td key={c.key} className={c.num ? 'num' : ''}>{c.render ? c.render(r) : (c.get(r) === null || c.get(r) === undefined || c.get(r) === '' ? <span className="na">-</span> : c.get(r))}</td>)}{actions && <td className="act">{actions(r)}</td>}</tr>
             ))}
             {!data.length && <tr><td colSpan={cols.length + 1}><Empty text={empty} /></td></tr>}
           </tbody>

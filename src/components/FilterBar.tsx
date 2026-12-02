@@ -6,7 +6,8 @@ import { MultiSelect } from './ui'
 import { emptyFilters } from '../lib/types'
 
 export default function FilterBar() {
-  const { scoped, filtered, filters: f, setFilters, resetFilters } = useApp()
+  const { scoped, filtered, projectFiltered, filters: f, setFilters, resetFilters, page } = useApp()
+  const only = page === 'dragon' // on Dragon View only the Project filter works; the rest are greyed out
   const opts = useMemo(() => {
     const u = (fn: (r: (typeof scoped)[number]) => string) => [...countBy(scoped, fn)].sort((a, b) => b[1] - a[1])
     const months = [...new Set(scoped.map(r => r[f.dateField]).filter((d): d is string => !!d).map(monthOf))].sort()
@@ -16,7 +17,6 @@ export default function FilterBar() {
   const chips: { label: string; clear: () => void }[] = []
   if (f.from || f.to) chips.push({ label: `${f.dateField === 'dueDate' ? 'Due' : 'Shop'} date: ${f.from || '…'} → ${f.to || '…'}`, clear: () => setFilters({ from: '', to: '' }) })
   f.months.forEach(m => chips.push({ label: `Month: ${monthLabel(m)}`, clear: () => setFilters({ months: f.months.filter(x => x !== m) }) }))
-  f.projects.forEach(p => chips.push({ label: `Project: ${p}`, clear: () => setFilters({ projects: f.projects.filter(x => x !== p) }) }))
   f.shoppers.forEach(p => chips.push({ label: `Shopper: ${p}`, clear: () => setFilters({ shoppers: f.shoppers.filter(x => x !== p) }) }))
   f.statuses.forEach(p => chips.push({ label: `Status: ${p}`, clear: () => setFilters({ statuses: f.statuses.filter(x => x !== p) }) }))
   f.states.forEach(p => chips.push({ label: `State: ${p}`, clear: () => setFilters({ states: f.states.filter(x => x !== p) }) }))
@@ -25,19 +25,20 @@ export default function FilterBar() {
   return (
     <div className="filters">
       <div className="frow">
-        <input type="date" value={f.from} onChange={e => setFilters({ from: e.target.value })} aria-label="From" />
+        <input type="date" value={f.from} disabled={only} onChange={e => setFilters({ from: e.target.value })} aria-label="From" />
         <span className="muted">→</span>
-        <input type="date" value={f.to} onChange={e => setFilters({ to: e.target.value })} aria-label="To" />
-        <MultiSelect label="Month" options={opts.months} value={f.months} onChange={months => setFilters({ months })} />
-        <MultiSelect label="Project" options={opts.projects.map(x => x[0])} counts={cnt(opts.projects)} value={f.projects} onChange={projects => setFilters({ projects })} />
-        <MultiSelect label="Status" options={opts.statuses.map(x => x[0])} counts={cnt(opts.statuses)} value={f.statuses} onChange={statuses => setFilters({ statuses })} />
-        <MultiSelect label="State" options={opts.states.map(x => x[0])} counts={cnt(opts.states)} value={f.states} onChange={states => setFilters({ states })} />
-        <input className="shopq" placeholder="Shop ID / shop name…" value={f.shopQuery} onChange={e => setFilters({ shopQuery: e.target.value })} />
-        <button className="ghost" onClick={resetFilters} disabled={JSON.stringify({ ...f, scope: '' }) === JSON.stringify({ ...emptyFilters, scope: '' })}>Reset all</button>
+        <input type="date" value={f.to} disabled={only} onChange={e => setFilters({ to: e.target.value })} aria-label="To" />
+        <span className={only ? 'off' : ''} aria-disabled={only}><MultiSelect label="Month" options={opts.months} value={f.months} onChange={months => setFilters({ months })} /></span>
+        <MultiSelect label="Project" options={opts.projects.map(x => x[0])} counts={cnt(opts.projects)} value={f.projects}
+          onChange={projects => setFilters({ projects: only ? (projects.length > f.projects.length ? projects.filter(p => !f.projects.includes(p)) : projects) : projects })} />
+        <span className={only ? 'off' : ''} aria-disabled={only}><MultiSelect label="Status" options={opts.statuses.map(x => x[0])} counts={cnt(opts.statuses)} value={f.statuses} onChange={statuses => setFilters({ statuses })} /></span>
+        <span className={only ? 'off' : ''} aria-disabled={only}><MultiSelect label="State" options={opts.states.map(x => x[0])} counts={cnt(opts.states)} value={f.states} onChange={states => setFilters({ states })} /></span>
+        <input className="shopq" placeholder="Shop ID / shop name…" value={f.shopQuery} disabled={only} onChange={e => setFilters({ shopQuery: e.target.value })} />
+        <button className="ghost" onClick={resetFilters} disabled={only || JSON.stringify({ ...f, scope: '' }) === JSON.stringify({ ...emptyFilters, scope: '' })}>Reset all</button>
       </div>
       <div className="frow chips">
-        <span className="count"><b>{filtered.length.toLocaleString()}</b> of {scoped.length.toLocaleString()} records</span>
-        {chips.map((c, i) => <button key={i} className="chip" onClick={c.clear}>{c.label} ✕</button>)}
+        <span className="count"><b>{(only ? projectFiltered : filtered).length.toLocaleString()}</b> of {scoped.length.toLocaleString()} records</span>
+        {!only && chips.map((c, i) => <button key={i} className="chip" onClick={c.clear}>{c.label} ✕</button>)}
         {f.scope !== 'original' && <span className="demo-badge">Includes DEMO data</span>}
       </div>
     </div>

@@ -15,9 +15,14 @@ interface Row { r: Rec; f?: FormRec; n: number }
 
 export default function Forms() {
   const { filtered, all, setOpenForm, setFormList } = useApp()
-  const recs = filtered
+  const [proj, setProj] = useState('')
+  const projects = useMemo(() => { const m = new Map<string, number>(); filtered.forEach(r => m.set(r.formName, (m.get(r.formName) ?? 0) + 1)); return [...m].sort((a, b) => a[0].localeCompare(b[0])) }, [filtered])
+  const pr = projects.some(([n]) => n === proj) ? proj : ''
+  const recs = useMemo(() => (pr ? filtered.filter(r => r.formName === pr) : filtered), [filtered, pr])
   const list = (mode: ListMode, title: string, sub: string) => () => setFormList({ title, sub, rows: formRows(recs, mode) })
-  const [show, setShow] = useState<'all' | 'with' | 'without'>('all')
+  const [show, setShow] = useState<'all' | 'with' | 'without' | 'notin'>('all')
+  const [band, setBand] = useState<'' | 'low' | 'mid' | 'high'>('')
+  const [status, setStatus] = useState('')
   const rows = useMemo<Row[]>(() => recs.map(r => {
     const f = r.demo ? undefined : latestForm(r.shopId)
     return { r, f, n: f ? formsByShop.get(r.shopId)!.length : 0 }
@@ -53,22 +58,47 @@ export default function Forms() {
     scored.forEach(x => (m.get(x.r.shopper) ?? m.set(x.r.shopper, []).get(x.r.shopper)!).push(x.f!.pct as number))
     return [...m].filter(([, v]) => v.length >= 3).map(([name, v]) => ({ name, label: short(name, 22), value: +(avg(v) ?? 0).toFixed(1), forms: v.length })).sort((a, b) => b.value - a.value)
   }, [scored])
-  const lowest = [...scored].sort((a, b) => (a.f!.pct as number) - (b.f!.pct as number)).slice(0, 10)
 
   const known = useMemo(() => new Set(all.filter(r => !r.demo).map(r => r.shopId)), [all])
-  const orphans = useMemo(() => [...formsByShop.entries()].filter(([id]) => !known.has(id)).map(([id, v]) => v[v.length - 1]), [known])
+  // forms of shops that have no row in the assignment sheet are listed in the same table, marked "Not in sheet"
+  const orphanRows = useMemo<Row[]>(() => [...formsByShop.entries()].filter(([id]) => !known.has(id)).map(([id, v]) => v[v.length - 1]).filter(f => !pr || f.title === pr).map(f => ({
+    r: { key: `form-${f.id}`, shopId: f.shopId, dueDate: f.dueDate, shopDate: f.shopDate, formName: f.title, shopCode: '', shopName: '', state: '', country: 'US', shopper: f.shopper, status: 'Not in sheet', source: 'forms', demo: false },
+    f, n: 1,
+  })), [known, pr])
 
   if (!filtered.length) return <Empty />
-  const shown = rows.filter(x => (show === 'with' ? x.f : show === 'without' ? !x.f : true))
+  const tableRows = [...rows, ...orphanRows]
+  const inBand = (p: number | null | undefined, b: string) => p != null && (b === 'low' ? p < 70 : b === 'mid' ? p >= 70 && p < 90 : p >= 90)
+  const statuses = [...tableRows.reduce((m, x) => m.set(x.r.status, (m.get(x.r.status) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1])
+  const bandCount = (b: string) => tableRows.filter(x => inBand(x.f?.pct, b)).length
+  const shown = tableRows.filter(x => (show === 'with' ? x.f : show === 'without' ? !x.f : show === 'notin' ? x.r.source === 'forms' : true)).filter(x => !band || inBand(x.f?.pct, band)).filter(x => !status || x.r.status === status)
   const cols: Col<Row>[] = [
     { key: 'id', label: 'Shop ID', get: x => x.r.shopId },
-    { key: 'proj', label: 'Project / Form', get: x => x.r.formName },
+    { key: 'proj', label: 'Project / Form', get: x => x.r.formName, head: (
+      <select value={pr} onChange={e => setProj(e.target.value)} title="Choose a project: the whole page changes with it">
+        <option value="">All projects ({filtered.length})</option>
+        {projects.map(([n, c]) => <option key={n} value={n}>{n} ({c})</option>)}
+      </select>
+    ) },
     { key: 'shop', label: 'Shop', get: x => `${x.r.shopCode} ${x.r.shopName}`.trim() },
     { key: 'st', label: 'State', get: x => x.r.state },
     { key: 'shopper', label: 'Shopper', get: x => x.r.shopper },
-    { key: 'status', label: 'Status', get: x => x.r.status, render: x => <span className="badge" style={{ background: statusColor(x.r.status) + '22', color: statusColor(x.r.status) }}>{x.r.status}</span> },
-    { key: 'score', label: 'Form score', get: x => x.f?.pct ?? null, num: true, render: x => (x.f ? <b style={{ color: scoreColor(x.f.pct) }}>{fmtPct(x.f.pct)}</b> : <span className="na">-</span>) },
-    { key: 'forms', label: 'Form', get: x => x.n || null, num: true, render: x => <FormCell shopId={x.r.shopId} /> },
+    { key: 'status', label: 'Status', get: x => x.r.status, render: x => <span className="badge" style={{ background: statusColor(x.r.status) + '22', color: statusColor(x.r.status) }}>{x.r.status}</span>,
+      head: (
+        <select value={status} onChange={e => setStatus(e.target.value)} title="Filter by status">
+          <option value="">All statuses</option>
+          {statuses.map(([n, c]) => <option key={n} value={n}>{n} · {c}</option>)}
+        </select>
+      ) },
+    { key: 'score', label: 'Form score', get: x => x.f?.pct ?? null, num: true, render: x => (x.f ? <b style={{ color: scoreColor(x.f.pct) }}>{fmtPct(x.f.pct)}</b> : <span className="na">-</span>),
+      head: (
+        <select value={band} onChange={e => setBand(e.target.value as typeof band)} title="Filter the forms by score">
+          <option value="">All scores</option>
+          <option value="low">Lowest (below 70%) · {bandCount('low')}</option>
+          <option value="mid">Medium (70–89%) · {bandCount('mid')}</option>
+          <option value="high">Highest (90%+) · {bandCount('high')}</option>
+        </select>
+      ) },
   ]
   return (
     <>
@@ -100,30 +130,10 @@ export default function Forms() {
         </div>
       )}
 
-      {lowest.length > 0 && (
-        <Card title="Lowest-scoring forms" sub="Latest form per assignment — click a form to open it">
-          <DataTable rows={lowest} cols={cols} rowKey={x => x.r.key} search={false} pageSize={10} />
-        </Card>
-      )}
-
-      <Card title="All assignments & their forms" sub="Every assignment in the current filters plus the forms that are not in the sheet, with the form score and the form pages"
-        right={<div className="seg">{([['all', `All (${rows.length})`], ['with', `With form (${withForm.length})`], ['without', `Without form (${rows.length - withForm.length})`]] as const).map(([k, l]) => <button key={k} className={show === k ? 'on' : ''} onClick={() => setShow(k)}>{l}</button>)}</div>}>
-        <DataTable rows={shown} cols={cols} rowKey={x => x.r.key} pageSize={20} />
+      <Card title="Forms"
+        right={<div className="seg">{([['all', `All (${tableRows.length})`], ['with', `With form (${withForm.length + orphanRows.length})`], ['without', `Without form (${rows.length - withForm.length})`], ['notin', `Not in sheet (${orphanRows.length})`]] as const).map(([k, l]) => <button key={k} className={show === k ? 'on' : ''} onClick={() => setShow(k)}>{l}</button>)}</div>}>
+        <DataTable key={band + status} rows={shown} cols={cols} rowKey={x => x.r.key} pageSize={20} initialSort={{ k: 'score', dir: band === 'high' ? -1 : 1 }} onRowClick={x => x.f && setOpenForm(x.r.shopId)} />
       </Card>
-
-      {orphans.length > 0 && (
-        <Card title="Forms not found in the assignment sheet" sub={`${orphans.length} shop IDs have forms but no row in the Jul–Sep inventory report · they are counted in the totals and analytics`}>
-          <DataTable rows={orphans} rowKey={f => f.id} search={false} pageSize={10}
-            cols={[
-              { key: 'id', label: 'Shop ID', get: f => f.shopId },
-              { key: 'fn', label: 'Form no.', get: f => f.id },
-              { key: 't', label: 'Form', get: f => f.title },
-              { key: 'sh', label: 'Shopper', get: f => f.shopper },
-              { key: 'sc', label: 'Score', get: f => f.pct, num: true, render: f => <b style={{ color: scoreColor(f.pct) }}>{fmtPct(f.pct)}</b> },
-              { key: 'o', label: 'Form', get: f => f.id, render: f => <button className="ghost sm" onClick={() => setOpenForm(f.shopId)}>Open ↗</button> },
-            ]} />
-        </Card>
-      )}
     </>
   )
 }

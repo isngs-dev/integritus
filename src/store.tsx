@@ -11,7 +11,7 @@ function load<T>(k: string, d: T): T { try { const v = localStorage.getItem(k); 
 function save(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage full/blocked */ } }
 
 interface Ctx {
-  all: Rec[]; filtered: Rec[]; scoped: Rec[]
+  all: Rec[]; filtered: Rec[]; scoped: Rec[]; projectFiltered: Rec[]
   filters: Filters; setFilters: (f: Partial<Filters>) => void; resetFilters: () => void
   page: string; setPage: (p: string) => void
   dark: boolean; setDark: (b: boolean) => void
@@ -74,9 +74,11 @@ export function Provider({ children }: { children: ReactNode }) {
 
   const scoped = useMemo(() => all.filter(r => (filters.scope === 'all' ? true : filters.scope === 'demo' ? r.demo : !r.demo)), [all, filters.scope])
   const filtered = useMemo(() => applyFilters(all, filters), [all, filters])
+  // Dragon View answers to the Project filter only; every other filter is switched off there
+  const projectFiltered = useMemo(() => applyFilters(all, { ...emptyFilters, scope: filters.scope, projects: filters.projects }), [all, filters.scope, filters.projects])
 
   const value: Ctx = {
-    all, filtered, scoped, filters,
+    all, filtered, scoped, projectFiltered, filters,
     setFilters: p => setF(f => ({ ...f, ...p })),
     resetFilters: () => setF(f => ({ ...emptyFilters, scope: f.scope })),
     page, setPage: setPageS, dark, setDark, present, setPresent, openForm, setOpenForm, formList, setFormList, datasets, logs, loading,

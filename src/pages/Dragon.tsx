@@ -75,7 +75,7 @@ function QCard({ st, onPick }: { st: QStat; onPick: (q: Q, idx: number) => void 
 
 /* ---------------- page ---------------- */
 export default function Dragon() {
-  const { filtered, setFormList, setOpenForm } = useApp()
+  const { projectFiltered: filtered, setFormList, setOpenForm } = useApp()
   const base = useMemo(() => buildEvals(filtered), [filtered])
   const [sel, setSel] = useState('')
   const shoppers = useMemo(() => {
