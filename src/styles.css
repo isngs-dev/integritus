@@ -324,3 +324,16 @@ table.sec .ss-q{width:26%;color:var(--text);font-weight:500}.sec-ov td{backgroun
 @media(max-width:800px){.dk-body{grid-template-columns:1fr}.dk-thumbs{flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}.dk-thumbs button{min-width:150px}}
 .dk-dates{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.dk-dates label{flex:1;min-width:140px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.dk-dates input{color:var(--text)}
 .rx-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}.rx-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.rx-form select,.rx-form input{color:var(--text);font-size:14px}.rx-count{margin:12px 0 0;color:var(--muted)}.rx-count b{color:var(--text)}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#141c2f,#1a2338 60%,#2b3a5c)}
+.login-card{width:min(400px,100%);background:var(--card);border-radius:18px;padding:30px 28px;box-shadow:0 20px 60px #0006;text-align:center}
+.login-logo{width:54px;height:54px;border-radius:12px}.login-card h1{margin:12px 0 2px;font-size:22px;color:var(--ink)}.login-card h2{margin:0 0 6px;font-size:17px}
+.login-sub{margin:0 0 18px;color:var(--muted)}
+.login-card form,.login-forgot{display:flex;flex-direction:column;gap:14px;text-align:left}.login-forgot p{margin:0;color:var(--muted)}
+.login-card label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px}.login-card label input{font-weight:400;padding:10px 12px;font-size:14px}
+.login-card input:focus{outline:2px solid var(--brand);outline-offset:0}
+.login-pw{position:relative;display:block}.login-pw input{width:100%;padding-right:64px;box-sizing:border-box}
+.login-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--brand);font-weight:600;padding:5px 8px}
+.login-row{display:flex;justify-content:space-between;align-items:center;gap:8px}.login-card .login-keep{flex-direction:row;align-items:center;gap:6px;font-weight:400}
+.login-link{border:0;background:transparent;color:var(--brand);padding:0;font-weight:600}.login-link:hover{text-decoration:underline}
+.login-go{display:block;text-align:center;background:var(--brand);border:0;color:#fff;font-weight:700;padding:11px;border-radius:10px;text-decoration:none}.login-go:disabled{opacity:.6;cursor:default}
+.login-err{background:#a1422b14;color:var(--bad);border-radius:8px;padding:8px 10px;font-size:13px;text-align:left}

@@ -8,3 +8,5 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 20
+      - key: VITE_AUTH_HASH   # login password hash: run `npm run set-password` and paste the value here
+        sync: false

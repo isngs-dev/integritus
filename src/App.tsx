@@ -13,6 +13,7 @@ import Insights from './pages/Insights'
 import Records from './pages/Records'
 import Data from './pages/Data'
 import Reports from './pages/Reports'
+import { signOut } from './lib/session'
 
 const NAV = [
   { id: 'home', label: 'Projects', ico: '▦', el: <Home /> },
@@ -62,6 +63,7 @@ function Shell() {
           <div className="top-r">
             {present && <label className="auto"><input type="checkbox" checked={auto} onChange={e => setAuto(e.target.checked)} /> Auto-refresh {auto && `(#${tick})`}</label>}
             <button className="ghost" onClick={() => setDark(!dark)}>{dark ? '☀ Light' : '☾ Dark'}</button>
+            <button className="ghost" onClick={signOut}>Sign out</button>
             {present ? <button className="primary" onClick={stopPresent}>Exit presentation</button> : <button className="primary" onClick={() => setDeckOpen(true)}>▶ Present</button>}
           </div>
         </header>
