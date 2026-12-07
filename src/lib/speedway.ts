@@ -59,10 +59,10 @@ export const bandColor = (p: number | null | undefined) => (p == null ? '#8a968f
 export const bandInk = (p: number | null | undefined) => (p == null ? '#8a968f' : bandOf(p).ink)
 /** finer tiers for distributions (most forms score 0, 50 or 100) */
 export const TIERS = [
-  { key: 't0', label: '0%', color: '#f3e8c8', test: (p: number) => p <= 0 },
-  { key: 't1', label: '1 – 49%', color: '#e8cf8b', test: (p: number) => p > 0 && p < 50 },
-  { key: 't2', label: '50%', color: '#d1a63a', test: (p: number) => p === 50 },
-  { key: 't3', label: '51 – 99%', color: '#b5871a', test: (p: number) => p > 50 && p < 100 },
+  { key: 't0', label: '0%', color: '#c8553d', test: (p: number) => p <= 0 },
+  { key: 't1', label: '1 – 49%', color: '#e5c76b', test: (p: number) => p > 0 && p < 50 },
+  { key: 't2', label: '50%', color: '#b5871a', test: (p: number) => p === 50 },
+  { key: 't3', label: '51 – 99%', color: '#5b8bd0', test: (p: number) => p > 50 && p < 100 },
   { key: 't4', label: '100%', color: '#1a2338', test: (p: number) => p >= 100 },
 ]
 export const tierOf = (p: number) => TIERS.find(t => t.test(p))!

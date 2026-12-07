@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Area, AreaChart, ResponsiveContainer } from 'recharts'
 
-export const PALETTE = ['#b5871a', '#2b3a5c', '#e8cf8b', '#141c2f', '#7f8fb0', '#d1a63a', '#3d4a6b', '#f3e8c8', '#1a2338', '#8a968f']
-export const STATUS_COLOR: Record<string, string> = { Finalized: '#b5871a', Excluded: '#7f8fb0', Pending: '#141c2f', 'In Progress': '#e8cf8b', Delayed: '#2b3a5c' }
+/** categorical colours: each one is easy to tell from the others (gold, navy, blue, teal, terracotta, ...) */
+export const PALETTE = ['#b5871a', '#1a2338', '#5b8bd0', '#2a9d8f', '#c8553d', '#e5c76b', '#7a6f9b', '#8a9a3b', '#c27ba0', '#6b7284']
+export const STATUS_COLOR: Record<string, string> = { Finalized: '#b5871a', Excluded: '#c8553d', Pending: '#1a2338', 'In Progress': '#5b8bd0', Delayed: '#7a6f9b', 'Not in sheet': '#2a9d8f' }
 export const statusColor = (s: string, i = 0) => STATUS_COLOR[s] ?? PALETTE[(i + 5) % PALETTE.length]
 
 export function Card({ title, sub, right, children, className = '' }: { title?: string; sub?: string; right?: ReactNode; children: ReactNode; className?: string }) {

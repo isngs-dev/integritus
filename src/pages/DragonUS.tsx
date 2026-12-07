@@ -8,8 +8,8 @@ import { avgMileage, buildUEvals, qidOf, questionSections, overallRow, sectionRo
 import { ScoreMeter, StateMap, RecentEvals } from '../components/DragonParts'
 import { Card, DataTable, Empty, Kpi, type Col } from '../components/ui'
 
-const OPT = ['#b5871a', '#2b3a5c', '#e8cf8b', '#7f8fb0', '#d1a63a', '#3d4a6b', '#1a2338', '#8a968f', '#f3e8c8', '#2e3a58', '#d9b95f']
-const optColor = (label: string, i: number) => (label === 'Yes' ? '#b5871a' : label === 'No' ? '#2b3a5c' : label === 'N/A' ? '#f3e8c8' : OPT[i % OPT.length])
+const OPT = ['#b5871a', '#1a2338', '#5b8bd0', '#2a9d8f', '#c8553d', '#e5c76b', '#7a6f9b', '#8a9a3b', '#c27ba0', '#6b7284', '#d9b95f']
+const optColor = (label: string, i: number) => (label === 'Yes' ? '#b5871a' : label === 'No' ? '#1a2338' : label === 'N/A' ? '#f3e8c8' : OPT[i % OPT.length])
 const plain = (s: string) => s.replace(/^\d+[A-D]?\.\s*/, '')
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s)
 const ym = (m: string) => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -111,7 +111,7 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
   const nameOf = (e: UEv) => e.u.biz ?? (sv.key === 'yale' ? e.rec.shopCode || e.rec.shopName : e.rec.shopName)
   const recentItems = useMemo(() => evs.map(e => ({ key: e.rec.key, shopId: e.rec.shopId, score: e.score, ts: e.ts, state: e.state, title: `${nameOf(e)}${e.u.city ? ` · ${e.u.city}` : ''}, ${e.state}`, sub: `${e.rec.shopper} · ${fmtDate(e.date)}` })), [evs])
   const tiers = useMemo(() => {
-    const T = [{ label: 'Below 50%', lo: -1, hi: 50, color: '#f3e8c8' }, { label: '50 – 69%', lo: 50, hi: 70, color: '#e8cf8b' }, { label: '70 – 89%', lo: 70, hi: 90, color: '#d1a63a' }, { label: '90 – 100%', lo: 90, hi: 101, color: '#1a2338' }]
+    const T = [{ label: 'Below 50%', lo: -1, hi: 50, color: '#c8553d' }, { label: '50 – 69%', lo: 50, hi: 70, color: '#e5c76b' }, { label: '70 – 89%', lo: 70, hi: 90, color: '#5b8bd0' }, { label: '90 – 100%', lo: 90, hi: 101, color: '#b5871a' }]
     return T.map(t => ({ ...t, list: evs.filter(e => e.score != null && e.score >= t.lo && e.score < t.hi) }))
   }, [evs])
 

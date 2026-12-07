@@ -32,7 +32,7 @@ export function Projects() {
     <>
       <div className="grid g2">
         <ChartCard title="Project comparison" sub="Finalized vs excluded vs other" height={Math.max(240, g.length * 44)}>
-          <ResponsiveContainer><BarChart data={g.map(x => ({ ...x, label: short(x.name, 24) }))} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="label" width={140} {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Bar dataKey="finalized" name="Finalized" fill="#d1a63a" /><Bar dataKey="excluded" name="Excluded" fill="#7f8fb0" /><Bar dataKey="other" name="Other" fill="#8a968f" /></BarChart></ResponsiveContainer>
+          <ResponsiveContainer><BarChart data={g.map(x => ({ ...x, label: short(x.name, 24) }))} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="label" width={140} {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Bar dataKey="finalized" name="Finalized" fill="#b5871a" /><Bar dataKey="excluded" name="Excluded" fill="#c8553d" /><Bar dataKey="other" name="Other" fill="#8a968f" /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Contribution by client" sub="Share of assignments (donut)">
           <ResponsiveContainer><PieChart><Pie data={clients} dataKey="value" nameKey="name" innerRadius="55%" outerRadius="85%" paddingAngle={2} label={e => `${(e.percent * 100).toFixed(0)}%`}>{clients.map((c, i) => <Cell key={c.name} fill={PALETTE[i]} />)}</Pie><Tooltip content={<ChartTip />} /><Legend /></PieChart></ResponsiveContainer>
@@ -104,7 +104,7 @@ export function Time() {
   return (
     <>
       <div className="grid g2">
-        <ChartCard title="Weekly workload" sub="Assignments vs finalized per week (week starting)"><ResponsiveContainer><LineChart data={wk}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Line dataKey="Assignments" stroke="#b5871a" strokeWidth={3} /><Line dataKey="Finalized" stroke="#d1a63a" strokeWidth={3} /></LineChart></ResponsiveContainer></ChartCard>
+        <ChartCard title="Weekly workload" sub="Assignments vs finalized per week (week starting)"><ResponsiveContainer><LineChart data={wk}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Line dataKey="Assignments" stroke="#b5871a" strokeWidth={3} /><Line dataKey="Finalized" stroke="#1a2338" strokeWidth={3} /></LineChart></ResponsiveContainer></ChartCard>
         <ChartCard title="Monthly workload"><ResponsiveContainer><BarChart data={monthly.map(m => ({ name: monthLabel(m.name), Assignments: m.value }))}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="Assignments" fill="#3d4a6b" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></ChartCard>
       </div>
       <Card title="Workload heatmap" sub="Weeks × weekday, by selected date field">
