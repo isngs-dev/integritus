@@ -47,7 +47,10 @@ function Login({ onOk }: { onOk: () => void }) {
     const ok = email.trim().toLowerCase() === EMAIL && await verify(pw)
     if (ok) {
       localStorage.removeItem(LOCK)
-      const v = JSON.stringify({ exp: Date.now() + (keep ? 7 * 864e5 : 12 * 36e5), fp: fp() })
+      // the server hands out a token for the AI assistant (absent when there is no server, e.g. a plain static host)
+      const tok = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email.trim(), password: pw, keep }) })
+        .then(r => (r.ok ? r.json() : null)).then(j => (j?.token as string | undefined)).catch(() => undefined)
+      const v = JSON.stringify({ exp: Date.now() + (keep ? 7 * 864e5 : 12 * 36e5), fp: fp(), tok })
       ;(keep ? localStorage : sessionStorage).setItem(KEY, v)
       onOk(); return
     }

@@ -8,6 +8,7 @@ import AnalyticsHub from './pages/AnalyticsHub'
 import Forms from './pages/Forms'
 import DragonView from './pages/DragonView'
 import DeckStudio from './components/DeckStudio'
+import ChatBot from './components/ChatBot'
 import FormViewer, { FormListModal } from './components/FormViewer'
 import Insights from './pages/Insights'
 import Records from './pages/Records'
@@ -72,6 +73,7 @@ function Shell() {
         <div className="content" key={cur.id + tick + ':' + formsRev}>{loading ? <div className="loading"><div className="spin" />Loading data…</div> : cur.el}</div>
       </main>
       {deckOpen && <DeckStudio onClose={() => setDeckOpen(false)} />}
+      {!present && <ChatBot />}
       <FormListModal />
       <FormViewer />
     </div>

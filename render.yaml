@@ -1,12 +1,14 @@
 services:
   - type: web
     name: integritus-dashboard
-    runtime: static
+    runtime: node
     buildCommand: npm ci && npm run build
-    staticPublishPath: dist
+    startCommand: npm start
     autoDeploy: true
     envVars:
       - key: NODE_VERSION
         value: 20
       - key: VITE_AUTH_HASH   # login password hash: run `npm run set-password` and paste the value here
+        sync: false
+      - key: ANTHROPIC_API_KEY   # key for the AI assistant (kept on the server only)
         sync: false
