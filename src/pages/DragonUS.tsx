@@ -8,8 +8,8 @@ import { avgMileage, buildUEvals, qidOf, questionSections, overallRow, sectionRo
 import { ScoreMeter, StateMap, RecentEvals } from '../components/DragonParts'
 import { Card, DataTable, Empty, Kpi, type Col } from '../components/ui'
 
-const OPT = ['#1e8e4e', '#8b5e3c', '#8fd3a8', '#c19a6b', '#3aa66a', '#5c3d24', '#14532d', '#8a968f', '#cdebd8', '#3d2a18', '#6fc08c']
-const optColor = (label: string, i: number) => (label === 'Yes' ? '#1e8e4e' : label === 'No' ? '#8b5e3c' : label === 'N/A' ? '#cdebd8' : OPT[i % OPT.length])
+const OPT = ['#b5871a', '#2b3a5c', '#e8cf8b', '#7f8fb0', '#d1a63a', '#3d4a6b', '#1a2338', '#8a968f', '#f3e8c8', '#2e3a58', '#d9b95f']
+const optColor = (label: string, i: number) => (label === 'Yes' ? '#b5871a' : label === 'No' ? '#2b3a5c' : label === 'N/A' ? '#f3e8c8' : OPT[i % OPT.length])
 const plain = (s: string) => s.replace(/^\d+[A-D]?\.\s*/, '')
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s)
 const ym = (m: string) => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -49,7 +49,7 @@ function UCard({ st, onPick }: { st: UStat; onPick: (q: UQ, idx: number) => void
                 <XAxis dataKey="name" stroke="var(--muted)" fontSize={11} tickLine={false} />
                 <YAxis stroke="var(--muted)" fontSize={11} tickLine={false} allowDecimals={false} />
                 <Tooltip cursor={{ fill: 'var(--bg)' }} formatter={(v: number) => [`${v} evaluations`, 'Rating']} />
-                <Bar dataKey="value" fill="#1e8e4e" radius={[5, 5, 0, 0]}><LabelList dataKey="value" position="top" fontSize={10} fill="var(--muted)" /></Bar>
+                <Bar dataKey="value" fill="#b5871a" radius={[5, 5, 0, 0]}><LabelList dataKey="value" position="top" fontSize={10} fill="var(--muted)" /></Bar>
               </BarChart></ResponsiveContainer>
             </div>
           ) : small ? (
@@ -111,7 +111,7 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
   const nameOf = (e: UEv) => e.u.biz ?? (sv.key === 'yale' ? e.rec.shopCode || e.rec.shopName : e.rec.shopName)
   const recentItems = useMemo(() => evs.map(e => ({ key: e.rec.key, shopId: e.rec.shopId, score: e.score, ts: e.ts, state: e.state, title: `${nameOf(e)}${e.u.city ? ` · ${e.u.city}` : ''}, ${e.state}`, sub: `${e.rec.shopper} · ${fmtDate(e.date)}` })), [evs])
   const tiers = useMemo(() => {
-    const T = [{ label: 'Below 50%', lo: -1, hi: 50, color: '#cdebd8' }, { label: '50 – 69%', lo: 50, hi: 70, color: '#8fd3a8' }, { label: '70 – 89%', lo: 70, hi: 90, color: '#3aa66a' }, { label: '90 – 100%', lo: 90, hi: 101, color: '#14532d' }]
+    const T = [{ label: 'Below 50%', lo: -1, hi: 50, color: '#f3e8c8' }, { label: '50 – 69%', lo: 50, hi: 70, color: '#e8cf8b' }, { label: '70 – 89%', lo: 70, hi: 90, color: '#d1a63a' }, { label: '90 – 100%', lo: 90, hi: 101, color: '#1a2338' }]
     return T.map(t => ({ ...t, list: evs.filter(e => e.score != null && e.score >= t.lo && e.score < t.hi) }))
   }, [evs])
 

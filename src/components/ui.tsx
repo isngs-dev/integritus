@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Area, AreaChart, ResponsiveContainer } from 'recharts'
 
-export const PALETTE = ['#1e8e4e', '#8b5e3c', '#8fd3a8', '#111312', '#c19a6b', '#3aa66a', '#5c3d24', '#cdebd8', '#14532d', '#8a968f']
-export const STATUS_COLOR: Record<string, string> = { Finalized: '#1e8e4e', Excluded: '#c19a6b', Pending: '#111312', 'In Progress': '#8fd3a8', Delayed: '#8b5e3c' }
+export const PALETTE = ['#b5871a', '#2b3a5c', '#e8cf8b', '#141c2f', '#7f8fb0', '#d1a63a', '#3d4a6b', '#f3e8c8', '#1a2338', '#8a968f']
+export const STATUS_COLOR: Record<string, string> = { Finalized: '#b5871a', Excluded: '#7f8fb0', Pending: '#141c2f', 'In Progress': '#e8cf8b', Delayed: '#2b3a5c' }
 export const statusColor = (s: string, i = 0) => STATUS_COLOR[s] ?? PALETTE[(i + 5) % PALETTE.length]
 
 export function Card({ title, sub, right, children, className = '' }: { title?: string; sub?: string; right?: ReactNode; children: ReactNode; className?: string }) {
@@ -46,7 +46,7 @@ export function ChartCard({ title, sub, height = 280, children, className = '', 
 export const Empty = ({ text = 'No records match the current filters.' }: { text?: string }) => <div className="empty">{text}</div>
 
 export interface KpiProps { label: string; value: string; icon: string; delta?: number | null; spark?: number[]; color?: string; note?: string; invert?: boolean; onClick?: () => void }
-export function Kpi({ label, value, icon, delta, spark, color = '#1e8e4e', note, invert, onClick }: KpiProps) {
+export function Kpi({ label, value, icon, delta, spark, color = '#b5871a', note, invert, onClick }: KpiProps) {
   const good = delta == null ? null : invert ? delta <= 0 : delta >= 0
   return (
     <div className={`kpi ${onClick ? 'click' : ''}`} onClick={onClick} role={onClick ? 'button' : undefined} tabIndex={onClick ? 0 : undefined} onKeyDown={onClick ? e => e.key === 'Enter' && onClick() : undefined}>

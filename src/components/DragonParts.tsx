@@ -18,7 +18,7 @@ export function ScoreMeter({ value, scores }: { value: number | null; scores: nu
     <div className="du-score">
       <div className="du-score-top">
         <b style={{ color: bandInk(v) }}>{f2(value)}</b><span>/ 100</span>
-        {band && <em style={{ background: band.color, color: band.lo >= 75 ? '#fff' : '#14301f' }}>{band.label}</em>}
+        {band && <em style={{ background: band.color, color: band.lo >= 75 ? '#fff' : '#1a2338' }}>{band.label}</em>}
       </div>
       <div className="du-meter" role="img" aria-label={`Score ${f2(value)} out of 100`}>
         <div className="du-meter-bar">{BANDS.map((b, i) => <i key={b.lo} style={{ width: `${widths[i]}%`, background: b.color }} />)}</div>
@@ -105,7 +105,7 @@ export function RecentEvals({ items, onOpen }: { items: RecentItem[]; onOpen: (s
               ) : null
             }} />
             {TIERS.map((t, i) => <Bar key={t.key} yAxisId="n" dataKey={t.key} stackId="w" fill={t.color} radius={i === TIERS.length - 1 ? [5, 5, 0, 0] : 0} />)}
-            <Line yAxisId="s" type="monotone" dataKey="avg" stroke="#8b5e3c" strokeWidth={2.5} dot={{ r: 3.5, fill: '#8b5e3c', stroke: 'var(--card)' }} />
+            <Line yAxisId="s" type="monotone" dataKey="avg" stroke="#2b3a5c" strokeWidth={2.5} dot={{ r: 3.5, fill: '#2b3a5c', stroke: 'var(--card)' }} />
           </ComposedChart></ResponsiveContainer>
         </div>
         <div className="dv-legend">{TIERS.map(t => <span key={t.key}><i style={{ background: t.color }} />Scored {t.label}</span>)}<span><i className="dv-line" />Average score (right axis)</span></div>
@@ -116,7 +116,7 @@ export function RecentEvals({ items, onOpen }: { items: RecentItem[]; onOpen: (s
           {latest.map(e => (
             <li key={e.key}>
               <button onClick={() => onOpen(e.shopId)} title="Open form">
-                <span className="pill" style={{ background: bandColor(e.score), color: (e.score ?? 0) >= 75 ? '#fff' : '#14301f' }}>{e.score == null ? '-' : `${+e.score.toFixed(0)}%`}</span>
+                <span className="pill" style={{ background: bandColor(e.score), color: (e.score ?? 0) >= 75 ? '#fff' : '#1a2338' }}>{e.score == null ? '-' : `${+e.score.toFixed(0)}%`}</span>
                 <span className="who"><b>{e.title}</b><small>{e.sub}</small></span>
                 <span className="go">↗</span>
               </button>

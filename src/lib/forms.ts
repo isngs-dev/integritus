@@ -38,7 +38,7 @@ export const latestForm = (shopId: string): FormRec | undefined => {
   return v ? v[v.length - 1] : undefined
 }
 export const clientOfTitle = (t: string) => t.split(':')[0].trim()
-export const scoreColor = (p: number | null) => (p == null ? 'var(--muted)' : p >= 90 ? '#1e8e4e' : p >= 70 ? '#8b5e3c' : '#a1422b')
+export const scoreColor = (p: number | null) => (p == null ? 'var(--muted)' : p >= 90 ? '#b5871a' : p >= 70 ? '#2b3a5c' : '#a1422b')
 export const fmtPct = (p: number | null | undefined) => (p == null ? '-' : `${+p.toFixed(1)}%`)
 
 export type ListMode = 'assignments' | 'withForm' | 'files' | 'scored' | 'high' | 'low'

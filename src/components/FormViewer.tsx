@@ -80,7 +80,7 @@ function UslsAnswers({ f, u, sv }: { f: FormRec; u: UForm; sv: Survey }) {
                   <tr key={r.q.id}>
                     <td>{r.q.label}</td>
                     <td className="fv-a">{r.a}</td>
-                    <td>{r.pts ? <b style={{ color: r.pts[0] === r.pts[1] ? '#1e8e4e' : '#a1422b' }}>{r.pts[0]}/{r.pts[1]}</b> : <span className="na">-</span>}</td>
+                    <td>{r.pts ? <b style={{ color: r.pts[0] === r.pts[1] ? '#b5871a' : '#a1422b' }}>{r.pts[0]}/{r.pts[1]}</b> : <span className="na">-</span>}</td>
                   </tr>
                 ))}
               </Fragment>
@@ -120,7 +120,7 @@ function SpeedwayAnswers({ f, sp }: { f: FormRec; sp: SpRec }) {
                 <tr key={r.q.key}>
                   <td>{r.q.label}</td>
                   <td className="fv-a">{r.a}</td>
-                  <td>{r.pts ? <b style={{ color: r.pts[0] === r.pts[1] ? '#1e8e4e' : '#a1422b' }}>{r.pts[0]}/{r.pts[1]}</b> : <span className="na">-</span>}</td>
+                  <td>{r.pts ? <b style={{ color: r.pts[0] === r.pts[1] ? '#b5871a' : '#a1422b' }}>{r.pts[0]}/{r.pts[1]}</b> : <span className="na">-</span>}</td>
                 </tr>
               ))}
             </Fragment>

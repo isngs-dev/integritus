@@ -26,12 +26,12 @@ export default function Overview() {
   const spark = (fn: (rs: typeof filtered) => number) => weeks.map(w => fn(filtered.filter(r => { const x = r[filters.dateField]; return !!x && weekStart(x) === w })))
   const kpis: KpiProps[] = [
     { label: 'Total assignments', value: s.total.toLocaleString(), icon: '▤', delta: d(s.total, p?.total), spark: spark(r => r.length), note: 'Tap: all forms →', onClick: () => setFormList({ title: 'Total assignments', sub: 'assignments', rows: formRows(filtered, 'assignments') }) },
-    { label: 'Finalized', value: s.finalized.toLocaleString(), icon: '✓', color: '#3aa66a', delta: d(s.finalized, p?.finalized), spark: spark(r => statusSummary(r).finalized) },
-    { label: 'Excluded', value: s.excluded.toLocaleString(), icon: '⊘', color: '#c19a6b', delta: d(s.excluded, p?.excluded), spark: spark(r => statusSummary(r).excluded), invert: true },
-    { label: 'Completion rate', value: s.rate.toFixed(1) + '%', icon: '%', color: '#8b5e3c', delta: d(s.rate, p?.rate), note: 'Finalized ÷ total' },
-    { label: 'On-time (shop ≤ due)', value: s.onTimeRate == null ? 'n/a' : s.onTimeRate.toFixed(1) + '%', icon: '⏱', color: '#3aa66a', delta: s.onTimeRate != null && p?.onTimeRate ? d(s.onTimeRate, p.onTimeRate) : null, note: `${s.lateKnown} with both dates` },
+    { label: 'Finalized', value: s.finalized.toLocaleString(), icon: '✓', color: '#d1a63a', delta: d(s.finalized, p?.finalized), spark: spark(r => statusSummary(r).finalized) },
+    { label: 'Excluded', value: s.excluded.toLocaleString(), icon: '⊘', color: '#7f8fb0', delta: d(s.excluded, p?.excluded), spark: spark(r => statusSummary(r).excluded), invert: true },
+    { label: 'Completion rate', value: s.rate.toFixed(1) + '%', icon: '%', color: '#2b3a5c', delta: d(s.rate, p?.rate), note: 'Finalized ÷ total' },
+    { label: 'On-time (shop ≤ due)', value: s.onTimeRate == null ? 'n/a' : s.onTimeRate.toFixed(1) + '%', icon: '⏱', color: '#d1a63a', delta: s.onTimeRate != null && p?.onTimeRate ? d(s.onTimeRate, p.onTimeRate) : null, note: `${s.lateKnown} with both dates` },
     { label: 'Shopped after due date', value: s.late.toLocaleString(), icon: '⚠', color: '#a1422b', delta: d(s.late, p?.late), invert: true, note: `${s.missingShopDate} missing shop date` },
-    { label: 'Locations / states', value: `${s.locations} / ${s.states}`, icon: '⌖', color: '#6fc08c', delta: d(s.locations, p?.locations) },
+    { label: 'Locations / states', value: `${s.locations} / ${s.states}`, icon: '⌖', color: '#d9b95f', delta: d(s.locations, p?.locations) },
   ]
   const projects = groupBy(filtered, r => r.formName).sort((a, b) => b.total - a.total)
   const status = toRows(countBy(filtered, r => r.status))
@@ -47,10 +47,10 @@ export default function Overview() {
       <div className="kpis">{kpis.map(k => <Kpi key={k.label} {...k} />)}</div>
       <div className="grid g2">
         <ChartCard title="Monthly assignment trend" sub={`by ${filters.dateField === 'dueDate' ? 'Due Date' : 'Shop Date'}`}>
-          <ResponsiveContainer><LineChart data={monthly}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Line type="monotone" dataKey="Assignments" stroke="#1e8e4e" strokeWidth={3} dot={{ r: 4 }} /></LineChart></ResponsiveContainer>
+          <ResponsiveContainer><LineChart data={monthly}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Line type="monotone" dataKey="Assignments" stroke="#b5871a" strokeWidth={3} dot={{ r: 4 }} /></LineChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Monthly completion rate" sub="Finalized ÷ total per month">
-          <ResponsiveContainer><LineChart data={monthly}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} domain={[0, 100]} unit="%" /><Tooltip content={<ChartTip unit="%" />} /><Line type="monotone" dataKey="Completion %" stroke="#3aa66a" strokeWidth={3} dot={{ r: 4 }} /></LineChart></ResponsiveContainer>
+          <ResponsiveContainer><LineChart data={monthly}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} domain={[0, 100]} unit="%" /><Tooltip content={<ChartTip unit="%" />} /><Line type="monotone" dataKey="Completion %" stroke="#d1a63a" strokeWidth={3} dot={{ r: 4 }} /></LineChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Project distribution" sub="Click a slice to filter" hint="Cross-filter: click to add/remove project filter">
           <ResponsiveContainer><PieChart><Pie data={proj} dataKey="value" nameKey="name" innerRadius="55%" outerRadius="85%" paddingAngle={2} onClick={d => toggle('projects', d.name)} cursor="pointer">{proj.map((e, i) => <Cell key={e.name} fill={PALETTE[i % PALETTE.length]} stroke={filters.projects.includes(e.name) ? '#000' : 'none'} />)}</Pie><Tooltip content={<ChartTip />} /><Legend formatter={v => short(String(v), 30)} /></PieChart></ResponsiveContainer>
@@ -62,13 +62,13 @@ export default function Overview() {
           <ResponsiveContainer><BarChart data={stacked} layout="vertical" margin={{ left: 10 }}><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="name" width={150} {...ax} /><Tooltip content={<ChartTip />} /><Legend />{statusKeys.map((k, i) => <Bar key={k} dataKey={k} stackId="a" fill={statusColor(k, i)} />)}</BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Shopper productivity" sub="Top 10 by finalized shops · click to filter" height={340}>
-          <ResponsiveContainer><BarChart data={shoppers} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="name" width={110} {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="finalized" name="Finalized" fill="#8b5e3c" radius={[0, 6, 6, 0]} onClick={d => toggle('shoppers', (d as unknown as { name: string }).name)} cursor="pointer" /></BarChart></ResponsiveContainer>
+          <ResponsiveContainer><BarChart data={shoppers} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="name" width={110} {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="finalized" name="Finalized" fill="#2b3a5c" radius={[0, 6, 6, 0]} onClick={d => toggle('shoppers', (d as unknown as { name: string }).name)} cursor="pointer" /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="State-wise distribution" sub="Top 15 states · click to filter" height={340}>
-          <ResponsiveContainer><BarChart data={states}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="value" name="Assignments" fill="#c19a6b" radius={[6, 6, 0, 0]} onClick={d => toggle('states', (d as unknown as { name: string }).name)} cursor="pointer" /></BarChart></ResponsiveContainer>
+          <ResponsiveContainer><BarChart data={states}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="value" name="Assignments" fill="#7f8fb0" radius={[6, 6, 0, 0]} onClick={d => toggle('states', (d as unknown as { name: string }).name)} cursor="pointer" /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Daily assignment trend" sub={`by ${filters.dateField === 'dueDate' ? 'Due Date' : 'Shop Date'}`} className="span2" height={260}>
-          <ResponsiveContainer><AreaChart data={byDay(filtered, filters)}><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1e8e4e" stopOpacity={0.5} /><stop offset="1" stopColor="#1e8e4e" stopOpacity={0} /></linearGradient></defs><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} minTickGap={30} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Area type="monotone" dataKey="value" name="Assignments" stroke="#1e8e4e" fill="url(#ga)" strokeWidth={2} /></AreaChart></ResponsiveContainer>
+          <ResponsiveContainer><AreaChart data={byDay(filtered, filters)}><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b5871a" stopOpacity={0.5} /><stop offset="1" stopColor="#b5871a" stopOpacity={0} /></linearGradient></defs><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} minTickGap={30} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Area type="monotone" dataKey="value" name="Assignments" stroke="#b5871a" fill="url(#ga)" strokeWidth={2} /></AreaChart></ResponsiveContainer>
         </ChartCard>
       </div>
     </>

@@ -48,10 +48,10 @@ export const isSpeedway = (f: FormRec) => f.title.startsWith('Speedway')
 
 /* ---------- score bands, in the dashboard's green shading (light = low, deep green = high) ---------- */
 export const BANDS = [
-  { lo: 0, label: '0 – 74.99', color: '#b9e3c8', ink: '#8b5e3c' },
-  { lo: 75, label: '75 – 84.99', color: '#6fc08c', ink: '#3f7a55' },
-  { lo: 85, label: '85 – 94.99', color: '#2f9a5c', ink: '#1e8e4e' },
-  { lo: 95, label: '95 – 100', color: '#0f5a31', ink: '#14532d' },
+  { lo: 0, label: '0 – 74.99', color: '#efe0b0', ink: '#2b3a5c' },
+  { lo: 75, label: '75 – 84.99', color: '#d9b95f', ink: '#8a6a14' },
+  { lo: 85, label: '85 – 94.99', color: '#c29a2c', ink: '#b5871a' },
+  { lo: 95, label: '95 – 100', color: '#1a2338', ink: '#1a2338' },
 ]
 const bandOf = (p: number) => [...BANDS].reverse().find(b => p >= b.lo)!
 export const bandColor = (p: number | null | undefined) => (p == null ? '#8a968f' : bandOf(p).color)
@@ -59,11 +59,11 @@ export const bandColor = (p: number | null | undefined) => (p == null ? '#8a968f
 export const bandInk = (p: number | null | undefined) => (p == null ? '#8a968f' : bandOf(p).ink)
 /** finer tiers for distributions (most forms score 0, 50 or 100) */
 export const TIERS = [
-  { key: 't0', label: '0%', color: '#cdebd8', test: (p: number) => p <= 0 },
-  { key: 't1', label: '1 – 49%', color: '#8fd3a8', test: (p: number) => p > 0 && p < 50 },
-  { key: 't2', label: '50%', color: '#3aa66a', test: (p: number) => p === 50 },
-  { key: 't3', label: '51 – 99%', color: '#1e8e4e', test: (p: number) => p > 50 && p < 100 },
-  { key: 't4', label: '100%', color: '#14532d', test: (p: number) => p >= 100 },
+  { key: 't0', label: '0%', color: '#f3e8c8', test: (p: number) => p <= 0 },
+  { key: 't1', label: '1 – 49%', color: '#e8cf8b', test: (p: number) => p > 0 && p < 50 },
+  { key: 't2', label: '50%', color: '#d1a63a', test: (p: number) => p === 50 },
+  { key: 't3', label: '51 – 99%', color: '#b5871a', test: (p: number) => p > 50 && p < 100 },
+  { key: 't4', label: '100%', color: '#1a2338', test: (p: number) => p >= 100 },
 ]
 export const tierOf = (p: number) => TIERS.find(t => t.test(p))!
 

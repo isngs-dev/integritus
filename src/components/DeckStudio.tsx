@@ -110,7 +110,9 @@ export default function DeckStudio({ onClose }: { onClose: () => void }) {
   const projects = useMemo(() => [...new Set(recs.map(r => r.formName))].sort(), [recs])
   const [project, setProject] = useState(filters.projects.length === 1 ? filters.projects[0] : '')
   const months = useMemo(() => [...new Set(recs.filter(r => !project || r.formName === project).map(r => r.dueDate).filter((d): d is string => !!d).map(monthOf))].sort(), [recs, project])
-  const [month, setMonth] = useState(filters.months.length === 1 ? filters.months[0] : '')
+  const [month, setMonth] = useState(filters.months.length === 1 && !filters.from && !filters.to ? filters.months[0] : '')
+  const [from, setFrom] = useState(filters.from)
+  const [to, setTo] = useState(filters.to)
   const [deck, setDeck] = useState<Deck | null>(null)
   const [cur, setCur] = useState(0)
   const [edit, setEdit] = useState(false)
@@ -122,7 +124,7 @@ export default function DeckStudio({ onClose }: { onClose: () => void }) {
 
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !show) onClose() }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose, show])
   const flash = (t: string) => { setNote(t); setTimeout(() => setNote(''), 2500) }
-  const create = () => { setDeck(buildDeck(recs, { project, month: m, dateField: 'dueDate' })); setCur(0); setEdit(false) }
+  const create = () => { setDeck(buildDeck(recs, { project, month: m, from, to, dateField: 'dueDate' })); setCur(0); setEdit(false) }
   const setSlide = (s: Slide) => setDeck(d => d && { ...d, slides: d.slides.map((x, i) => (i === cur ? s : x)) })
   const add = (s: Slide, at: number) => setDeck(d => { if (!d) return d; const sl = [...d.slides]; sl.splice(at, 0, s); return { ...d, slides: sl } })
   const del = () => { if (!deck || deck.slides.length < 2) return; setDeck({ ...deck, slides: deck.slides.filter((_, i) => i !== cur) }); setCur(c => Math.max(0, Math.min(c, deck.slides.length - 2))) }
@@ -135,7 +137,7 @@ export default function DeckStudio({ onClose }: { onClose: () => void }) {
       <div className="dk-wrap" onClick={onClose}>
         <div className="dk-setup" onClick={e => e.stopPropagation()}>
           <div className="dk-head"><h2>Present · build a report</h2><button className="ghost" onClick={onClose} aria-label="Close">✕</button></div>
-          <p className="muted">Pick a project and a month. A 7-slide report with the dashboard's analytics is made for you. You can edit it, add to it, save it and download it as PowerPoint or PDF.</p>
+          <p className="muted">Pick a project and a period (a month or a from – to date range). A detailed report of 16 or more slides with the dashboard's analytics is made for you. You can edit it, add to it, save it and download it as PowerPoint or PDF.</p>
           <div className="dk-form">
             <label>Project
               <select value={project} onChange={e => setProject(e.target.value)}>
@@ -144,11 +146,16 @@ export default function DeckStudio({ onClose }: { onClose: () => void }) {
               </select>
             </label>
             <label>Month
-              <select value={m} onChange={e => setMonth(e.target.value)}>
-                <option value="">All months</option>
+              <select value={from || to ? '' : m} onChange={e => { setMonth(e.target.value); setFrom(''); setTo('') }}>
+                <option value="">{from || to ? 'Using the date range' : 'All months'}</option>
                 {months.map(x => <option key={x} value={x}>{monthLabel(x)}</option>)}
               </select>
             </label>
+            <div className="dk-dates">
+              <label>From date<input type="date" value={from} onChange={e => { setFrom(e.target.value); setMonth('') }} /></label>
+              <label>To date<input type="date" value={to} onChange={e => { setTo(e.target.value); setMonth('') }} /></label>
+              {(from || to) && <button className="ghost sm" onClick={() => { setFrom(''); setTo('') }}>Clear dates</button>}
+            </div>
           </div>
           <button className="primary" onClick={create}>Create report</button>
           {saved.length > 0 && (

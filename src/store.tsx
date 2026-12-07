@@ -72,7 +72,7 @@ export function Provider({ children }: { children: ReactNode }) {
   const scoped = useMemo(() => all.filter(r => (filters.scope === 'all' ? true : filters.scope === 'demo' ? r.demo : !r.demo)), [all, filters.scope])
   const filtered = useMemo(() => applyFilters(all, filters), [all, filters])
   // Dragon View answers to the Project filter only; every other filter is switched off there
-  const projectFiltered = useMemo(() => applyFilters(all, { ...emptyFilters, scope: filters.scope, projects: filters.projects, months: filters.months, dateField: filters.dateField }), [all, filters.scope, filters.projects, filters.months, filters.dateField])
+  const projectFiltered = useMemo(() => applyFilters(all, { ...emptyFilters, scope: filters.scope, projects: filters.projects, months: filters.months, from: filters.from, to: filters.to, dateField: filters.dateField }), [all, filters.scope, filters.projects, filters.months, filters.from, filters.to, filters.dateField])
 
   const value: Ctx = {
     all, filtered, scoped, projectFiltered, filters,

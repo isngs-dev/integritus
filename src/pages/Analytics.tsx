@@ -32,7 +32,7 @@ export function Projects() {
     <>
       <div className="grid g2">
         <ChartCard title="Project comparison" sub="Finalized vs excluded vs other" height={Math.max(240, g.length * 44)}>
-          <ResponsiveContainer><BarChart data={g.map(x => ({ ...x, label: short(x.name, 24) }))} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="label" width={140} {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Bar dataKey="finalized" name="Finalized" fill="#3aa66a" /><Bar dataKey="excluded" name="Excluded" fill="#c19a6b" /><Bar dataKey="other" name="Other" fill="#8a968f" /></BarChart></ResponsiveContainer>
+          <ResponsiveContainer><BarChart data={g.map(x => ({ ...x, label: short(x.name, 24) }))} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="label" width={140} {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Bar dataKey="finalized" name="Finalized" fill="#d1a63a" /><Bar dataKey="excluded" name="Excluded" fill="#7f8fb0" /><Bar dataKey="other" name="Other" fill="#8a968f" /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Contribution by client" sub="Share of assignments (donut)">
           <ResponsiveContainer><PieChart><Pie data={clients} dataKey="value" nameKey="name" innerRadius="55%" outerRadius="85%" paddingAngle={2} label={e => `${(e.percent * 100).toFixed(0)}%`}>{clients.map((c, i) => <Cell key={c.name} fill={PALETTE[i]} />)}</Pie><Tooltip content={<ChartTip />} /><Legend /></PieChart></ResponsiveContainer>
@@ -72,13 +72,13 @@ export function Shoppers() {
     <>
       <div className="grid g2">
         <ChartCard title="Top 10 shoppers" sub="By finalized assignments · click to filter" height={340}>
-          <ResponsiveContainer><BarChart data={top} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="name" width={110} {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="finalized" name="Finalized" fill="#8b5e3c" radius={[0, 6, 6, 0]} cursor="pointer" onClick={d => toggle('shoppers', (d as unknown as { name: string }).name)} /></BarChart></ResponsiveContainer>
+          <ResponsiveContainer><BarChart data={top} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="name" width={110} {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="finalized" name="Finalized" fill="#2b3a5c" radius={[0, 6, 6, 0]} cursor="pointer" onClick={d => toggle('shoppers', (d as unknown as { name: string }).name)} /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Bottom 10 by completion rate" sub="Shoppers with ≥3 shops" height={340}>
           <ResponsiveContainer><BarChart data={bottom.map(x => ({ ...x, r: rate(x) }))} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" domain={[0, 100]} unit="%" {...ax} /><YAxis type="category" dataKey="name" width={110} {...ax} /><Tooltip content={<ChartTip unit="%" />} /><Bar dataKey="r" name="Completion" fill="#a1422b" radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Workload distribution" sub="How many shoppers handle N shops">
-          <ResponsiveContainer><BarChart data={dist}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} allowDecimals={false} /><Tooltip content={<ChartTip />} /><Bar dataKey="shoppers" name="Shoppers" fill="#3aa66a" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
+          <ResponsiveContainer><BarChart data={dist}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} allowDecimals={false} /><Tooltip content={<ChartTip />} /><Bar dataKey="shoppers" name="Shoppers" fill="#d1a63a" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Monthly performance – top 5 shoppers">
           <ResponsiveContainer><BarChart data={monthly}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Legend />{top.slice(0, 5).map((s, i) => <Bar key={s.name} dataKey={s.name} fill={PALETTE[i]} radius={[4, 4, 0, 0]} />)}</BarChart></ResponsiveContainer>
@@ -104,12 +104,12 @@ export function Time() {
   return (
     <>
       <div className="grid g2">
-        <ChartCard title="Weekly workload" sub="Assignments vs finalized per week (week starting)"><ResponsiveContainer><LineChart data={wk}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Line dataKey="Assignments" stroke="#1e8e4e" strokeWidth={3} /><Line dataKey="Finalized" stroke="#3aa66a" strokeWidth={3} /></LineChart></ResponsiveContainer></ChartCard>
-        <ChartCard title="Monthly workload"><ResponsiveContainer><BarChart data={monthly.map(m => ({ name: monthLabel(m.name), Assignments: m.value }))}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="Assignments" fill="#5c3d24" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></ChartCard>
+        <ChartCard title="Weekly workload" sub="Assignments vs finalized per week (week starting)"><ResponsiveContainer><LineChart data={wk}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Line dataKey="Assignments" stroke="#b5871a" strokeWidth={3} /><Line dataKey="Finalized" stroke="#d1a63a" strokeWidth={3} /></LineChart></ResponsiveContainer></ChartCard>
+        <ChartCard title="Monthly workload"><ResponsiveContainer><BarChart data={monthly.map(m => ({ name: monthLabel(m.name), Assignments: m.value }))}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="Assignments" fill="#3d4a6b" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></ChartCard>
       </div>
       <Card title="Workload heatmap" sub="Weeks × weekday, by selected date field">
         <div className="heat"><div className="hrow head"><span />{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => <b key={d}>{d}</b>)}</div>
-          {heat.map(h => <div className="hrow" key={h.w}><span>{h.w.slice(5)}</span>{h.cells.map((c, i) => <b key={i} title={`${h.w} +${i}d: ${c}`} style={{ background: `rgba(30,142,78,${c ? 0.12 + (c / max) * 0.88 : 0.04})`, color: c / max > 0.55 ? '#fff' : 'inherit' }}>{c || ''}</b>)}</div>)}</div>
+          {heat.map(h => <div className="hrow" key={h.w}><span>{h.w.slice(5)}</span>{h.cells.map((c, i) => <b key={i} title={`${h.w} +${i}d: ${c}`} style={{ background: `rgba(181,135,26,${c ? 0.12 + (c / max) * 0.88 : 0.04})`, color: c / max > 0.55 ? '#fff' : 'inherit' }}>{c || ''}</b>)}</div>)}</div>
       </Card>
     </>
   )

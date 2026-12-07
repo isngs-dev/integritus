@@ -53,7 +53,7 @@ export default function Home() {
               )}
               <Stats s={s} forms={nForms(recs)} onForms={() => setFormList(spec(sel === ALL ? c.name : projectLabel(sel), recs))} />
               <div className="pcard-spark">
-                {weeks.length > 1 && <ResponsiveContainer><AreaChart data={weeks}><Area type="monotone" dataKey="v" stroke="#1e8e4e" fill="#8fd3a855" strokeWidth={2} dot={false} isAnimationActive={false} /></AreaChart></ResponsiveContainer>}
+                {weeks.length > 1 && <ResponsiveContainer><AreaChart data={weeks}><Area type="monotone" dataKey="v" stroke="#b5871a" fill="#e8cf8b55" strokeWidth={2} dot={false} isAnimationActive={false} /></AreaChart></ResponsiveContainer>}
               </div>
               <button className="primary" onClick={e => { e.stopPropagation(); open(forms) }}>View analytics →</button>
             </div>

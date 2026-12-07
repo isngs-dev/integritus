@@ -15,8 +15,8 @@ import { Card, DataTable, Empty, Kpi, type Col } from '../components/ui'
 
 const ax = { stroke: 'var(--muted)', fontSize: 11, tickLine: false }
 const TITLE = 'Speedway: Delivery Verification Audit 7-MD'
-const OPT = ['#1e8e4e', '#8b5e3c', '#8fd3a8', '#c19a6b', '#3aa66a', '#5c3d24', '#14532d', '#8a968f']
-const optColor = (label: string, i: number) => (label === 'Yes' ? '#1e8e4e' : label === 'No' ? '#8b5e3c' : OPT[i % OPT.length])
+const OPT = ['#b5871a', '#2b3a5c', '#e8cf8b', '#7f8fb0', '#d1a63a', '#3d4a6b', '#1a2338', '#8a968f']
+const optColor = (label: string, i: number) => (label === 'Yes' ? '#b5871a' : label === 'No' ? '#2b3a5c' : OPT[i % OPT.length])
 
 /* ---------------- question analytics ---------------- */
 function Opts({ st, onPick }: { st: QStat; onPick: (idx: number) => void }) {
@@ -52,7 +52,7 @@ function QCard({ st, onPick }: { st: QStat; onPick: (q: Q, idx: number) => void 
               <XAxis dataKey="name" {...ax} interval={0} fontSize={10} />
               <YAxis {...ax} allowDecimals={false} />
               <Tooltip cursor={{ fill: 'var(--bg)' }} formatter={(v: number) => [`${v} evaluations`, q.kind === 'time' ? 'minutes' : 'range']} />
-              <Bar dataKey="value" fill="#1e8e4e" radius={[5, 5, 0, 0]}><LabelList dataKey="value" position="top" fontSize={10} fill="var(--muted)" /></Bar>
+              <Bar dataKey="value" fill="#b5871a" radius={[5, 5, 0, 0]}><LabelList dataKey="value" position="top" fontSize={10} fill="var(--muted)" /></Bar>
             </BarChart></ResponsiveContainer>
           </div>
         </>
@@ -140,7 +140,7 @@ export default function Dragon() {
         <Kpi label="Evaluations" value={evs.length.toLocaleString()} icon="❏" note={`${shopsCnt} shops · ${shoppersCnt} shoppers · tap →`} onClick={() => openList('All evaluations', evs)} />
         <Kpi label="Average score" value={fmtPct(mine == null ? null : +mine.toFixed(2))} icon="◎" color={bandInk(mine)} note={who ? `Company ${fmtPct(company == null ? null : +company.toFixed(2))}` : 'overall form score'} />
         <Kpi label="Successful audits" value={succ.opts[0].n ? `${succ.opts[0].pct.toFixed(1)}%` : '0%'} icon="✔" note={`${succ.opts[0].n} Yes · ${succ.opts[1].n} No · tap →`} onClick={() => pick(succ.q, 0)} />
-        <Kpi label="Avg audit time" value={fmtDur(conduct.mean)} icon="◷" color="#8b5e3c" note={`median ${fmtDur(conduct.median)} min:sec`} />
+        <Kpi label="Avg audit time" value={fmtDur(conduct.mean)} icon="◷" color="#2b3a5c" note={`median ${fmtDur(conduct.median)} min:sec`} />
       </div>
 
       <div className="grid g2">

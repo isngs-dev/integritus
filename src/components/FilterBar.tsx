@@ -7,7 +7,7 @@ import { emptyFilters } from '../lib/types'
 
 export default function FilterBar() {
   const { scoped, filtered, projectFiltered, filters: f, setFilters, resetFilters, page } = useApp()
-  const only = page === 'dragon' // on Dragon View only the Project and Month filters work (one of each); the rest are greyed out
+  const only = page === 'dragon' // on Dragon View the Project (one), Month (one) and date range filters work; the rest are greyed out. A date range replaces the month.
   const opts = useMemo(() => {
     const u = (fn: (r: (typeof scoped)[number]) => string) => [...countBy(scoped, fn)].sort((a, b) => b[1] - a[1])
     // on Dragon View the months offered are the ones the chosen project has data for
@@ -26,10 +26,10 @@ export default function FilterBar() {
   return (
     <div className="filters">
       <div className="frow">
-        <input type="date" value={f.from} disabled={only} onChange={e => setFilters({ from: e.target.value })} aria-label="From" />
+        <input type="date" value={f.from} onChange={e => setFilters(only ? { from: e.target.value, months: [] } : { from: e.target.value })} aria-label="From" />
         <span className="muted">→</span>
-        <input type="date" value={f.to} disabled={only} onChange={e => setFilters({ to: e.target.value })} aria-label="To" />
-        <MultiSelect label="Month" options={opts.months} value={f.months} onChange={months => setFilters({ months: only ? (months.length > f.months.length ? months.filter(m => !f.months.includes(m)) : months) : months })} />
+        <input type="date" value={f.to} onChange={e => setFilters(only ? { to: e.target.value, months: [] } : { to: e.target.value })} aria-label="To" />
+        <MultiSelect label="Month" options={opts.months} value={f.months} onChange={months => setFilters(only ? { months: months.length > f.months.length ? months.filter(m => !f.months.includes(m)) : months, from: '', to: '' } : { months })} />
         <MultiSelect label="Project" options={opts.projects.map(x => x[0])} counts={cnt(opts.projects)} value={f.projects}
           onChange={projects => setFilters({ projects: only ? (projects.length > f.projects.length ? projects.filter(p => !f.projects.includes(p)) : projects) : projects })} />
         <span className={only ? 'off' : ''} aria-disabled={only}><MultiSelect label="Status" options={opts.statuses.map(x => x[0])} counts={cnt(opts.statuses)} value={f.statuses} onChange={statuses => setFilters({ statuses })} /></span>

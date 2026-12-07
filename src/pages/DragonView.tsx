@@ -22,8 +22,8 @@ export default function DragonView() {
     if (!available.length) return
     if (!chosen) setFilters({ projects: [available[0]] })
     else if (filters.projects.length !== 1) setFilters({ projects: [chosen] })
-    else if (months.length && !(filters.months.length === 1 && months.includes(filters.months[0]))) setFilters({ months: [months[months.length - 1]] })
-  }, [available, chosen, filters.projects, filters.months, months, setFilters])
+    else if (!filters.from && !filters.to && months.length && !(filters.months.length === 1 && months.includes(filters.months[0]))) setFilters({ months: [months[months.length - 1]] })
+  }, [available, chosen, filters.projects, filters.months, filters.from, filters.to, months, setFilters])
   if (!chosen) return filters.projects.length ? <Empty text="This project has no Dragon View yet. Choose another project in the Project filter above." /> : null
   const kind = dragonOf(chosen)!
   return kind === 'speedway' ? <Dragon /> : <DragonSurvey key={kind.key} sv={kind} />

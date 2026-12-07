@@ -103,9 +103,9 @@ export default function Forms() {
     <>
       <div className="kpis">
         <Kpi label="Total assignments" value={rows.length.toLocaleString()} icon="▤" onClick={list("assignments", "Total assignments", "assignments")} />
-        <Kpi label="Forms (Form 2)" value={withForm.length.toLocaleString()} icon="❏" color="#3aa66a" onClick={list("withForm", "Forms", "forms")} />
-        <Kpi label="Average form score" value={mean == null ? '-' : mean.toFixed(1) + '%'} icon="%" color="#1e8e4e" note={`${scored.length} scored forms · tap →`} onClick={list("scored", "Scored forms (highest first)", "scored forms")} />
-        <Kpi label="Scored 90% or more" value={pcts.filter(p => p >= 90).length.toLocaleString()} icon="✓" color="#3aa66a" note="strong forms · tap →" onClick={list("high", "Forms scored 90% or more", "forms")} />
+        <Kpi label="Forms (Form 2)" value={withForm.length.toLocaleString()} icon="❏" color="#d1a63a" onClick={list("withForm", "Forms", "forms")} />
+        <Kpi label="Average form score" value={mean == null ? '-' : mean.toFixed(1) + '%'} icon="%" color="#b5871a" note={`${scored.length} scored forms · tap →`} onClick={list("scored", "Scored forms (highest first)", "scored forms")} />
+        <Kpi label="Scored 90% or more" value={pcts.filter(p => p >= 90).length.toLocaleString()} icon="✓" color="#d1a63a" note="strong forms · tap →" onClick={list("high", "Forms scored 90% or more", "forms")} />
         <Kpi label="Scored below 70%" value={pcts.filter(p => p < 70).length.toLocaleString()} icon="⚠" color="#a1422b" note="needs attention · tap →" onClick={list("low", "Forms scored below 70% (lowest first)", "forms")} />
       </div>
 
@@ -121,10 +121,10 @@ export default function Forms() {
             <ResponsiveContainer><BarChart data={sections} layout="vertical" margin={{ right: 40 }}><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" domain={[0, 100]} {...ax} /><YAxis type="category" dataKey="label" width={250} {...ax} /><Tooltip content={<ChartTip unit="%" />} /><Bar dataKey="value" name="Avg section score" radius={[0, 6, 6, 0]} label={{ position: 'right', fontSize: 11, formatter: (v: number) => v + '%' }}>{sections.map(s => <Cell key={s.name} fill={scoreColor(s.value)} />)}</Bar></BarChart></ResponsiveContainer>
           </ChartCard>
           <ChartCard title="Average score by month" sub="By shop date">
-            <ResponsiveContainer><LineChart data={monthly}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis domain={[0, 100]} {...ax} /><Tooltip content={<ChartTip unit="%" />} /><Line type="monotone" dataKey="value" name="Avg score" stroke="#1e8e4e" strokeWidth={3} dot={{ r: 4 }} /></LineChart></ResponsiveContainer>
+            <ResponsiveContainer><LineChart data={monthly}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis domain={[0, 100]} {...ax} /><Tooltip content={<ChartTip unit="%" />} /><Line type="monotone" dataKey="value" name="Avg score" stroke="#b5871a" strokeWidth={3} dot={{ r: 4 }} /></LineChart></ResponsiveContainer>
           </ChartCard>
           <ChartCard title="Average score by shopper" sub="Shoppers with 3+ scored forms" height={Math.max(240, Math.min(shoppers.length, 12) * 30)}>
-            {shoppers.length ? <ResponsiveContainer><BarChart data={shoppers.slice(0, 12)} layout="vertical" margin={{ right: 40 }}><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" domain={[0, 100]} {...ax} /><YAxis type="category" dataKey="label" width={130} {...ax} /><Tooltip content={<ChartTip unit="%" />} /><Bar dataKey="value" name="Avg score" fill="#8b5e3c" radius={[0, 6, 6, 0]} label={{ position: 'right', fontSize: 11, formatter: (v: number) => v + '%' }} /></BarChart></ResponsiveContainer> : <Empty text="No shopper has 3+ scored forms here." />}
+            {shoppers.length ? <ResponsiveContainer><BarChart data={shoppers.slice(0, 12)} layout="vertical" margin={{ right: 40 }}><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" domain={[0, 100]} {...ax} /><YAxis type="category" dataKey="label" width={130} {...ax} /><Tooltip content={<ChartTip unit="%" />} /><Bar dataKey="value" name="Avg score" fill="#2b3a5c" radius={[0, 6, 6, 0]} label={{ position: 'right', fontSize: 11, formatter: (v: number) => v + '%' }} /></BarChart></ResponsiveContainer> : <Empty text="No shopper has 3+ scored forms here." />}
           </ChartCard>
         </div>
       )}
