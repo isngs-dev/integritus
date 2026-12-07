@@ -72,7 +72,7 @@ export function Shoppers() {
     <>
       <div className="grid g2">
         <ChartCard title="Top 10 shoppers" sub="By finalized assignments · click to filter" height={340}>
-          <ResponsiveContainer><BarChart data={top} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="name" width={110} {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="finalized" name="Finalized" fill="#2b3a5c" radius={[0, 6, 6, 0]} cursor="pointer" onClick={d => toggle('shoppers', (d as unknown as { name: string }).name)} /></BarChart></ResponsiveContainer>
+          <ResponsiveContainer><BarChart data={top} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="name" width={110} {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="finalized" name="Finalized" fill="#5b8bd0" radius={[0, 6, 6, 0]} cursor="pointer" onClick={d => toggle('shoppers', (d as unknown as { name: string }).name)} /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Bottom 10 by completion rate" sub="Shoppers with ≥3 shops" height={340}>
           <ResponsiveContainer><BarChart data={bottom.map(x => ({ ...x, r: rate(x) }))} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" domain={[0, 100]} unit="%" {...ax} /><YAxis type="category" dataKey="name" width={110} {...ax} /><Tooltip content={<ChartTip unit="%" />} /><Bar dataKey="r" name="Completion" fill="#a1422b" radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer>

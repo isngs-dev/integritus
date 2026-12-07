@@ -105,7 +105,7 @@ export function RecentEvals({ items, onOpen }: { items: RecentItem[]; onOpen: (s
               ) : null
             }} />
             {TIERS.map((t, i) => <Bar key={t.key} yAxisId="n" dataKey={t.key} stackId="w" fill={t.color} radius={i === TIERS.length - 1 ? [5, 5, 0, 0] : 0} />)}
-            <Line yAxisId="s" type="monotone" dataKey="avg" stroke="#2b3a5c" strokeWidth={2.5} dot={{ r: 3.5, fill: '#2b3a5c', stroke: 'var(--card)' }} />
+            <Line yAxisId="s" type="monotone" dataKey="avg" stroke="#7b4fa3" strokeWidth={2.5} dot={{ r: 3.5, fill: '#7b4fa3', stroke: 'var(--card)' }} />
           </ComposedChart></ResponsiveContainer>
         </div>
         <div className="dv-legend">{TIERS.map(t => <span key={t.key}><i style={{ background: t.color }} />Scored {t.label}</span>)}<span><i className="dv-line" />Average score (right axis)</span></div>

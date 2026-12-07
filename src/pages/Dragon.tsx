@@ -15,8 +15,8 @@ import { Card, DataTable, Empty, Kpi, type Col } from '../components/ui'
 
 const ax = { stroke: 'var(--muted)', fontSize: 11, tickLine: false }
 const TITLE = 'Speedway: Delivery Verification Audit 7-MD'
-const OPT = ['#b5871a', '#1a2338', '#5b8bd0', '#2a9d8f', '#c8553d', '#e5c76b', '#7a6f9b', '#8a9a3b', '#c27ba0', '#6b7284', '#d9b95f']
-const optColor = (label: string, i: number) => (label === 'Yes' ? '#b5871a' : label === 'No' ? '#1a2338' : OPT[i % OPT.length])
+const OPT = ['#b5871a', '#7b4fa3', '#5b8bd0', '#2a9d8f', '#c8553d', '#e5c76b', '#d98a2b', '#8a9a3b', '#c27ba0', '#3d9970', '#d9b95f']
+const optColor = (label: string, i: number) => (label === 'Yes' ? '#b5871a' : label === 'No' ? '#c8553d' : OPT[i % OPT.length])
 
 /* ---------------- question analytics ---------------- */
 function Opts({ st, onPick }: { st: QStat; onPick: (idx: number) => void }) {

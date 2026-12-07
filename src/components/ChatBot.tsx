@@ -51,11 +51,12 @@ export default function ChatBot() {
   const [busy, setBusy] = useState(false)
   const [step, setStep] = useState('')
   const [ready, setReady] = useState<boolean | null>(null)
+  const [server, setServer] = useState(true) // false when the site is hosted without the Node server (plain static hosting)
   const end = useRef<HTMLDivElement>(null)
   const allRef = useRef(all)
   allRef.current = all
 
-  useEffect(() => { if (open && ready === null) fetch('/api/status').then(r => r.json()).then(j => setReady(!!j.chat)).catch(() => setReady(false)) }, [open, ready])
+  useEffect(() => { if (open && ready === null) fetch('/api/status').then(r => r.json()).then(j => setReady(!!j.chat)).catch(() => { setServer(false); setReady(false) }) }, [open, ready])
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }) }, [turns, step, open])
 
   const send = async (text: string) => {
@@ -84,7 +85,7 @@ export default function ChatBot() {
         </div>
       </header>
       <div className="cb-body">
-        {ready === false && <div className="cb-note">The AI assistant is not switched on yet. The administrator needs to add the AI key on the server.</div>}
+        {ready === false && <div className="cb-note">{server ? 'The AI assistant is not switched on yet. The administrator needs to add the AI key on the server.' : 'The AI assistant needs the dashboard server. This site is running without it (static hosting), so the administrator must host it as a Node web service.'}</div>}
         {ready && !signedIn && <div className="cb-note">Please sign out and sign in again to use the assistant.</div>}
         {!turns.length && (
           <div className="cb-hello">

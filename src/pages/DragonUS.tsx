@@ -8,8 +8,8 @@ import { avgMileage, buildUEvals, qidOf, questionSections, overallRow, sectionRo
 import { ScoreMeter, StateMap, RecentEvals } from '../components/DragonParts'
 import { Card, DataTable, Empty, Kpi, type Col } from '../components/ui'
 
-const OPT = ['#b5871a', '#1a2338', '#5b8bd0', '#2a9d8f', '#c8553d', '#e5c76b', '#7a6f9b', '#8a9a3b', '#c27ba0', '#6b7284', '#d9b95f']
-const optColor = (label: string, i: number) => (label === 'Yes' ? '#b5871a' : label === 'No' ? '#1a2338' : label === 'N/A' ? '#f3e8c8' : OPT[i % OPT.length])
+const OPT = ['#b5871a', '#7b4fa3', '#5b8bd0', '#2a9d8f', '#c8553d', '#e5c76b', '#d98a2b', '#8a9a3b', '#c27ba0', '#3d9970', '#d9b95f']
+const optColor = (label: string, i: number) => (label === 'Yes' ? '#b5871a' : label === 'No' ? '#c8553d' : label === 'N/A' ? '#f3e8c8' : OPT[i % OPT.length])
 const plain = (s: string) => s.replace(/^\d+[A-D]?\.\s*/, '')
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s)
 const ym = (m: string) => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })

@@ -66,8 +66,7 @@ function Login({ onOk }: { onOk: () => void }) {
     <div className="login">
       <div className="login-card">
         <img className="login-logo" src={`${import.meta.env.BASE_URL}favicon.png`} alt="" />
-        <h1>Integritus Analytics</h1>
-        <p className="login-sub">Confidential. Authorised users only.</p>
+        <h1>The Integritus Group</h1>
 
         {!HASH ? (
           <div className="login-err">Login is not set up yet. Run <code>npm run set-password</code>, then restart the app.</div>

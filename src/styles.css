@@ -326,7 +326,7 @@ table.sec .ss-q{width:26%;color:var(--text);font-weight:500}.sec-ov td{backgroun
 .rx-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}.rx-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.rx-form select,.rx-form input{color:var(--text);font-size:14px}.rx-count{margin:12px 0 0;color:var(--muted)}.rx-count b{color:var(--text)}
 .login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#141c2f,#1a2338 60%,#2b3a5c)}
 .login-card{width:min(400px,100%);background:var(--card);border-radius:18px;padding:30px 28px;box-shadow:0 20px 60px #0006;text-align:center}
-.login-logo{width:54px;height:54px;border-radius:12px}.login-card h1{margin:12px 0 2px;font-size:22px;color:var(--ink)}.login-card h2{margin:0 0 6px;font-size:17px}
+.login-logo{width:54px;height:54px;border-radius:12px}.login-card h1{margin:12px 0 18px;font-size:22px;color:var(--ink)}.login-card h2{margin:0 0 6px;font-size:17px}
 .login-sub{margin:0 0 18px;color:var(--muted)}
 .login-card form,.login-forgot{display:flex;flex-direction:column;gap:14px;text-align:left}.login-forgot p{margin:0;color:var(--muted)}
 .login-card label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px}.login-card label input{font-weight:400;padding:10px 12px;font-size:14px}
@@ -350,3 +350,7 @@ table.sec .ss-q{width:26%;color:var(--text);font-weight:500}.sec-ov td{backgroun
 .cb-note{background:#a1422b14;color:var(--bad);border-radius:10px;padding:9px 12px;font-size:13px}
 .cb-in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--card)}.cb-in textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;max-height:110px}.cb-in button{background:var(--brand);color:#fff;border:0;font-weight:700}.cb-in button:disabled{opacity:.5}
 @media(max-width:600px){.cb{right:0;bottom:0;width:100vw;height:100vh;border-radius:0}}
+/* charts: no grey hover block; bars and pie slices lift with a soft 3D shadow instead */
+.recharts-rectangle.recharts-tooltip-cursor{fill:transparent!important;stroke:none!important}
+.recharts-bar-rectangle path,.recharts-pie-sector path{transition:filter .15s ease}
+.recharts-bar-rectangle:hover path,.recharts-pie-sector:hover path{filter:drop-shadow(3px 5px 5px rgba(20,28,47,.38)) brightness(1.08)}

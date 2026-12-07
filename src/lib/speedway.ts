@@ -51,7 +51,7 @@ export const BANDS = [
   { lo: 0, label: '0 – 74.99', color: '#efe0b0', ink: '#2b3a5c' },
   { lo: 75, label: '75 – 84.99', color: '#d9b95f', ink: '#8a6a14' },
   { lo: 85, label: '85 – 94.99', color: '#c29a2c', ink: '#b5871a' },
-  { lo: 95, label: '95 – 100', color: '#1a2338', ink: '#1a2338' },
+  { lo: 95, label: '95 – 100', color: '#2a9d8f', ink: '#1f7a6d' },
 ]
 const bandOf = (p: number) => [...BANDS].reverse().find(b => p >= b.lo)!
 export const bandColor = (p: number | null | undefined) => (p == null ? '#8a968f' : bandOf(p).color)
@@ -63,7 +63,7 @@ export const TIERS = [
   { key: 't1', label: '1 – 49%', color: '#e5c76b', test: (p: number) => p > 0 && p < 50 },
   { key: 't2', label: '50%', color: '#b5871a', test: (p: number) => p === 50 },
   { key: 't3', label: '51 – 99%', color: '#5b8bd0', test: (p: number) => p > 50 && p < 100 },
-  { key: 't4', label: '100%', color: '#1a2338', test: (p: number) => p >= 100 },
+  { key: 't4', label: '100%', color: '#2a9d8f', test: (p: number) => p >= 100 },
 ]
 export const tierOf = (p: number) => TIERS.find(t => t.test(p))!
 

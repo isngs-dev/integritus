@@ -23,7 +23,7 @@ const FEAT = new Map<string, any>(STATES.map(s => [NAME2ABBR.get(s.properties.na
 const ALL_BOX = [0, 0, 975, 610]
 
 const mix = (a: string, b: string, t: number) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('')
-export const shade = (t: number) => { const x = Math.max(0, Math.min(1, t)); return x < 0.5 ? mix('#f3e8c8', '#b5871a', x * 2) : mix('#b5871a', '#1a2338', (x - 0.5) * 2) }
+export const shade = (t: number) => { const x = Math.max(0, Math.min(1, t)); return x < 0.5 ? mix('#f3e8c8', '#b5871a', x * 2) : mix('#b5871a', '#5b3a8c', (x - 0.5) * 2) }
 
 export default function GeoMap({ rows, onState, valueName, sizeName, fmt = v => v.toFixed(2), height = 500, note }: {
   rows: GeoRow[]; onState: (ab: string) => void; valueName: string; sizeName: string; fmt?: (v: number) => string; height?: number; note?: string
