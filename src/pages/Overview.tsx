@@ -28,7 +28,6 @@ export default function Overview() {
     { label: 'Total assignments', value: s.total.toLocaleString(), icon: '▤', delta: d(s.total, p?.total), spark: spark(r => r.length), note: 'Tap: all forms →', onClick: () => setFormList({ title: 'Total assignments', sub: 'assignments', rows: formRows(filtered, 'assignments') }) },
     { label: 'Finalized', value: s.finalized.toLocaleString(), icon: '✓', color: '#3aa66a', delta: d(s.finalized, p?.finalized), spark: spark(r => statusSummary(r).finalized) },
     { label: 'Excluded', value: s.excluded.toLocaleString(), icon: '⊘', color: '#c19a6b', delta: d(s.excluded, p?.excluded), spark: spark(r => statusSummary(r).excluded), invert: true },
-    { label: 'Other / pending', value: s.pending.toLocaleString(), icon: '◔', color: '#8a968f', delta: d(s.pending, p?.pending), invert: true },
     { label: 'Completion rate', value: s.rate.toFixed(1) + '%', icon: '%', color: '#8b5e3c', delta: d(s.rate, p?.rate), note: 'Finalized ÷ total' },
     { label: 'On-time (shop ≤ due)', value: s.onTimeRate == null ? 'n/a' : s.onTimeRate.toFixed(1) + '%', icon: '⏱', color: '#3aa66a', delta: s.onTimeRate != null && p?.onTimeRate ? d(s.onTimeRate, p.onTimeRate) : null, note: `${s.lateKnown} with both dates` },
     { label: 'Shopped after due date', value: s.late.toLocaleString(), icon: '⚠', color: '#a1422b', delta: d(s.late, p?.late), invert: true, note: `${s.missingShopDate} missing shop date` },

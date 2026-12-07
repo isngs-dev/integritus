@@ -4,11 +4,11 @@ import FilterBar from './components/FilterBar'
 import Overview from './pages/Overview'
 import Home, { projectLabel } from './pages/Home'
 import { client } from './lib/analytics'
-import { Projects, Shoppers, Time } from './pages/Analytics'
+import AnalyticsHub from './pages/AnalyticsHub'
 import Forms from './pages/Forms'
 import DragonView from './pages/DragonView'
+import DeckStudio from './components/DeckStudio'
 import FormViewer, { FormListModal } from './components/FormViewer'
-import Geo from './pages/Geo'
 import Insights from './pages/Insights'
 import Records from './pages/Records'
 import Data from './pages/Data'
@@ -19,10 +19,7 @@ const NAV = [
   { id: 'overview', label: 'Executive Overview', ico: '◧', el: <Overview /> },
   { id: 'forms', label: 'Forms & Scores', ico: '❏', el: <Forms /> },
   { id: 'dragon', label: 'Dragon View', ico: '❖', el: <DragonView /> },
-  { id: 'projects', label: 'Project Analytics', ico: '◈', el: <Projects /> },
-  { id: 'shoppers', label: 'Shopper Performance', ico: '☺', el: <Shoppers /> },
-  { id: 'time', label: 'Time-Based Analytics', ico: '◷', el: <Time /> },
-  { id: 'geo', label: 'Geographic Analytics', ico: '⌖', el: <Geo /> },
+  { id: 'analytics', label: 'Analytics', ico: '◈', el: <AnalyticsHub /> },
   { id: 'insights', label: 'Advanced Insights', ico: '✦', el: <Insights /> },
   { id: 'records', label: 'Shop Records', ico: '▤', el: <Records />, admin: false },
   { id: 'data', label: 'Data Management', ico: '⇪', el: <Data />, admin: true },
@@ -41,6 +38,7 @@ function overviewTitle(selected: string[], fallback: string) {
 function Shell() {
   const { page, setPage, dark, setDark, present, setPresent, filtered, filters, setFilters, scoped, loading, formsRev } = useApp()
   const [collapsed, setCollapsed] = useState(false)
+  const [deckOpen, setDeckOpen] = useState(false)
   const [mobile, setMobile] = useState(false)
   const [auto, setAuto] = useState(false)
   const [tick, setTick] = useState(0)
@@ -64,13 +62,14 @@ function Shell() {
           <div className="top-r">
             {present && <label className="auto"><input type="checkbox" checked={auto} onChange={e => setAuto(e.target.checked)} /> Auto-refresh {auto && `(#${tick})`}</label>}
             <button className="ghost" onClick={() => setDark(!dark)}>{dark ? '☀ Light' : '☾ Dark'}</button>
-            {present ? <button className="primary" onClick={stopPresent}>Exit presentation</button> : <button className="primary" onClick={startPresent}>▶ Present</button>}
+            {present ? <button className="primary" onClick={stopPresent}>Exit presentation</button> : <button className="primary" onClick={() => setDeckOpen(true)}>▶ Present</button>}
           </div>
         </header>
         {cur.id !== 'data' && cur.id !== 'reports' && <div className="filters-wrap"><FilterBar /></div>}
         {cur.id !== 'home' && cur.id !== 'data' && cur.id !== 'reports' && cur.id !== 'dragon' && <Crumb />}
         <div className="content" key={cur.id + tick + ':' + formsRev}>{loading ? <div className="loading"><div className="spin" />Loading data…</div> : cur.el}</div>
       </main>
+      {deckOpen && <DeckStudio onClose={() => setDeckOpen(false)} />}
       <FormListModal />
       <FormViewer />
     </div>

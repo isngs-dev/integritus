@@ -32,7 +32,7 @@ const C = createContext<Ctx>(null!)
 export const useApp = () => useContext(C)
 
 export function Provider({ children }: { children: ReactNode }) {
-  const [filters, setF] = useState<Filters>(() => ({ ...emptyFilters, ...load<Partial<Filters>>('ig.filters', {}), projects: [], scope: 'original' }))
+  const [filters, setF] = useState<Filters>(() => ({ ...emptyFilters, ...load<Partial<Filters>>('ig.filters', {}), projects: [], months: [], scope: 'original' }))
   const [page, setPageS] = useState('home')
   const [dark, setDark] = useState(() => load('ig.dark', false))
   const [present, setPresent] = useState(false)
@@ -72,7 +72,7 @@ export function Provider({ children }: { children: ReactNode }) {
   const scoped = useMemo(() => all.filter(r => (filters.scope === 'all' ? true : filters.scope === 'demo' ? r.demo : !r.demo)), [all, filters.scope])
   const filtered = useMemo(() => applyFilters(all, filters), [all, filters])
   // Dragon View answers to the Project filter only; every other filter is switched off there
-  const projectFiltered = useMemo(() => applyFilters(all, { ...emptyFilters, scope: filters.scope, projects: filters.projects }), [all, filters.scope, filters.projects])
+  const projectFiltered = useMemo(() => applyFilters(all, { ...emptyFilters, scope: filters.scope, projects: filters.projects, months: filters.months, dateField: filters.dateField }), [all, filters.scope, filters.projects, filters.months, filters.dateField])
 
   const value: Ctx = {
     all, filtered, scoped, projectFiltered, filters,
