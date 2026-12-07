@@ -83,7 +83,7 @@ export function buildUEvals(recs: Rec[], sv: Survey): UEv[] {
     if (!f || !f.title.startsWith(sv.match)) continue
     const u = sv.forms[f.id]
     if (!u) continue
-    const date = f.shopDate ?? rec.shopDate
+    const date = rec.dueDate ?? f.shopDate ?? rec.shopDate // the assignment's own date, always inside Jul–Sep
     out.push({ rec, f, u, score: f.pct, state: rec.state || u.st || '', date, ts: date ? Date.parse(date) : null, month: date ? date.slice(0, 7) : null })
   }
   return out

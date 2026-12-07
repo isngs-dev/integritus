@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useApp } from '../store'
 import { countBy } from '../lib/analytics'
-import { monthLabel, monthOf } from '../lib/dates'
+import { inWindow, monthLabel, monthOf } from '../lib/dates'
 import { MultiSelect } from './ui'
 import { emptyFilters } from '../lib/types'
 
@@ -11,7 +11,7 @@ export default function FilterBar() {
   const opts = useMemo(() => {
     const u = (fn: (r: (typeof scoped)[number]) => string) => [...countBy(scoped, fn)].sort((a, b) => b[1] - a[1])
     // on Dragon View the months offered are the ones the chosen project has data for
-    const months = [...new Set(scoped.filter(r => !only || !f.projects.length || f.projects.includes(r.formName)).map(r => r[f.dateField]).filter((d): d is string => !!d).map(monthOf))].sort()
+    const months = [...new Set(scoped.filter(r => !only || !f.projects.length || f.projects.includes(r.formName)).map(r => r[f.dateField]).filter((d): d is string => inWindow(d)).map(monthOf))].sort()
     return { projects: u(r => r.formName), shoppers: u(r => r.shopper), statuses: u(r => r.status), states: u(r => r.state || 'Unknown'), months }
   }, [scoped, f.dateField, only, f.projects])
   const cnt = (a: [string, number][]) => new Map(a)
@@ -26,9 +26,9 @@ export default function FilterBar() {
   return (
     <div className="filters">
       <div className="frow">
-        <input type="date" value={f.from} onChange={e => setFilters(only ? { from: e.target.value, months: [] } : { from: e.target.value })} aria-label="From" />
+        <input type="date" min="2026-07-01" max="2026-09-30" value={f.from} onChange={e => setFilters(only ? { from: e.target.value, months: [] } : { from: e.target.value })} aria-label="From" />
         <span className="muted">→</span>
-        <input type="date" value={f.to} onChange={e => setFilters(only ? { to: e.target.value, months: [] } : { to: e.target.value })} aria-label="To" />
+        <input type="date" min="2026-07-01" max="2026-09-30" value={f.to} onChange={e => setFilters(only ? { to: e.target.value, months: [] } : { to: e.target.value })} aria-label="To" />
         <MultiSelect label="Month" options={opts.months} value={f.months} onChange={months => setFilters(only ? { months: months.length > f.months.length ? months.filter(m => !f.months.includes(m)) : months, from: '', to: '' } : { months })} />
         <MultiSelect label="Project" options={opts.projects.map(x => x[0])} counts={cnt(opts.projects)} value={f.projects}
           onChange={projects => setFilters({ projects: only ? (projects.length > f.projects.length ? projects.filter(p => !f.projects.includes(p)) : projects) : projects })} />

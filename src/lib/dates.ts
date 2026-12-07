@@ -18,6 +18,10 @@ export function parseDate(v: unknown): string | null {
   }
   return null
 }
+/** The dashboard covers 1 Jul 2026 to 30 Sep 2026 only: nothing before or after is shown or offered. */
+export const WINDOW_FROM = '2026-07-01'
+export const WINDOW_TO = '2026-09-30'
+export const inWindow = (iso: string | null | undefined) => !!iso && iso >= WINDOW_FROM && iso <= WINDOW_TO
 export const dayNum = (iso: string) => Math.floor(Date.parse(iso + 'T00:00:00Z') / 86400000)
 export const addDays = (iso: string, n: number) => new Date((dayNum(iso) + n) * 86400000).toISOString().slice(0, 10)
 export const monthOf = (iso: string) => iso.slice(0, 7)

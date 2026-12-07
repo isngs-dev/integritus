@@ -17,7 +17,7 @@ export default function Reports() {
   const [month, setMonth] = useState('')
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
-  const [field, setField] = useState<'dueDate' | 'shopDate'>('dueDate')
+  const field = 'dueDate' as const // the assignments all fall between 1 Jul and 30 Sep 2026
   const projects = useMemo(() => [...new Set(live.map(r => r.formName))].sort(), [live])
   const months = useMemo(() => [...new Set(live.filter(r => !project || r.formName === project).map(r => r[field]).filter((d): d is string => !!d).map(monthOf))].sort(), [live, project, field])
   const m = months.includes(month) ? month : ''
@@ -45,20 +45,14 @@ export default function Reports() {
               {projects.map(p => <option key={p} value={p}>{p}</option>)}
             </select>
           </label>
-          <label>Date based on
-            <select value={field} onChange={e => setField(e.target.value as 'dueDate' | 'shopDate')}>
-              <option value="dueDate">Due date</option>
-              <option value="shopDate">Shop date</option>
-            </select>
-          </label>
           <label>Month
             <select value={from || to ? '' : m} onChange={e => { setMonth(e.target.value); setFrom(''); setTo('') }}>
               <option value="">{from || to ? 'Using the date range' : 'All months'}</option>
               {months.map(x => <option key={x} value={x}>{monthLabel(x)}</option>)}
             </select>
           </label>
-          <label>From date<input type="date" value={from} onChange={e => { setFrom(e.target.value); setMonth('') }} /></label>
-          <label>To date<input type="date" value={to} onChange={e => { setTo(e.target.value); setMonth('') }} /></label>
+          <label>From date<input type="date" min="2026-07-01" max="2026-09-30" value={from} onChange={e => { setFrom(e.target.value); setMonth('') }} /></label>
+          <label>To date<input type="date" min="2026-07-01" max="2026-09-30" value={to} onChange={e => { setTo(e.target.value); setMonth('') }} /></label>
           {(from || to) && <button className="ghost sm" onClick={() => { setFrom(''); setTo('') }}>Clear dates</button>}
         </div>
         <p className="rx-count"><b>{filtered.length.toLocaleString()}</b> records · {project || 'all projects'} · {periodText}</p>

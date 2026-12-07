@@ -49,7 +49,7 @@ export default function Forms() {
   }, [withForm])
   const monthly = useMemo(() => {
     const m = new Map<string, number[]>()
-    scored.forEach(x => { const d = x.f!.shopDate ?? x.r.shopDate; if (d) (m.get(d.slice(0, 7)) ?? m.set(d.slice(0, 7), []).get(d.slice(0, 7))!).push(x.f!.pct as number) })
+    scored.forEach(x => { const d = x.r.dueDate; if (d) (m.get(d.slice(0, 7)) ?? m.set(d.slice(0, 7), []).get(d.slice(0, 7))!).push(x.f!.pct as number) })
     return [...m].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => ({ name: monthLabel(k), value: +(avg(v) ?? 0).toFixed(1), forms: v.length }))
   }, [scored])
   const shoppers = useMemo(() => {

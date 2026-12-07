@@ -1,5 +1,5 @@
 import type { Filters, Rec } from './types'
-import { addDays, dayNum, monthOf, weekStart } from './dates'
+import { addDays, dayNum, inWindow, monthOf, weekStart } from './dates'
 
 export const client = (formName: string) => formName.split(':')[0].trim()
 export const isFinal = (r: Rec) => r.status.toLowerCase() === 'finalized'
@@ -56,7 +56,7 @@ export function groupBy(recs: Rec[], key: (r: Rec) => string): Group[] {
 
 export function series(recs: Rec[], f: Filters, bucket: (iso: string) => string) {
   const m = new Map<string, number>()
-  recs.forEach(r => { const d = r[f.dateField]; if (d) m.set(bucket(d), (m.get(bucket(d)) ?? 0) + 1) })
+  recs.forEach(r => { const d = r[f.dateField]; if (d && inWindow(d)) m.set(bucket(d), (m.get(bucket(d)) ?? 0) + 1) })
   return [...m].sort((a, b) => a[0].localeCompare(b[0])).map(([name, value]) => ({ name, value }))
 }
 export const byMonth = (recs: Rec[], f: Filters) => series(recs, f, monthOf)

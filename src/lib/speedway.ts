@@ -79,7 +79,7 @@ export function buildEvals(recs: Rec[]): Ev[] {
     if (!f || !isSpeedway(f)) continue
     const sp = spOf(f.id)
     if (!sp) continue
-    const date = f.shopDate ?? rec.shopDate
+    const date = rec.dueDate ?? f.shopDate ?? rec.shopDate // the assignment's own date, always inside Jul–Sep
     out.push({ rec, f, sp, score: f.pct, state: rec.state || sp.st || '', date, ts: date ? Date.parse(date) : null })
   }
   return out

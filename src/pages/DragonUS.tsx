@@ -131,7 +131,7 @@ export default function DragonSurvey({ sv }: { sv: Survey }) {
     { key: 'biz', label: sv.key === 'usls' ? 'Partner business' : 'Location / team', get: e => nameOf(e) },
     { key: 'loc', label: 'City, State', get: e => [e.u.city, e.state].filter(Boolean).join(', ') || null },
     { key: 'shopper', label: 'Shopper', get: e => e.rec.shopper },
-    { key: 'date', label: 'Shop date', get: e => e.date, render: e => fmtDate(e.date) },
+    { key: 'date', label: 'Due date', get: e => e.date, render: e => fmtDate(e.date) },
     { key: 'score', label: 'Score', num: true, get: e => e.score, render: e => <b style={{ color: bandInk(e.score) }}>{fmtPct(e.score)}</b> },
     ...sv.kpis.filter(k => k.kind !== 'first').slice(0, 4).map(k => ({ key: k.qid, label: k.label, get: (e: UEv) => { const q = sv.qs.find(x => x.id === k.qid)!; return e.u.a[k.qid]?.length ? q.opts[e.u.a[k.qid][0]] : null } } as Col<UEv>)),
   ]

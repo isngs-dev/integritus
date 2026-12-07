@@ -152,8 +152,8 @@ export default function DeckStudio({ onClose }: { onClose: () => void }) {
               </select>
             </label>
             <div className="dk-dates">
-              <label>From date<input type="date" value={from} onChange={e => { setFrom(e.target.value); setMonth('') }} /></label>
-              <label>To date<input type="date" value={to} onChange={e => { setTo(e.target.value); setMonth('') }} /></label>
+              <label>From date<input type="date" min="2026-07-01" max="2026-09-30" value={from} onChange={e => { setFrom(e.target.value); setMonth('') }} /></label>
+              <label>To date<input type="date" min="2026-07-01" max="2026-09-30" value={to} onChange={e => { setTo(e.target.value); setMonth('') }} /></label>
               {(from || to) && <button className="ghost sm" onClick={() => { setFrom(''); setTo('') }}>Clear dates</button>}
             </div>
           </div>

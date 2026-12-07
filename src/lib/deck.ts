@@ -1,5 +1,5 @@
 import { groupBy, statusSummary, countBy, toRows, lateDays } from './analytics'
-import { dayNum, fmtDate, monthLabel, monthOf, weekStart, weekday } from './dates'
+import { dayNum, fmtDate, inWindow, monthLabel, monthOf, weekStart, weekday } from './dates'
 import { clientOfTitle, latestForm } from './forms'
 import { buildEvals, fmtDur, QS, summarize } from './speedway'
 import { buildUEvals, overallRow, sectionRows, uSummarize, SURVEYS } from './usls'
@@ -64,7 +64,7 @@ export function buildDeck(allRecs: Rec[], o: DeckOptions): Deck {
   }
   const recs = allRecs.filter(r => !r.demo && (!o.project || r.formName === o.project) && inRange(r[o.dateField]))
   const scope = o.project || 'All projects'
-  const dates = recs.map(r => r[o.dateField]).filter((d): d is string => !!d).sort()
+  const dates = recs.map(r => r[o.dateField]).filter((d): d is string => inWindow(d)).sort()
   const period = o.from || o.to ? `${o.from ? fmtDate(o.from) : 'start'} – ${o.to ? fmtDate(o.to) : 'latest'}` : o.month ? monthLabel(o.month) : dates.length ? `${fmtDate(dates[0])} – ${fmtDate(dates[dates.length - 1])}` : 'All dates'
   const s = statusSummary(recs)
   const withForm = recs.map(r => ({ r, f: latestForm(r.shopId)! })).filter(x => x.f)
@@ -129,7 +129,7 @@ export function buildDeck(allRecs: Rec[], o: DeckOptions): Deck {
   ]))
 
   /* 4 · workload & status */
-  const series = recs.reduce((m, r) => { const d = r[o.dateField]; if (d) m.set(bucket(d), (m.get(bucket(d)) ?? 0) + 1); return m }, new Map<string, number>())
+  const series = recs.reduce((m, r) => { const d = r[o.dateField]; if (d && inWindow(d)) m.set(bucket(d), (m.get(bucket(d)) ?? 0) + 1); return m }, new Map<string, number>())
   const cols = [...series].sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => ({ label: bucketLabel(k), value: v, text: String(v) }))
   const statusRows = toRows(countBy(recs, r => r.status)).map(x => ({ label: x.name, value: x.value, text: String(x.value) }))
   slides.push(base('Workload and status', scope, [
@@ -140,7 +140,7 @@ export function buildDeck(allRecs: Rec[], o: DeckOptions): Deck {
   ]))
 
   /* 5 · timeliness */
-  const wdCount = wday.map((_, i) => recs.filter(r => r.shopDate && weekday(r.shopDate) === i).length)
+  const wdCount = wday.map((_, i) => recs.filter(r => inWindow(r.shopDate) && weekday(r.shopDate!) === i).length)
   const lateBy = shoppers.map(g => ({ g, late: g.late })).filter(x => x.late).sort((a, b) => b.late - a.late).slice(0, 5)
   slides.push(base('Timeliness', scope, [
     ...kpiRow([['On-time shops', s.onTimeRate == null ? '-' : pct(s.onTimeRate), C.mid], ['Shopped late', nm(s.late), C.brown], ['Average days late', s.avgLate == null ? '-' : s.avgLate.toFixed(1), C.dark], ['Missing shop date', nm(s.missingShopDate), C.muted]], 1.4),
@@ -159,7 +159,7 @@ export function buildDeck(allRecs: Rec[], o: DeckOptions): Deck {
 
   /* 7 · score trend & by project */
   const trend = new Map<string, number[]>()
-  scored.forEach(x => { const d = x.r[o.dateField]; if (d) (trend.get(bucket(d)) ?? trend.set(bucket(d), []).get(bucket(d))!).push(x.f.pct as number) })
+  scored.forEach(x => { const d = x.r[o.dateField]; if (d && inWindow(d)) (trend.get(bucket(d)) ?? trend.set(bucket(d), []).get(bucket(d))!).push(x.f.pct as number) })
   slides.push(base('Score trend', scope, withForm.length ? [
     colsEl(0.6, 1.4, 6.6, 5.4, weekly ? 'Average form score per week (%)' : 'Average form score per month (%)', [...trend].sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => ({ label: bucketLabel(k), value: avg(v) as number, text: (avg(v) as number).toFixed(1) })), C.mid),
     barsEl(7.6, 1.4, 5.1, 5.4, 'Average form score by project', [...byProjScore].map(([k, v]) => ({ label: clip(k, 30), value: avg(v) as number, text: pct(avg(v)) })).sort((a, b) => b.value - a.value), C.brand),

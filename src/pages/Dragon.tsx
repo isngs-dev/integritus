@@ -111,7 +111,7 @@ export default function Dragon() {
     { key: 'store', label: 'Store', get: e => e.sp.store ?? e.rec.shopCode },
     { key: 'loc', label: 'City, State', get: e => [e.sp.city, e.state].filter(Boolean).join(', ') || null },
     { key: 'shopper', label: 'Shopper', get: e => e.rec.shopper },
-    { key: 'date', label: 'Shop date', get: e => e.date, render: e => fmtDate(e.date) },
+    { key: 'date', label: 'Due date', get: e => e.date, render: e => fmtDate(e.date) },
     { key: 'score', label: 'Score', num: true, get: e => e.score, render: e => <b style={{ color: bandInk(e.score) }}>{fmtPct(e.score)}</b> },
     { key: 'succ', label: 'Successful', get: e => (e.sp.yn[0] == null ? null : e.sp.yn[0] ? 'Yes' : 'No') },
     { key: 'zip', label: 'Zip ties', get: e => (e.sp.zip == null ? null : ['All', 'Some', 'None', 'N/A'][e.sp.zip]) },

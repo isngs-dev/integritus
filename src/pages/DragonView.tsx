@@ -4,7 +4,7 @@ import DragonSurvey from './DragonUS'
 import { Empty } from '../components/ui'
 import { useApp } from '../store'
 import { SURVEYS, type Survey } from '../lib/usls'
-import { monthOf } from '../lib/dates'
+import { inWindow, monthOf } from '../lib/dates'
 
 /** which Dragon view a project (form name) has: Speedway's own page, or the survey view built from its questions */
 const dragonOf = (formName: string): 'speedway' | Survey | null =>
@@ -16,7 +16,7 @@ export default function DragonView() {
   const available = useMemo(() => [...new Set(scoped.filter(r => !r.demo).map(r => r.formName))].filter(n => dragonOf(n)).sort((a, b) => (a.startsWith('Speedway') ? -1 : b.startsWith('Speedway') ? 1 : a.localeCompare(b))), [scoped])
   const chosen = filters.projects.find(p => available.includes(p))
   // the months this project has data for: Dragon View shows one month at a time
-  const months = useMemo(() => [...new Set(scoped.filter(r => !r.demo && r.formName === chosen).map(r => r[filters.dateField]).filter((d): d is string => !!d).map(monthOf))].sort(), [scoped, chosen, filters.dateField])
+  const months = useMemo(() => [...new Set(scoped.filter(r => !r.demo && r.formName === chosen).map(r => r[filters.dateField]).filter((d): d is string => inWindow(d)).map(monthOf))].sort(), [scoped, chosen, filters.dateField])
   // coming in without a project (or with several): settle on one so the page always has something to show
   useEffect(() => {
     if (!available.length) return
