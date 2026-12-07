@@ -42,7 +42,7 @@ export default function Geo() {
           <div className="legend-scale"><span>0</span><i /><span>{max}</span></div>
         </Card>
         <ChartCard title="Top states by assignments" height={360}>
-          <ResponsiveContainer><BarChart data={[...g].sort((a, b) => b.total - a.total).slice(0, 15)}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Bar dataKey="finalized" name="Finalized" stackId="a" fill="#b5871a" /><Bar dataKey="excluded" name="Excluded" stackId="a" fill="#c8553d" /><Bar dataKey="other" name="Other" stackId="a" fill="#8a968f" /></BarChart></ResponsiveContainer>
+          <ResponsiveContainer><BarChart data={[...g].sort((a, b) => b.total - a.total).slice(0, 15)}><CartesianGrid stroke="var(--line)" vertical={false} /><XAxis dataKey="name" {...ax} /><YAxis {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Bar dataKey="finalized" name="Finalized" stackId="a" fill="#b5871a" /><Bar dataKey="excluded" name="Excluded" stackId="a" fill="#c8553d" /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Location comparison" sub="Top 10 shop locations" height={340}>
           <ResponsiveContainer><BarChart data={locs.map(l => ({ ...l, label: short(l.name, 28) }))} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="label" width={170} {...ax} /><Tooltip content={<ChartTip />} /><Bar dataKey="value" name="Assignments" fill="#2b3a5c" radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer>

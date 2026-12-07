@@ -31,8 +31,8 @@ export function Projects() {
   return (
     <>
       <div className="grid g2">
-        <ChartCard title="Project comparison" sub="Finalized vs excluded vs other" height={Math.max(240, g.length * 44)}>
-          <ResponsiveContainer><BarChart data={g.map(x => ({ ...x, label: short(x.name, 24) }))} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="label" width={140} {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Bar dataKey="finalized" name="Finalized" fill="#b5871a" /><Bar dataKey="excluded" name="Excluded" fill="#c8553d" /><Bar dataKey="other" name="Other" fill="#8a968f" /></BarChart></ResponsiveContainer>
+        <ChartCard title="Project comparison" sub="Finalized vs excluded" height={Math.max(240, g.length * 44)}>
+          <ResponsiveContainer><BarChart data={g.map(x => ({ ...x, label: short(x.name, 24) }))} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false} /><XAxis type="number" {...ax} /><YAxis type="category" dataKey="label" width={140} {...ax} /><Tooltip content={<ChartTip />} /><Legend /><Bar dataKey="finalized" name="Finalized" fill="#b5871a" /><Bar dataKey="excluded" name="Excluded" fill="#c8553d" /></BarChart></ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Contribution by client" sub="Share of assignments (donut)">
           <ResponsiveContainer><PieChart><Pie data={clients} dataKey="value" nameKey="name" innerRadius="55%" outerRadius="85%" paddingAngle={2} label={e => `${(e.percent * 100).toFixed(0)}%`}>{clients.map((c, i) => <Cell key={c.name} fill={PALETTE[i]} />)}</Pie><Tooltip content={<ChartTip />} /><Legend /></PieChart></ResponsiveContainer>
